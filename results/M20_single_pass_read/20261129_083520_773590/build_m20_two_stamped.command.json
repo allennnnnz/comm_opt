@@ -1,0 +1,12 @@
+[
+  "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+  "-c",
+  "\nimport sys\nfrom torch.utils.cpp_extension import load\nname, source, out, *flags = sys.argv[1:]\nload(name=name, sources=[source], build_directory=out, extra_cuda_cflags=flags, verbose=True)\n",
+  "m20_two_stamped",
+  "/home/rogerlee/comm_opt/results/M20_single_pass_read/20261129_083520_773590/source/controlled.cu",
+  "/tmp/m20-measure-casg7f52/m20_two_stamped",
+  "-O3",
+  "-gencode=arch=compute_80,code=sm_80",
+  "-DREAD_STRIDE=512",
+  "-DM20_STAMPS=1"
+]
