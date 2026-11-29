@@ -1,0 +1,12 @@
+[
+  "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+  "-c",
+  "\nimport sys\nfrom torch.utils.cpp_extension import load\nname, source, out, *flags = sys.argv[1:]\nload(name=name, sources=[source], build_directory=out, extra_cuda_cflags=flags, verbose=True)\n",
+  "m21_two_5120",
+  "/tmp/m21-prepare-ek6axkrf/source/controlled.cu",
+  "/tmp/m21-prepare-ek6axkrf/ext/m21_two_5120",
+  "-O3",
+  "-gencode=arch=compute_80,code=sm_80",
+  "-DFUSED_HIDDEN=5120",
+  "-DREAD_STRIDE=512"
+]
