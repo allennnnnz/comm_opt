@@ -57,13 +57,14 @@ def build_config():
             yield f"m21_{mode}_{width}", "controlled.cu", [f"-DFUSED_HIDDEN={width}", f"-DREAD_STRIDE={stride}"]
 
 
-def build_extensions(python, work, env, software):
+def build_extensions(python, work, env, software, *, configs=None, sources=None):
     work.mkdir(exist_ok=True)
-    configs = list(build_config())
+    configs = list(build_config() if configs is None else configs)
+    sources = SOURCES if sources is None else sources
     source_dir = work / "source"
     source_dir.mkdir()
     for source in sorted({source for _, source, _ in configs}):
-        shutil.copyfile(SOURCES[source], source_dir / source)
+        shutil.copyfile(sources[source], source_dir / source)
 
     def build(config):
         name, source, defines = config
@@ -86,12 +87,13 @@ def build_extensions(python, work, env, software):
     write_json(work / "build.json", metadata)
 
 
-def verify_build(work, software):
+def verify_build(work, software, *, configs=None, sources=None):
     metadata = json.loads((work / "build.json").read_text())
     if metadata["software"] != software:
         raise RuntimeError("the prepared build used a different software environment")
-    configs = list(build_config())
-    current_sources = {source: sha256(SOURCES[source]) for _, source, _ in configs}
+    configs = list(build_config() if configs is None else configs)
+    sources = SOURCES if sources is None else sources
+    current_sources = {source: sha256(sources[source]) for _, source, _ in configs}
     if metadata["sources"] != current_sources:
         raise RuntimeError("the prepared build used different CUDA source files")
     current_extensions = {name: sha256(work / "ext" / name / f"{name}.so") for name, _, _ in configs}

@@ -1,6 +1,6 @@
 # M23 按列錯開結果傳送的目的地
 
-- **狀態**：實驗卡已制定，待核准執行。
+- **狀態**：已核准執行（2026-11-29，D056）。
 - **類型**：受控、重複量測的效能與正確性驗證。
 - **環境**：目前 `main` 工作區的本機八張 A100。
 
@@ -46,4 +46,4 @@ M22 的未打點量測中，64 個 token 時，一輪版耗時 20.118 µs，兩�
 
 ## 執行與輸出
 
-核准後沿用 M22 的 CPU 編譯、八卡執行與分析入口。正式執行前保存版本及隨機排程。原始資料寫入 `results/M23_peer_send_order/<時間>/`，分析寫入 `figures/M23_peer_send_order/<時間>/`。完成後依事前門檻記錄是否在 64 個 token 收回差距，以及 32 個 token 的優勢是否維持。
+沿用 M22 的 CPU 編譯、八卡執行與分析流程。先用 `.venv-vllm/bin/python -B exp/M23_peer_send_order/run.py --prepare` 核對目的地並在 CPU 編譯。把輸出的編譯目錄交給同一程式的 `--prepared` 參數，以八張空閒的 A100 量測。正式執行前保存版本及隨機排程。原始資料寫入 `results/M23_peer_send_order/<時間>/`。以 `.venv-vllm/bin/python -B exp/M23_peer_send_order/analyze.py <原始資料目錄>` 重算，分析寫入 `figures/M23_peer_send_order/<時間>/`。完成後依事前門檻記錄是否在 64 個 token 收回差距，以及 32 個 token 的優勢是否維持。

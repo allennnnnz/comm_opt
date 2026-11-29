@@ -29,6 +29,9 @@
 #ifndef FUSED_HIDDEN
 #define FUSED_HIDDEN 5120
 #endif
+#ifndef FUSED_ROTATE_PEERS
+#define FUSED_ROTATE_PEERS 0
+#endif
 
 namespace {
 
@@ -203,13 +206,22 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
     if (j == (int)blockIdx.x) { M20_CLOCK_AT(4); }  // normalized row written
 #endif
     const unsigned long long* src = reinterpret_cast<const unsigned long long*>(a.out + (size_t)row * H);
+#if FUSED_ROTATE_PEERS
+    const int peer_rotation = j % (NG - 1);
+#endif
     for (int g = warp; warp < TRANSFER_WARPS && g < a.gpr; g += TRANSFER_WARPS) {
       const int i0 = (g * 4 + sub) * 15 + part * 2;
       const unsigned long long va = i0 < PR ? src[i0] : 0ull;
       const unsigned long long vb = part == 7 ? epoch : (i0 + 1 < PR ? src[i0 + 1] : 0ull);
 #pragma unroll
       for (int i = 1; i < NG; ++i) {
+#if FUSED_ROTATE_PEERS
+        const int shifted = i + peer_rotation;
+        const int peer_offset = shifted < NG ? shifted : shifted - (NG - 1);
+        const int k = (r + peer_offset) % NG;
+#else
         const int k = (r + i) % NG;
+#endif
         st_v2(a.land[k] + off + (size_t)r * slot + ((size_t)j * a.gpr + g) * 64 + 2 * lane, va, vb);
       }
     }
