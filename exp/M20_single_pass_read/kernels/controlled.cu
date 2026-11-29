@@ -45,6 +45,12 @@ constexpr int MAXB = 128, CAP = 2048, NS = 8;  // stamps: [CAP][MAXB][NS]
 long long* g_stamps = nullptr;
 #endif
 
+#if M20_STAMPS == 2
+#define M20_CLOCK_AT(point) do { if (threadIdx.x == 0) st[point] = clock64(); } while (0)
+#elif M20_STAMPS
+#define M20_CLOCK_AT(point) do { st[point] = clock64(); } while (0)
+#endif
+
 // the only type-dependent code: 16-bit pairs <-> fp32
 template <typename T>
 struct Pair;
@@ -113,7 +119,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
   const unsigned long long epoch = *reinterpret_cast<volatile unsigned long long*>(a.ctr) + 1;
 #if M20_STAMPS
   long long st[NS];
-  st[0] = clock64();  // entry
+  M20_CLOCK_AT(0);  // entry
 #endif
   if (threadIdx.x < NG) {  // start barrier: peers' inputs are ready before anyone pulls
     stv32(&a.flags[threadIdx.x][blockIdx.x * NG + a.rank], (uint32_t)epoch);
@@ -122,8 +128,9 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
   }
   __syncthreads();
 #if M20_STAMPS
-  st[1] = clock64();  // after start barrier
-  st[2] = st[3] = st[4] = st[5] = st[1];  // blocks without a row skip phase 1
+  M20_CLOCK_AT(1);  // after start barrier
+  if (M20_STAMPS != 2 || threadIdx.x == 0)
+    st[2] = st[3] = st[4] = st[5] = st[1];  // blocks without a row skip phase 1
 #endif
   const int r = a.rank, H = a.H, PR = H / 4;  // PR: payload u64 per row
   const size_t slot = (size_t)a.rows_per * a.gpr * 64;  // u64 per source in a landing half
@@ -167,7 +174,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
     if (lane == 0) red[warp] = ss;
     __syncthreads();
 #if M20_STAMPS
-    if (j == (int)blockIdx.x) st[2] = clock64();  // pull + sum + residual + partial sum of squares
+    if (j == (int)blockIdx.x) { M20_CLOCK_AT(2); }  // pull + sum + residual + partial sum of squares
 #endif
     if (warp == 0) {
       float t = lane < THREADS / 32 ? red[lane] : 0.f;
@@ -176,7 +183,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
     }
     __syncthreads();
 #if M20_STAMPS
-    if (j == (int)blockIdx.x) st[3] = clock64();  // block reduce -> rstd
+    if (j == (int)blockIdx.x) { M20_CLOCK_AT(3); }  // block reduce -> rstd
 #endif
     const float rstd = s_rstd;
 #pragma unroll
@@ -193,7 +200,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
     }
     __syncthreads();  // the whole row is in the local output before it is pushed
 #if M20_STAMPS
-    if (j == (int)blockIdx.x) st[4] = clock64();  // normalized row written
+    if (j == (int)blockIdx.x) { M20_CLOCK_AT(4); }  // normalized row written
 #endif
     const unsigned long long* src = reinterpret_cast<const unsigned long long*>(a.out + (size_t)row * H);
     for (int g = warp; warp < TRANSFER_WARPS && g < a.gpr; g += TRANSFER_WARPS) {
@@ -206,9 +213,11 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
         st_v2(a.land[k] + off + (size_t)r * slot + ((size_t)j * a.gpr + g) * 64 + 2 * lane, va, vb);
       }
     }
+#if M20_STAMPS == 1
+    __syncthreads();  // legacy stamped build waits for the whole block
+#endif
 #if M20_STAMPS
-    __syncthreads();  // stamped build only: whole block finished pushing
-    if (j == (int)blockIdx.x) st[5] = clock64();
+    if (j == (int)blockIdx.x) { M20_CLOCK_AT(5); }  // light mode marks only warp 0's progress
 #endif
   }
 
@@ -231,7 +240,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
   }
   __syncthreads();
 #if M20_STAMPS
-  st[6] = clock64();  // all-gather receive done
+  M20_CLOCK_AT(6);  // all-gather receive done
 #endif
   if (threadIdx.x == 0) {  // the last block of this call advances the global epoch for the next call
     // M17: no __threadfence(). Every block read the epoch at kernel start and used it in the start barrier, so the
@@ -242,7 +251,7 @@ __global__ void __launch_bounds__(THREADS, 1) fused_ar_norm_kernel(Args a) {
       a.ctr[0] = epoch;
     }
 #if M20_STAMPS
-    st[7] = clock64();
+    M20_CLOCK_AT(7);
     if (a.stamps) {
       long long* o = a.stamps + ((size_t)(epoch % CAP) * MAXB + blockIdx.x) * NS;
       for (int i = 0; i < NS; ++i) o[i] = st[i];
