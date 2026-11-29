@@ -26,13 +26,18 @@
 #ifndef M20_STAMPS
 #define M20_STAMPS 0
 #endif
+#ifndef FUSED_HIDDEN
+#define FUSED_HIDDEN 5120
+#endif
 
 namespace {
 
-constexpr int NG = 8, THREADS = 640, BLOCKS = 64, HIDDEN = 5120;
+constexpr int NG = 8, BLOCKS = 64, HIDDEN = FUSED_HIDDEN;
 constexpr int ROW_UNITS = HIDDEN / 8;  // 16-byte units
+constexpr int THREADS = ROW_UNITS;
 constexpr int TRANSFER_WARPS = 16;  // same LL128 assignment as the 512-thread prototype
-static_assert(READ_STRIDE == 512 || READ_STRIDE == 640, "READ_STRIDE must be 512 or 640");
+static_assert(HIDDEN == 5120 || HIDDEN == 8192, "unsupported fused hidden size");
+static_assert(READ_STRIDE == 512 || READ_STRIDE == ROW_UNITS, "unsupported read stride");
 constexpr int READ_ROUNDS = (ROW_UNITS + READ_STRIDE - 1) / READ_STRIDE;
 
 #if M20_STAMPS
@@ -253,8 +258,8 @@ void fused_ar_norm(const std::vector<int64_t>& x_ptrs, const std::vector<int64_t
                    torch::Tensor gamma, torch::Tensor out, int64_t rank, int64_t T, int64_t H, double eps,
                    int64_t ctas, int64_t rows_per, int64_t gpr) {
   TORCH_CHECK(x_ptrs.size() == NG && land_ptrs.size() == NG && flag_ptrs.size() == NG, "needs 8 ranks");
-  TORCH_CHECK(H == HIDDEN, "M20 requires hidden size 5120");
-  TORCH_CHECK(ctas == BLOCKS, "M20 requires 64 blocks");
+  TORCH_CHECK(H == HIDDEN, "expected hidden size ", HIDDEN);
+  TORCH_CHECK(ctas == BLOCKS, "expected ", BLOCKS, " blocks");
   const auto dt = residual.scalar_type();
   TORCH_CHECK((dt == torch::kHalf || dt == torch::kBFloat16) && out.scalar_type() == dt && gamma.scalar_type() == dt,
               "fp16 or bf16, same type for residual, gamma, out");
