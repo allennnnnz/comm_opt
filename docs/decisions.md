@@ -494,3 +494,15 @@
 
 - **使用者決定**：「好 下載」。下載 `Qwen/Qwen2.5-32B-Instruct` 與 `Qwen/Qwen2.5-72B-Instruct`（只含 safetensors、json、tokenizer 檔）到 `~/models/`（不放 `/tmp`，避免被清除），使用 `.venv-vllm` 的 `hf` 2.4.0。完成後記錄 revision 與檔案 sha256（寫入 `results/MANIFEST_large_files.txt`），權重不進 git。
 - 理由見 D075：A100 上 vLLM BI 模式不替換 AWQ Marlin GEMM，Marlin 於 M ≥ 32 不具批次不變性，AWQ 模型無法支撐端到端穩定性主張。
+
+## D078（2026-12-01）S18 文獻：「自動分配 SM」已有 MegaOps 前例，方向 C 的新意大幅縮小 [需裁決]
+
+- R18 交回（arXiv MCP 當日回傳 403，只讀本機 `papers/arxiv/` 已有全文）。Opus 讀 `papers/arxiv/2611.16248.md`（MegaOps）原文確認：
+  - 第 720–722 行：deadlock-free scheduling，沿用 CuSync 的 wait kernel，保證先啟動的 kernel 先取得硬體資源。
+  - 第 724–731 行：以 Green Contexts 空間切分，劃出少量 SM 給通訊 kernel（「a few SMs are sufficient to supply sufficient bandwidth」）。
+  - 第 941–942 行：依負載自動切換 kernel，並以 autotuning 選最佳組合。
+  - 第 905 行（8×H100 long-context decode）：「computation in decode has only 1 wave with no room for the additional all-reduce operator to be hidden with overlap」。
+  - 評估含 4×A100（附錄 C.5）。
+- 判讀：「空間切分 SM＋避免死結＋自動調參」已有直接前例；MegaOps 也明言 decode 的 AR 難以靠重疊藏住，與 SiFAR §8.4 的反向證據一致。C 剩下的可能缺口只有：(1) 由兩條量到的硬體曲線推導分配，而非搜尋式 autotuning；(2) A100 decode AR＋norm 的定量證據。兩者新意都偏小。
+- 死結問題已有解法可沿用（CuSync wait kernel）。
+- 待使用者決定 C 是否繼續做 M27 第 2 部分（重新設計後的檢查點）。
