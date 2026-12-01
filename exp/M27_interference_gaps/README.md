@@ -29,4 +29,10 @@
 
 ## 結果與結論
 
-待執行。
+### 第 1 部分（完成，2026-12-01）
+
+- 輸出 `figures/M27_interference_gaps/20261201_172545_part1/`，程式 `exp/M27_interference_gaps/part1_gaps.py`（只讀 E03 既有 nsys）。
+- 融合臂每步多出的 kernel 間空檔 +306／+322／+352 µs（16／32／64），幾乎全在同一個交界：Marlin GEMM（o 或 down 投影）→ `fused_ar_norm_kernel`，每步 128 次，每次中位數 2.46／2.59／2.90 µs。原版在 AR＋norm 周圍三個交界合計只有 20–27 µs／步。融合臂沒有多出的 kernel（每步 771 對原版 899 個 kernel）。
+- **Opus 追查原因**：`exp/M25_vllm_decode/commopt_m25/kernel.py:87` 在每次呼叫前執行 `self.x[:t].copy_(partial)`，把 GEMM 輸出複製到對稱記憶體。查 nsys `CUPTI_ACTIVITY_KIND_MEMCPY`（GPU 0，16 token r0）：裝置內複製融合臂 40,651 次、平均 1.85 µs、平均 193 KB；原版 14,475 次、平均 85 KB。多出的空檔就是這個複製（kernel 交界統計不含 memcpy，所以顯示成空檔）。原版 vLLM 在圖模式下登記 GEMM 輸出位址，免去複製。
+- 與預期：預期「集中在融合 kernel 前後」成立；推測的原因（多出的小 kernel 或圖節點）不對，實際是每次呼叫的裝置內複製。
+- 意義：這是 B 主線的工程改善（不改變計算結果），預估每步可拿回約 0.3 ms（約 3–4%）。修正屬新工作，待使用者核准。

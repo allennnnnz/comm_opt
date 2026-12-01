@@ -1,0 +1,69 @@
+== size 16: gap/step stock 194.4 us fused 500.7 us diff +306.3; kernels/step stock 899.0 fused 771.0
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock   374.2us (  1.0/step) fused     0.0us (  0.0/step) diff  -374.2
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock     0.0us (  0.0/step) fused   372.6us (  1.0/step) diff  +372.6
+        gemm->fused_arnorm stock     0.0us (  0.0/step) fused   317.4us (128.0/step) diff  +317.4
+        gemm->ar         stock     6.9us (128.0/step) fused     0.0us (  0.0/step) diff    -6.9
+        norm->gemm       stock     7.0us (128.0/step) fused     0.2us (  1.0/step) diff    -6.8
+  fused_arnorm->gemm       stock     0.0us (  0.0/step) fused     6.8us (127.0/step) diff    +6.8
+          ar->norm       stock     6.1us (129.0/step) fused     0.4us (  1.0/step) diff    -5.7
+        gemm->other:act_and_mul_kernel stock     3.5us ( 64.0/step) fused     6.0us ( 64.0/step) diff    +2.6
+   attention->gemm       stock   142.6us ( 64.0/step) fused   142.1us ( 64.0/step) diff    -0.6
+  other:rotary_embedding_kernel->other:reshape_and_cache_flash_kernel stock     3.5us ( 64.0/step) fused     3.3us ( 64.0/step) diff    -0.2
+  -- fine (with projection):
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 374.2us n=1.0 med=381.92us | fused 0.0us n=0.0 med=0.00us
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 0.0us n=0.0 med=0.00us | fused 372.6us n=1.0 med=380.26us
+  gemm_down->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 159.1us n=64.0 med=2.46us
+  gemm_o->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 158.3us n=64.0 med=2.46us
+  ar->norm: stock 6.1us n=129.0 med=0.03us | fused 0.4us n=1.0 med=0.48us
+  gemm_down->ar: stock 3.5us n=64.0 med=0.06us | fused 0.0us n=0.0 med=0.00us
+  gemm_o->ar: stock 3.5us n=64.0 med=0.06us | fused 0.0us n=0.0 med=0.00us
+  norm->gemm_gate_up: stock 3.4us n=64.0 med=0.06us | fused 0.0us n=0.0 med=0.00us
+  kernel names per step (stock): Marlin=256.0; cross_device_reduce_1stage=129.0; fused_add_rms_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0
+  kernel names per step (fused): Marlin=256.0; fused_ar_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0; act_and_mul_kernel=64.0
+  only in fused: ['fused_ar_norm_kernel']; only in stock: ['fused_add_rms_norm_kernel']
+== size 32: gap/step stock 201.6 us fused 523.6 us diff +322.1; kernels/step stock 899.0 fused 771.0
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock     0.0us (  0.0/step) fused   417.6us (  1.0/step) diff  +417.6
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock   417.0us (  1.0/step) fused     0.0us (  0.0/step) diff  -417.0
+        gemm->fused_arnorm stock     0.0us (  0.0/step) fused   332.5us (128.0/step) diff  +332.5
+        gemm->ar         stock    12.3us (128.0/step) fused     0.0us (  0.0/step) diff   -12.3
+   attention->attention  stock     6.6us ( 64.0/step) fused    14.9us ( 64.0/step) diff    +8.3
+  fused_arnorm->gemm       stock     0.0us (  0.0/step) fused     6.8us (127.0/step) diff    +6.8
+        norm->gemm       stock     6.9us (128.0/step) fused     0.2us (  1.0/step) diff    -6.8
+          ar->norm       stock     5.9us (129.0/step) fused     0.5us (  1.0/step) diff    -5.4
+        gemm->other:rotary_embedding_kernel stock     7.3us ( 64.0/step) fused     3.7us ( 64.0/step) diff    -3.5
+   attention->gemm       stock   143.4us ( 64.0/step) fused   144.4us ( 64.0/step) diff    +0.9
+  -- fine (with projection):
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 0.0us n=0.0 med=0.00us | fused 417.6us n=1.0 med=426.05us
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 417.0us n=1.0 med=425.99us | fused 0.0us n=0.0 med=0.00us
+  gemm_o->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 166.3us n=64.0 med=2.59us
+  gemm_down->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 166.2us n=64.0 med=2.59us
+  attention->attention: stock 6.6us n=64.0 med=0.10us | fused 14.9us n=64.0 med=0.22us
+  gemm_down->ar: stock 6.1us n=64.0 med=0.10us | fused 0.0us n=0.0 med=0.00us
+  gemm_o->ar: stock 6.1us n=64.0 med=0.10us | fused 0.0us n=0.0 med=0.00us
+  ar->norm: stock 5.9us n=129.0 med=0.03us | fused 0.5us n=1.0 med=0.51us
+  kernel names per step (stock): Marlin=256.0; cross_device_reduce_2stage=129.0; fused_add_rms_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0
+  kernel names per step (fused): Marlin=256.0; fused_ar_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0; act_and_mul_kernel=64.0
+  only in fused: ['fused_ar_norm_kernel']; only in stock: ['fused_add_rms_norm_kernel']
+== size 64: gap/step stock 234.6 us fused 586.9 us diff +352.3; kernels/step stock 899.0 fused 771.0
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock   547.6us (  1.0/step) fused     0.0us (  0.0/step) diff  -547.6
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel stock     0.0us (  0.0/step) fused   547.0us (  1.0/step) diff  +547.0
+        gemm->fused_arnorm stock     0.0us (  0.0/step) fused   377.4us (128.0/step) diff  +377.4
+        gemm->ar         stock    14.5us (128.0/step) fused     0.0us (  0.0/step) diff   -14.5
+        gemm->other:rotary_embedding_kernel stock    19.7us ( 64.0/step) fused    12.2us ( 64.0/step) diff    -7.5
+  fused_arnorm->gemm       stock     0.0us (  0.0/step) fused     6.9us (127.0/step) diff    +6.9
+        norm->gemm       stock     7.0us (128.0/step) fused     0.2us (  1.0/step) diff    -6.8
+          ar->norm       stock     6.1us (129.0/step) fused     0.5us (  1.0/step) diff    -5.6
+   attention->attention  stock    15.3us ( 64.0/step) fused    19.5us ( 64.0/step) diff    +4.2
+        gemm->other:act_and_mul_kernel stock     8.9us ( 64.0/step) fused     5.7us ( 64.0/step) diff    -3.1
+  -- fine (with projection):
+  norm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 547.6us n=1.0 med=556.87us | fused 0.0us n=0.0 med=0.00us
+  fused_arnorm|STEPEND->STEPSTART|other:vocab_parallel_embedding_kernel: stock 0.0us n=0.0 med=0.00us | fused 547.0us n=1.0 med=555.97us
+  gemm_down->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 189.5us n=64.0 med=2.88us
+  gemm_o->fused_arnorm: stock 0.0us n=0.0 med=0.00us | fused 187.9us n=64.0 med=2.91us
+  gemm_o->ar: stock 8.1us n=64.0 med=0.10us | fused 0.0us n=0.0 med=0.00us
+  gemm_qkv->other:rotary_embedding_kernel: stock 19.7us n=64.0 med=0.38us | fused 12.2us n=64.0 med=0.13us
+  gemm_down->ar: stock 6.4us n=64.0 med=0.10us | fused 0.0us n=0.0 med=0.00us
+  ar->norm: stock 6.1us n=129.0 med=0.03us | fused 0.5us n=1.0 med=0.51us
+  kernel names per step (stock): Marlin=256.0; cross_device_reduce_2stage=129.0; fused_add_rms_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0
+  kernel names per step (fused): Marlin=256.0; fused_ar_norm_kernel=128.0; rotary_embedding_kernel=64.0; reshape_and_cache_flash_kernel=64.0; elementwise_kernel=64.0; flash_fwd_splitkv_kernel=64.0; flash_fwd_splitkv_combine_kernel=64.0; act_and_mul_kernel=64.0
+  only in fused: ['fused_ar_norm_kernel']; only in stock: ['fused_add_rms_norm_kernel']

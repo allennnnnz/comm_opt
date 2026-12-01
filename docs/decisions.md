@@ -445,3 +445,9 @@
 - R15 交回。Opus 回原始碼核對 `csrc/custom_all_reduce.cuh`：本機 vLLM 0.33.0（4ba787ec9）2-stage 的 reduce-scatter 以 `ptrs[i] = _dp->ptrs[(rank + i) % ngpus]` 輪轉相加，負責 rank 由元素位置與總大小決定，故每元素加總順序隨 token 數變；上游 6b013f57 已改為絕對順序 `ptrs[i] = _dp->ptrs[i]`（註解：「Absolute rank order (same as 1-stage)」）。批次不變模式在 CUDA 上仍走自訂 AR 並略過大小上限，≥256 KiB 走 2-stage，因此 0.33.0 的此模式在 H=8192 約 T≥16、H=5120 約 T≥26 時不具批次不變性。
 - RMSNorm（R15，未逐行抽查）：批次不變模式固定 block 1024、逐元素跨步累加、`cub::BlockReduce<float,1024>`，與 M25 v3 的「每執行緒 8 個連續元素、兩兩相加」不同。
 - 對 E04 的影響：第 1 階段的對齊目標應為「每元素固定 rank 0..7 絕對順序（與上游修正一致）＋批次不變模式的 RMSNorm 歸約」。原版基準的版本選擇待使用者決定（見下一則訊息）。
+
+## D070（2026-12-01）M27 第 1 部分：融合版多出的 0.3 ms 來自每次呼叫的輸入複製
+
+- 子代理定位到 GEMM→融合核心交界每次多 2.5–2.9 µs；Opus 讀 `commopt_m25/kernel.py:87` 並查 nsys memcpy 表確認是 `self.x[:t].copy_(partial)` 的裝置內複製（詳見 M27 實驗卡）。
+- 後續（待核准）：比照 vLLM 圖模式登記 GEMM 輸出位址，或讓上游 GEMM 直接寫入對稱記憶體，免去複製。屬 B 主線、不改變計算結果，可併入 E04 第 1 階段。
+- M27 第 2 部分（互相拖慢）依 D068 開始執行；第 2 部分的 AR＋norm 計時不含此複製，與 E02 一致。
