@@ -46,6 +46,9 @@
 | M18_incremental | 2026-11-04（D038） | 暫停（步驟 a、b 完成；D041、D042） |
 | M19_small_batch | 2026-11-04（D044） | 完成（D045） |
 | M20_single_pass_read | 2026-11-29（D050） | 完成（D051） |
+| E01_A_holdout_model | 2026-12-01（D063） | 已核准，待執行（純 CPU） |
+| E02_B_exact_cost | 2026-12-01（D063） | 已核准，E03 後執行 |
+| E03_C_overlap_bound | 2026-12-01（D063） | 已核准，待執行 |
 | M21_concurrent_decode | 2026-11-29（D052） | 完成，整合判準未達（D053） |
 | M22_wide_read_regression | 2026-11-29（D054） | 完成，定位收發段退化（D055） |
 | M23_peer_send_order | 2026-11-29（D056） | 完成，一輪錯開傳送未達採用門檻（D057） |
