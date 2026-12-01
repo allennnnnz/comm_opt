@@ -28,6 +28,8 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 
 ## M25 接續位置
 
+- **接續流程已在背景啟動**。supervisor 的啟動 PID／SID 為 `1388104`，指令 `.venv-vllm/bin/python -B exp/M25_vllm_decode/workflow.py --run`。實際命令與狀態在 `results/M25_vllm_decode/workflow_20261201_130710_276262_recovery_01/manifest.json`。最近核對狀態為 `waiting_m24`，M24 校準已完成 58／90。
+- 執行順序固定為 M24 分析、32B 校驗、72B 校驗、32B 正式量測與分析、72B 正式量測與分析。正式驗證／量測依據凍結的程式及模型身分。失敗時狀態改為 `needs_repair`，保留該次結果與日誌。接手者先讀 manifest，修復後才對明確失敗的階段使用 `--run --retry <stage>`。一般查看只需執行 `workflow.py`，不帶旗標。
 - 規格 `docs/specs/S05_M25_vllm_decode.md`、實驗卡 `exp/M25_vllm_decode/README.md`、接點說明 `OVERLAY.md`。
 - 已下載 `/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ` 和 `Qwen2.5-72B-Instruct-AWQ`，各自有完成與 checksum 紀錄。磁碟約餘 38 GiB，沿用現有權重。
 - 三份 CUDA 核心已建置在 `/tmp/commopt-m25-build-20261201`，manifest 核對程式與 library 雜湊。模型與核心都不在 Git 中保存。
