@@ -463,3 +463,9 @@
 - **使用者要求**：「我希望我核心概念的設計是聰明的模型去根據笨的模型收集來的資訊去設計，寫清楚怎麼設計以及實作的方法後，再交給笨的模型去做實作，所以需要盡量寫得完整，才能讓笨的模型也能實作出不錯的效果。」
 - 寫入 `docs/research_rules.md` 第八節規則 0 與 CLAUDE.md 規則 8。
 - **對 E04 的處置**：S16 把 AR 替換方式與去除複製的方法留給小助手決定，不符此原則。已通知執行中的小助手停止實作，改為資訊蒐集（產出 `docs/reports/R16a_E04_design_inputs.md`）；Opus 依此寫完整設計書（取代 S16 的設計部分）後再交付實作。
+
+## D073（2026-12-01）E04 設計書 S17（取代 S16 的設計部分）
+
+- Opus 依 R15、R16a 與本機 vLLM 原始碼寫成完整設計書 `docs/specs/S17_E04_design.md`：不變量 I1–I5（絕對 rank 順序 fp32 累加、c10::Half 式 residual 加法、BI 泛型 RMSNorm 的跨步平方和與 CUB 歸約、輸出捨入順序、數值與效能參數無關）；三個 .so（自編 AR 原版／修正版、融合版）；以 RankData 槽＋IPC 登記取代每次輸入複製；開發測試 T1–T6。
+- **新發現的風險**：本機 vLLM 在 A100 的 BI 模式只以 Triton 持續型 matmul 取代 `aten::mm/linear`（`batch_invariant.py:1318-1330`），AWQ 的 Marlin GEMM 不在取代範圍。若 Marlin 不具批次不變性，AWQ 模型的端到端（G3）不可能成立。S17 步驟 0 以小測試確認，預先固定決策規則：不具不變性則 G3／G4 改用非量化 FP16 模型，下載前向使用者確認。
+- BI 模式會自動啟用 breakable CUDA graph 並把 compilation mode 設為 NONE（`config/vllm.py:852-869`），整合時須相容。
