@@ -1,0 +1,54 @@
+{
+  "implementation": "e04_bi_fused_v1",
+  "nvcc": "Build cuda_13.5.r13.5/compiler.39125733_0",
+  "torch": "2.14.0+cu130",
+  "arch": "TORCH_CUDA_ARCH_LIST=8.0",
+  "sources": {
+    "csrc/base/controlled_m25_snapshot.cu": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+    "csrc/bi_custom_ar.cu": "49bb2c2afde1337a50288dc058e33a60db19153656460cc065cc690cdd22fa63",
+    "csrc/fused_bi.cu": "c3ed9364228161945f397ae73f7cb3d8cc467f3af32585b035ca14cd10edf603",
+    "vendor/vllm_4ba787ec9/cub_helpers.h": "91bd3c5f862387c475806a13245f0353369439a4e83962d2798e820314c48c31",
+    "vendor/vllm_4ba787ec9/custom_all_reduce.cu": "9d78f533f8288b502453e11fd8898483e47735a9d4df74fdd7b806898c713179",
+    "vendor/vllm_4ba787ec9/custom_all_reduce.cuh": "f1a564bebed668818bb7b423058d3308ae696154b74f292a4144c29cdfb94ff8",
+    "vendor/vllm_4ba787ec9/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+    "vendor/vllm_4ba787ec9/layernorm_kernels.cu": "aa582ca3bba69adb62b43cfb27bd8264f904921ba91c59271c8a5c5f37a2c9cb",
+    "vendor/vllm_6b013f57/custom_all_reduce.cuh": "02cde1e6f32d5228c25cbbc3076a8f2a0ccf06ff16954425792aa06f1730f045",
+    "vendor/vllm_6b013f57/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9"
+  },
+  "libraries": {
+    "e04_ar_stock": {
+      "path": "e04_ar_stock/e04_ar_stock.so",
+      "sha256": "40a15f76dc1b2f1d11c272176140318d9bb14208d9bd0f0ba4d7643e56beb06e",
+      "source": "csrc/bi_custom_ar.cu",
+      "flags": [
+        "-O3",
+        "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+        "-DE04_FIXED=0",
+        "-DE04_NS=e04_ar_stock",
+        "-lcuda"
+      ]
+    },
+    "e04_ar_fixed": {
+      "path": "e04_ar_fixed/e04_ar_fixed.so",
+      "sha256": "6234e2f63fe7c136650c76e11b0476850d7c6a676d4e0e236de1533c9751e2a6",
+      "source": "csrc/bi_custom_ar.cu",
+      "flags": [
+        "-O3",
+        "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+        "-DE04_FIXED=1",
+        "-DE04_NS=e04_ar_fixed",
+        "-lcuda"
+      ]
+    },
+    "e04_fused_bi": {
+      "path": "e04_fused_bi/e04_fused_bi.so",
+      "sha256": "62408f728d822295c5d6bc46627f0a23c1c89f244c8112cadda49446cbba4118",
+      "source": "csrc/fused_bi.cu",
+      "flags": [
+        "-O3",
+        "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+        "-lcuda"
+      ]
+    }
+  }
+}
