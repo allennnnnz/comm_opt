@@ -15,7 +15,9 @@
 - 準備好的建置 `/tmp/m24-prepare-ao72hmb7`，啟動前由程式核對來源與編譯雜湊。
 - 原正式指紋 `fe893747f7c88b3ff6fc9da5dd6dda15cf2829b281d30d7e2aba5732b0f31731`。原量測程式及配置快照在上述原始目錄的 `source/`。
 - 2026-12-01 接續檢查時已有 25 次 calibration execution，退出碼皆為零。此數量是過去一次檢查的快照，後續須讀原始目錄驗證現況。
-- 接續時發現原 runner 已不存在，GPU 空閒，`status.json` 尚未產生。子代理 `/root/s04_bench` 正準備安全恢復，須用存檔的排程和快照接續，保留已完成資料。恢復入口與最新 PID／日誌位置完成後補記於此。
+- 接續時發現原 runner 已不存在，GPU 空閒，`status.json` 尚未產生。已按原快照及排程恢復至 `results/M24_tuned_a100_baselines/20261201_130710_276262_recovery_01/`，25 份既有成功紀錄以連結重用，未完成的第 26 項在新目錄重跑。
+- 背景 runner 的 PID 及 session ID 啟動時均為 `1357989`。身份與指令在恢復目錄的 `resume_process.json`，輸出在 `resume.runner.log`，各測項的來源在 `calibration/attempts.json`。程式入口 `exp/M24_tuned_a100_baselines/resume.py`。跨 session 以該 JSON 的命令和實際 PID 命令列核對，不依賴對話工具 session。
+- 原始檔、已編譯核心、七份 library 的 SHA256、軟體版本和 90 項排程均在恢復前通過驗證。恢復目錄的 `status.json` 在 runner 結束後產生。成功後對恢復目錄執行 `exp/M24_tuned_a100_baselines/analyze.py`，原始中斷目錄不作完整資料集解讀。
 - 原互動工具 session `99898` 僅為歷史索引。程序是否仍活著應以實際 PID、命令列和原始結果進度核對。
 
 ## M24 的覆蓋與限制
