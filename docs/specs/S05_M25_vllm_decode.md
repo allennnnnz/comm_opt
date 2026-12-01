@@ -27,6 +27,12 @@
 - 效能採 loopback 或同一台機器的 vLLM API，固定請求到達、輸入長度、輸出 token 長度、上下文、KV cache、精度、量化及 CUDA Graph 設定。覆蓋 16／32／64 的固定併發，以及同一合成抵達序列的連續批次情境；驗證出現的實際 decode 大小和窗口。記錄每請求時間到首 token、每輸出 token 時間 TPOT、逐 token 間隔與 p99、輸出 tokens/s、完成請求數、錯誤與首個失配。所有 JSON／事件以匿名或可公開重現的 prompt／seed 生成。
 - GPU 前凍結最終模型 revision、請求種子、披露故障條件及獨立重複方式。效能採 A/B 同機分時配對，按 R13 量測前確認八卡空閒。推論結果若使用同一服務過程的多請求，不把同一過程裡的請求當成獨立服務重啟樣本。正式比較以預先登記的配對區間與絕對數字為準。
 
+## 首批實際模型與執行契約
+
+- CPU 預查固定 Qwen2.5-32B-Instruct-AWQ `5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c` 與 Qwen2.5-72B-Instruct-AWQ `698703eae6604af048a3d2f509995dc302088217`。兩個模型都用發布的 FP16 activation 型態與相同的原生 AWQ 選擇。72B checkpoint 的 intermediate 為 29696，八張卡各 3712，完整涵蓋 128 元素的量化 group。詳見 `docs/reports/R05a_vllm_cpu_readiness.md`。
+- 兩臂都用 `VLLM_USE_V2_MODEL_RUNNER=0`、同一 worker／model overlay 及明示的 capture sizes。模型整合使用 `--worker-cls commopt_m25.worker.M25Worker`，由 `COMMOPT_M25_FUSED=0|1` 選臂。`COMMOPT_M25_BUILD_DIR` 指向已核對的 CUDA 編譯結果。`COMMOPT_M25_TRACE` 僅用於路徑確認。`COMMOPT_M25_VERIFY=1` 僅用於 eager 正確性。
+- 正式工作負載每個模型至少 8 個配對服務啟動區段，A/B 次序須在區段內預先隨機。各臂使用相同的固定 prompt token IDs 與 request seeds，預填後於 16／32／64 個活躍請求下生成相同個數的 token，另外重播一條交錯抵達 trace。完整重啟區段是獨立單位，至少 8 對才能給精確 99% 的中位數區間。先輸出配對原始結果，再解讀各模型及配置。
+
 ## 驗收與 G2 證據
 
 - 報告 `docs/reports/R05_M25_vllm_decode.md`，保留腳本、實際 dispatch、逐 token 校驗、原始讀數與重算輸出。若一個寬度或真實模型缺測，主對話必須把缺口帶到 G2；算子數據僅支持算子層次判讀。
