@@ -387,3 +387,10 @@
 - R11 交回。Opus 回原文核對：SiFAR（arXiv:2607.08973）§3.3 原文「the bottom barrier of twoshot enforces a Read-After-Write (RAW) dependency … this RAW dependency cannot be eliminated through dual buffering」；§3.4 redundant pull 依賴 `multimem.ld_reduce`（in-switch reduction）。平台 H200、TP 2／4／8、8–32 KB、batch 1、FP8 模型、Megakernel；未融合 residual／RMSNorm；無資料內 epoch（就緒為驗證區的 per-threadblock 旗標，失敗整次重跑）。
 - **更正**：主對話先前向使用者表示「SiFAR 認為 two-shot 的 RAW 互等無法避免，原型在無 in-switch reduction 下拿掉它，可能是最清楚的新意」。核對既有筆記 `lit/notes/flash_comm_2611_06634.md:12,19` 後，flash-comm（2026-11）的 two-hop 已以資料內 sentinel 達成穩態零個 bookend barrier。SiFAR 的說法只對「雙份緩衝」成立；以資料內就緒訊號取代 RAW 互等已有 flash-comm 前例。原型對兩者的差異仍限於：A100／無 in-switch reduction、保留 start barrier 的 pull reduce-scatter、融合 residual＋RMSNorm、LL128 式 128 B 單位帶 epoch。
 - 對收斂的影響：不改 D059 門檻與 D060 初步判讀；主方法新意仍須由三方向之一補強。
+
+## D062（2026-12-01）M26 判讀：融合版在相同執行下與原版一致；自然排程失配來自原版本身的排程敏感性 [需裁決]
+
+- Opus 抽查 `figures/M26_output_mismatch/20261201_192807_404343/summary.json`：固定排程五案中，原版 2 與融合版都與原版 1 逐 token 一致且實際列、位置、輸入對齊（5／5）。自然排程中，原版對原版在 3／5 案失配（32B 固定 32、32B 交錯、72B 固定 64）；融合對原版在 2／5 案失配，且都發生在原版對原版也失配的案；72B 固定 64 原版對原版失配而融合一致。R07 另記 32B 固定 32 與 72B 固定 64 的原版重跑重現 M25 歷史同一請求、同位置的首失配。原版分批介入在 3／4 案改變輸出，但依 S07 嚴格判準，沒有一次重現自然比較的相同首失配，完整因果歸屬仍列未定。
+- 判讀：沒有證據顯示融合核心造成失配；在相同執行條件下它與原版一致。自然排程下的逐 token 一致，原版自己也達不到，M25 門檻的設計前提不成立。M25 正式門檻依 R1 維持「未通過」，不改寫。
+- [需裁決] 若要正式主張端到端效益，需由使用者核准新的、事前登記的正確性判準與重跑，例如「對齊排程逐 token 一致＋自然排程下融合對原版的失配率不高於原版對原版」。
+- 對收斂計畫：共同前提解除（未見融合缺陷），P-A、P-B 不再被阻擋；方向 B 的主張須寫成「相同執行下逐位元相同」，端到端確定性需另靠 batch-invariant 模式。
