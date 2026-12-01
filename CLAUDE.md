@@ -24,6 +24,7 @@
 - **結論寫法**：每個實驗卡和每次回報結果，都先給「白話結論」——用中文、高層次、3–5 點，讓使用者不看數字也能快速懂：發現了什麼、代表什麼、下一步要做什麼。數字、表格、細節放在後面。
 - **白話結論不用英文術語與代號**（不寫 channel、chunk、SM、F1、G1、commit 這類詞）；非用不可的概念用中文說明，可以用比喻（例如 channel →「傳輸通道，像高速公路的車道」）。回報給使用者的訊息整體也照這個原則。
 - **Git**：每完成一個段落（一個實驗、一次分析、一個決策）就在 main 上 commit，訊息寫清楚做了什麼、數據在哪，**然後 push 到 GitHub**（`origin` = `allennnnnz/comm_opt`，公開 repo，經 `ssh.github.com:443`；使用者 2026-11-04 要求「每個版本的改動都有紀錄」）。單檔 > 100 MB 不能進 git（`.nsys-rep`／`.sqlite` 已在 `.gitignore`，raw 檔的 sha256 記在 `results/MANIFEST_large_files.txt`）。2026-11-04 曾改寫歷史，舊 commit 編號對照見 `docs/git_history_rewrite_20261104.md`。每完成一個研究階段，加一個 annotated tag（`pNN-<名稱>`）並更新 `docs/progress_log.md`。
+- **分支（D067，2026-12-01 使用者同意）**：`main` 放方向 B、所有不改變計算結果的程式，以及**全部研究紀錄**（`docs/`、實驗卡、`results/`、`figures/`）。會改變計算結果的方向 C 程式放 `dir-c-reorder` 分支（用 `git worktree` 放在 `~/comm_opt-c`）。規則：①研究紀錄只 commit 到 `main`；②分支必須 push，永不刪除、不改寫歷史，每次正式量測前在分支打 tag（`c-<實驗ID>`），結果記錄該 tag 與 commit；③只把 `main` 合併進分支，反向只 cherry-pick 經逐位元檢查證明不改變結果的 commit；④改動能否進 `main` 的標準是通過 E02 式的對原版逐位元比較；⑤兩條線的 GPU 量測仍依序使用八卡（R13）。分支在第一個不相容的 C 做法開工時才建立。
 - **實驗 ID**：`M*` = 環境特性量測；`E*` = 驗證題目假說的實驗。`S*` = 規格書、`R*` = 對應的報告（同編號，例如 S01 → R01）。
 
 ## 資料夾地圖
