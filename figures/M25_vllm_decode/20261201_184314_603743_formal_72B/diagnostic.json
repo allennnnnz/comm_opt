@@ -1,0 +1,2053 @@
+{
+  "model": "72B",
+  "source": "/home/rogerlee/comm_opt/results/M25_vllm_decode/20261201_184314_603743_formal_72B",
+  "formal_exact_output": false,
+  "qualifying_main_workloads": [],
+  "cases": {
+    "fixed_32": {
+      "exact_pairs": 8,
+      "absolute": {
+        "stock": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 605.4634900000001,
+            "ci99": [
+              590.2950935,
+              650.437964
+            ],
+            "min": 590.2950935,
+            "max": 650.437964
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 15.161130322580645,
+            "ci99": [
+              15.093271338709677,
+              15.216429548387095
+            ],
+            "min": 15.093271338709677,
+            "max": 15.216429548387095
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 18.140225,
+            "ci99": [
+              18.005978,
+              18.398798
+            ],
+            "min": 18.005978,
+            "max": 18.398798
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 950.5316377312347,
+            "ci99": [
+              912.111123281995,
+              965.3174123532514
+            ],
+            "min": 912.111123281995,
+            "max": 965.3174123532514
+          }
+        },
+        "fused": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 603.44313275,
+            "ci99": [
+              597.7191445,
+              636.5092735000001
+            ],
+            "min": 597.7191445,
+            "max": 636.5092735000001
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 14.384088669354838,
+            "ci99": [
+              14.352089193548387,
+              14.411367758064515
+            ],
+            "min": 14.352089193548387,
+            "max": 14.411367758064515
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 17.5643065,
+            "ci99": [
+              17.461028,
+              17.71094
+            ],
+            "min": 17.461028,
+            "max": 17.71094
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 973.3928758059623,
+            "ci99": [
+              943.8616920380883,
+              978.5760414147907
+            ],
+            "min": 943.8616920380883,
+            "max": 978.5760414147907
+          }
+        }
+      },
+      "paired_benefit_pct": {
+        "ttft_ms": {
+          "n": 8,
+          "median": 0.2614636326029588,
+          "ci99": [
+            -7.828996125647121,
+            7.211061560976158
+          ],
+          "min": -7.828996125647121,
+          "max": 7.211061560976158
+        },
+        "tpot_ms": {
+          "n": 8,
+          "median": 4.987905339824021,
+          "ci99": [
+            4.865966213615771,
+            5.68030990509417
+          ],
+          "min": 4.865966213615771,
+          "max": 5.68030990509417
+        },
+        "itl_p99_ms": {
+          "n": 8,
+          "median": 3.3654321074761495,
+          "ci99": [
+            2.2854298722346567,
+            4.4192606192834525
+          ],
+          "min": 2.2854298722346567,
+          "max": 4.4192606192834525
+        },
+        "throughput_tok_s": {
+          "n": 8,
+          "median": 2.509022526895342,
+          "ci99": [
+            -2.222659618545393,
+            6.7046333158032825
+          ],
+          "min": -2.222659618545393,
+          "max": 6.7046333158032825
+        }
+      },
+      "pairs": [
+        {
+          "seed": 2511,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 590.2950935,
+              "tpot_ms": 15.154738145161291,
+              "itl_p99_ms": 18.148193,
+              "throughput_tok_s": 965.3174123532514,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 636.5092735000001,
+              "tpot_ms": 14.398314032258064,
+              "itl_p99_ms": 17.461028,
+              "throughput_tok_s": 943.8616920380883,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -7.828996125647121,
+            "tpot_ms": 4.991337399945398,
+            "itl_p99_ms": 3.7864100299131724,
+            "throughput_tok_s": -2.222659618545393
+          }
+        },
+        {
+          "seed": 2512,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 646.1683795,
+              "tpot_ms": 15.172454193548386,
+              "itl_p99_ms": 18.061397,
+              "throughput_tok_s": 915.47627810716,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 604.7929445,
+              "tpot_ms": 14.369327403225805,
+              "itl_p99_ms": 17.560533,
+              "throughput_tok_s": 973.1107463253007,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 6.403197109709395,
+            "tpot_ms": 5.293321568662807,
+            "itl_p99_ms": 2.773118823532864,
+            "throughput_tok_s": 6.295571998578247
+          }
+        },
+        {
+          "seed": 2513,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 606.6383935,
+              "tpot_ms": 15.216429548387095,
+              "itl_p99_ms": 18.398798,
+              "throughput_tok_s": 947.8660939164813,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 605.4560690000001,
+              "tpot_ms": 14.352089193548387,
+              "itl_p99_ms": 17.66303,
+              "throughput_tok_s": 973.0474438729249,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.1948977368838321,
+            "tpot_ms": 5.68030990509417,
+            "itl_p99_ms": 3.9990003694806595,
+            "throughput_tok_s": 2.656635796771348
+          }
+        },
+        {
+          "seed": 2514,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 638.0362064999999,
+              "tpot_ms": 15.161939225806453,
+              "itl_p99_ms": 18.005978,
+              "throughput_tok_s": 923.53957172391,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 597.7191445,
+              "tpot_ms": 14.411367758064515,
+              "itl_p99_ms": 17.594464,
+              "throughput_tok_s": 978.5760414147907,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 6.3189301154494855,
+            "tpot_ms": 4.950365890297361,
+            "itl_p99_ms": 2.2854298722346567,
+            "throughput_tok_s": 5.959297400559437
+          }
+        },
+        {
+          "seed": 2515,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 599.7798925,
+              "tpot_ms": 15.119667064516129,
+              "itl_p99_ms": 18.132257,
+              "throughput_tok_s": 956.5780980378415,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 600.0323745000001,
+              "tpot_ms": 14.369863306451613,
+              "itl_p99_ms": 17.71094,
+              "throughput_tok_s": 977.5449999595188,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.04209577599337411,
+            "tpot_ms": 4.9591287616657045,
+            "itl_p99_ms": 2.323577257922157,
+            "throughput_tok_s": 2.1918651456357976
+          }
+        },
+        {
+          "seed": 2516,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 604.2885865000001,
+              "tpot_ms": 15.093271338709677,
+              "itl_p99_ms": 18.314489,
+              "throughput_tok_s": 953.1971815459882,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 602.3063414999999,
+              "tpot_ms": 14.358837854838711,
+              "itl_p99_ms": 17.505124,
+              "throughput_tok_s": 975.7060680286626,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.32802952832208554,
+            "tpot_ms": 4.865966213615771,
+            "itl_p99_ms": 4.4192606192834525,
+            "throughput_tok_s": 2.3614092570193357
+          }
+        },
+        {
+          "seed": 2517,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 599.6276465000001,
+              "tpot_ms": 15.160321419354837,
+              "itl_p99_ms": 18.119126,
+              "throughput_tok_s": 955.6322457898679,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 603.3517835,
+              "tpot_ms": 14.404501451612902,
+              "itl_p99_ms": 17.564817,
+              "throughput_tok_s": 973.5209220812173,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.6210749323747079,
+            "tpot_ms": 4.985514138090748,
+            "itl_p99_ms": 3.059248001255689,
+            "throughput_tok_s": 1.8719205395338872
+          }
+        },
+        {
+          "seed": 2518,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 650.437964,
+              "tpot_ms": 15.164446935483872,
+              "itl_p99_ms": 18.233251,
+              "throughput_tok_s": 912.111123281995,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 603.534482,
+              "tpot_ms": 14.407696064516129,
+              "itl_p99_ms": 17.563796,
+              "throughput_tok_s": 973.2648295307072,
+              "itl_observed": 992,
+              "itl_possible": 992,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 29,
+                "31": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 7.211061560976158,
+            "tpot_ms": 4.990296541557294,
+            "itl_p99_ms": 3.67161621369661,
+            "throughput_tok_s": 6.7046333158032825
+          }
+        }
+      ]
+    },
+    "fixed_16": {
+      "exact_pairs": 8,
+      "absolute": {
+        "stock": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 350.17792475,
+            "ci99": [
+              347.06762549999996,
+              408.47189149999997
+            ],
+            "min": 347.06762549999996,
+            "max": 408.47189149999997
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 12.686767870967742,
+            "ci99": [
+              12.62811308064516,
+              12.784970645161291
+            ],
+            "min": 12.62811308064516,
+            "max": 12.784970645161291
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 14.2346815,
+            "ci99": [
+              13.110666,
+              14.404973
+            ],
+            "min": 13.110666,
+            "max": 14.404973
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 687.6116708268258,
+            "ci99": [
+              637.9338836601222,
+              692.29972659637
+            ],
+            "min": 637.9338836601222,
+            "max": 692.29972659637
+          }
+        },
+        "fused": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 349.4320025,
+            "ci99": [
+              348.65831000000003,
+              394.4861195
+            ],
+            "min": 348.65831000000003,
+            "max": 394.4861195
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 11.544183959677419,
+            "ci99": [
+              11.376863322580647,
+              11.60075543548387
+            ],
+            "min": 11.376863322580647,
+            "max": 11.60075543548387
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 13.116858,
+            "ci99": [
+              12.851886,
+              19.107493
+            ],
+            "min": 12.851886,
+            "max": 19.107493
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 722.6859163382844,
+            "ci99": [
+              679.2298109166951,
+              723.8178664567007
+            ],
+            "min": 679.2298109166951,
+            "max": 723.8178664567007
+          }
+        }
+      },
+      "paired_benefit_pct": {
+        "ttft_ms": {
+          "n": 8,
+          "median": -0.3040761964065834,
+          "ci99": [
+            -1.2735313758406683,
+            14.643255201808653
+          ],
+          "min": -1.2735313758406683,
+          "max": 14.643255201808653
+        },
+        "tpot_ms": {
+          "n": 8,
+          "median": 9.048483288089558,
+          "ci99": [
+            8.135480246339409,
+            10.274577752088513
+          ],
+          "min": 8.135480246339409,
+          "max": 10.274577752088513
+        },
+        "itl_p99_ms": {
+          "n": 8,
+          "median": 7.727750976389071,
+          "ci99": [
+            -36.37470751602453,
+            8.981842590055532
+          ],
+          "min": -36.37470751602453,
+          "max": 8.981842590055532
+        },
+        "throughput_tok_s": {
+          "n": 8,
+          "median": 5.018040386819719,
+          "ci99": [
+            4.211665320594976,
+            13.462834471782921
+          ],
+          "min": 4.211665320594976,
+          "max": 13.462834471782921
+        }
+      },
+      "pairs": [
+        {
+          "seed": 2511,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 351.4381885,
+              "tpot_ms": 12.69389262903226,
+              "itl_p99_ms": 14.280079,
+              "throughput_tok_s": 686.3189983197811,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 354.0515915,
+              "tpot_ms": 11.542161822580645,
+              "itl_p99_ms": 13.245305,
+              "throughput_tok_s": 718.1762880458763,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.7436309102190664,
+            "tpot_ms": 9.073109723785475,
+            "itl_p99_ms": 7.246276438666764,
+            "throughput_tok_s": 4.641761309840888
+          }
+        },
+        {
+          "seed": 2512,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 349.2449305,
+              "tpot_ms": 12.695544274193548,
+              "itl_p99_ms": 14.207992,
+              "throughput_tok_s": 688.2860422367295,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 349.4577905,
+              "tpot_ms": 11.549916532258065,
+              "itl_p99_ms": 13.100005,
+              "throughput_tok_s": 722.5720216429796,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.060948629861351085,
+            "tpot_ms": 9.023856852393642,
+            "itl_p99_ms": 7.798336316630818,
+            "throughput_tok_s": 4.98135619528629
+          }
+        },
+        {
+          "seed": 2513,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 350.1146485,
+              "tpot_ms": 12.676322322580646,
+              "itl_p99_ms": 14.404973,
+              "throughput_tok_s": 688.0221845658184,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 349.40621450000003,
+              "tpot_ms": 11.544153370967742,
+              "itl_p99_ms": 13.111141,
+              "throughput_tok_s": 722.7998110335891,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.20234343322540368,
+            "tpot_ms": 8.93136765381978,
+            "itl_p99_ms": 8.981842590055532,
+            "throughput_tok_s": 5.054724578353149
+          }
+        },
+        {
+          "seed": 2514,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 350.24120100000005,
+              "tpot_ms": 12.701397693548387,
+              "itl_p99_ms": 14.261371,
+              "throughput_tok_s": 687.2011570878333,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 348.80799449999995,
+              "tpot_ms": 11.544214548387096,
+              "itl_p99_ms": 13.065361,
+              "throughput_tok_s": 723.4508964966772,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.4092055691643475,
+            "tpot_ms": 9.110675636501615,
+            "itl_p99_ms": 8.386360610070385,
+            "throughput_tok_s": 5.274982301028153
+          }
+        },
+        {
+          "seed": 2515,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 392.3392245,
+              "tpot_ms": 12.784970645161291,
+              "itl_p99_ms": 13.917578,
+              "throughput_tok_s": 648.2363861844468,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "16": 29,
+                "15": 1,
+                "14": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 394.4861195,
+              "tpot_ms": 11.55295414516129,
+              "itl_p99_ms": 12.851886,
+              "throughput_tok_s": 679.2298109166951,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "16": 29,
+                "15": 1,
+                "14": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.5472037629518157,
+            "tpot_ms": 9.636443713433787,
+            "itl_p99_ms": 7.657165636147325,
+            "throughput_tok_s": 4.781191767817478
+          }
+        },
+        {
+          "seed": 2516,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 349.3657545,
+              "tpot_ms": 12.679643112903225,
+              "itl_p99_ms": 14.34978,
+              "throughput_tok_s": 688.602224111751,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 353.81503699999996,
+              "tpot_ms": 11.376863322580647,
+              "itl_p99_ms": 13.125671,
+              "throughput_tok_s": 723.5684126175555,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -1.2735313758406683,
+            "tpot_ms": 10.274577752088513,
+            "itl_p99_ms": 8.530507087913545,
+            "throughput_tok_s": 5.0778500680721015
+          }
+        },
+        {
+          "seed": 2517,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 347.06762549999996,
+              "tpot_ms": 12.62811308064516,
+              "itl_p99_ms": 13.110666,
+              "throughput_tok_s": 692.29972659637,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 348.97713699999997,
+              "tpot_ms": 11.60075543548387,
+              "itl_p99_ms": 13.122575,
+              "throughput_tok_s": 721.4570740960031,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.5501842752544512,
+            "tpot_ms": 8.135480246339409,
+            "itl_p99_ms": -0.09083443968444685,
+            "throughput_tok_s": 4.211665320594976
+          }
+        },
+        {
+          "seed": 2518,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 408.47189149999997,
+              "tpot_ms": 12.676307451612903,
+              "itl_p99_ms": 14.011024,
+              "throughput_tok_s": 637.9338836601222,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "16": 29,
+                "15": 1,
+                "14": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 348.65831000000003,
+              "tpot_ms": 11.536400806451613,
+              "itl_p99_ms": 19.107493,
+              "throughput_tok_s": 723.8178664567007,
+              "itl_observed": 496,
+              "itl_possible": 496,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "16": 29,
+                "15": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 14.643255201808653,
+            "tpot_ms": 8.992418726923908,
+            "itl_p99_ms": -36.37470751602453,
+            "throughput_tok_s": 13.462834471782921
+          }
+        }
+      ]
+    },
+    "fixed_64": {
+      "exact_pairs": 5,
+      "absolute": {
+        "stock": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 1123.75186825,
+            "ci99": [
+              1106.6093799999999,
+              1160.7123025
+            ],
+            "min": 1106.6093799999999,
+            "max": 1160.7123025
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 21.288269112903226,
+            "ci99": [
+              21.179411096774196,
+              21.40995356451613
+            ],
+            "min": 21.179411096774196,
+            "max": 21.40995356451613
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 27.237922,
+            "ci99": [
+              24.535826,
+              27.943963
+            ],
+            "min": 24.535826,
+            "max": 27.943963
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 1143.215853533409,
+            "ci99": [
+              1119.6414621130189,
+              1159.1160724136553
+            ],
+            "min": 1119.6414621130189,
+            "max": 1159.1160724136553
+          }
+        },
+        "fused": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 1150.64232725,
+            "ci99": [
+              1116.4981014999998,
+              1172.3905125
+            ],
+            "min": 1116.4981014999998,
+            "max": 1172.3905125
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 20.374322282258063,
+            "ci99": [
+              20.222454596774195,
+              20.645787161290322
+            ],
+            "min": 20.222454596774195,
+            "max": 20.645787161290322
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 26.3764985,
+            "ci99": [
+              25.882787,
+              28.518868
+            ],
+            "min": 25.882787,
+            "max": 28.518868
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 1140.108213703628,
+            "ci99": [
+              1132.5340707861378,
+              1168.37920517504
+            ],
+            "min": 1132.5340707861378,
+            "max": 1168.37920517504
+          }
+        }
+      },
+      "paired_benefit_pct": {
+        "ttft_ms": {
+          "n": 8,
+          "median": -0.9135182382039779,
+          "ci99": [
+            -4.490715710430409,
+            0.7863336687902965
+          ],
+          "min": -4.490715710430409,
+          "max": 0.7863336687902965
+        },
+        "tpot_ms": {
+          "n": 8,
+          "median": 4.136003328959699,
+          "ci99": [
+            3.2406983149909405,
+            4.96177877063109
+          ],
+          "min": 3.2406983149909405,
+          "max": 4.96177877063109
+        },
+        "itl_p99_ms": {
+          "n": 8,
+          "median": 3.010402002898077,
+          "ci99": [
+            -6.708553443442254,
+            6.728061442108264
+          ],
+          "min": -6.708553443442254,
+          "max": 6.728061442108264
+        },
+        "throughput_tok_s": {
+          "n": 8,
+          "median": 0.9286731302196352,
+          "ci99": [
+            -1.0194348387558347,
+            1.992507858179773
+          ],
+          "min": -1.0194348387558347,
+          "max": 1.992507858179773
+        }
+      },
+      "pairs": [
+        {
+          "seed": 2511,
+          "first_mismatch": {
+            "case": "fixed_64",
+            "request": "fixed_64-010",
+            "token_index": 21,
+            "stock_token": 2834,
+            "fused_token": 871,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1122.004481,
+              "tpot_ms": 21.40995356451613,
+              "itl_p99_ms": 24.535826,
+              "throughput_tok_s": 1144.1984281875787,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1172.3905125,
+              "tpot_ms": 20.366993693548388,
+              "itl_p99_ms": 26.181825,
+              "throughput_tok_s": 1132.5340707861378,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -4.490715710430409,
+            "tpot_ms": 4.871378482092067,
+            "itl_p99_ms": -6.708553443442254,
+            "throughput_tok_s": -1.0194348387558347
+          }
+        },
+        {
+          "seed": 2512,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1125.4992555,
+              "tpot_ms": 21.278233467741934,
+              "itl_p99_ms": 27.168742,
+              "throughput_tok_s": 1144.494405971761,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1133.4798335,
+              "tpot_ms": 20.222454596774195,
+              "itl_p99_ms": 26.579371,
+              "throughput_tok_s": 1160.5689074783418,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.7090700381187548,
+            "tpot_ms": 4.96177877063109,
+            "itl_p99_ms": 2.1692980852775716,
+            "throughput_tok_s": 1.4045067780765976
+          }
+        },
+        {
+          "seed": 2513,
+          "first_mismatch": {
+            "case": "fixed_64",
+            "request": "fixed_64-004",
+            "token_index": 16,
+            "stock_token": 323,
+            "fused_token": 11,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1120.995379,
+              "tpot_ms": 21.327111370967742,
+              "itl_p99_ms": 27.248695,
+              "throughput_tok_s": 1142.2332788792394,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1157.4490110000002,
+              "tpot_ms": 20.309777806451613,
+              "itl_p99_ms": 26.353656,
+              "throughput_tok_s": 1135.1467812353758,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -3.251898507603054,
+            "tpot_ms": 4.770142317074448,
+            "itl_p99_ms": 3.2847040931685005,
+            "throughput_tok_s": -0.6204072123355463
+          }
+        },
+        {
+          "seed": 2514,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1136.7599220000002,
+              "tpot_ms": 21.230609145161292,
+              "itl_p99_ms": 27.537838,
+              "throughput_tok_s": 1138.2390130935985,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1127.8211959999999,
+              "tpot_ms": 20.386874161290322,
+              "itl_p99_ms": 26.399341,
+              "throughput_tok_s": 1160.9185148743563,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.7863336687902965,
+            "tpot_ms": 3.9741440205603675,
+            "itl_p99_ms": 4.134300593968201,
+            "throughput_tok_s": 1.992507858179773
+          }
+        },
+        {
+          "seed": 2515,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1160.5551165000002,
+              "tpot_ms": 21.298304758064518,
+              "itl_p99_ms": 26.975036,
+              "throughput_tok_s": 1121.9222194903125,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 1169.3273505,
+              "tpot_ms": 20.39972643548387,
+              "itl_p99_ms": 28.518868,
+              "throughput_tok_s": 1133.794303611697,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.7558653505793921,
+            "tpot_ms": 4.21901335710958,
+            "itl_p99_ms": -5.723187913447092,
+            "throughput_tok_s": 1.0581913714818751
+          }
+        },
+        {
+          "seed": 2516,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1160.7123025,
+              "tpot_ms": 21.179411096774196,
+              "itl_p99_ms": 27.943963,
+              "throughput_tok_s": 1119.6414621130189,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            },
+            "fused": {
+              "ttft_ms": 1171.5467515,
+              "tpot_ms": 20.321010983870966,
+              "itl_p99_ms": 26.063876,
+              "throughput_tok_s": 1134.0496286851846,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "62": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.9334310471823356,
+            "tpot_ms": 4.052993300809819,
+            "itl_p99_ms": 6.728061442108264,
+            "throughput_tok_s": 1.2868553960992375
+          }
+        },
+        {
+          "seed": 2517,
+          "first_mismatch": null,
+          "same_submission_order": true,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1106.6093799999999,
+              "tpot_ms": 21.22010764516129,
+              "itl_p99_ms": 27.227149,
+              "throughput_tok_s": 1159.1160724136553,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1116.4981014999998,
+              "tpot_ms": 20.381650870967743,
+              "itl_p99_ms": 26.482187,
+              "throughput_tok_s": 1168.37920517504,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.8936054292256203,
+            "tpot_ms": 3.9512371389159027,
+            "itl_p99_ms": 2.7360999126276533,
+            "throughput_tok_s": 0.7991548889573953
+          }
+        },
+        {
+          "seed": 2518,
+          "first_mismatch": {
+            "case": "fixed_64",
+            "request": "fixed_64-009",
+            "token_index": 5,
+            "stock_token": 17,
+            "fused_token": 16,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": true,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1113.9891295,
+              "tpot_ms": 21.3372635,
+              "itl_p99_ms": 27.253997,
+              "throughput_tok_s": 1150.66327009223,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "64": 29,
+                "63": 2
+              },
+              "mixed_steps": 1
+            },
+            "fused": {
+              "ttft_ms": 1143.8356435,
+              "tpot_ms": 20.645787161290322,
+              "itl_p99_ms": 25.882787,
+              "throughput_tok_s": 1145.0696461718803,
+              "itl_observed": 1984,
+              "itl_possible": 1984,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 29,
+                "63": 1,
+                "61": 1
+              },
+              "mixed_steps": 2
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -2.6792464315514732,
+            "tpot_ms": 3.2406983149909405,
+            "itl_p99_ms": 5.031225328160115,
+            "throughput_tok_s": -0.4861217061270564
+          }
+        }
+      ]
+    },
+    "staggered": {
+      "exact_pairs": 5,
+      "absolute": {
+        "stock": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 1039.5942532499998,
+            "ci99": [
+              1022.1387609999999,
+              1077.989924
+            ],
+            "min": 1022.1387609999999,
+            "max": 1077.989924
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 38.19567799193548,
+            "ci99": [
+              23.51037693548387,
+              38.377060161290316
+            ],
+            "min": 23.51037693548387,
+            "max": 38.377060161290316
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 527.545605,
+            "ci99": [
+              518.321635,
+              529.477355
+            ],
+            "min": 518.321635,
+            "max": 529.477355
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 1100.4301293119609,
+            "ci99": [
+              1073.4294274834483,
+              1102.987458478231
+            ],
+            "min": 1073.4294274834483,
+            "max": 1102.987458478231
+          }
+        },
+        "fused": {
+          "ttft_ms": {
+            "n": 8,
+            "median": 1045.8245265,
+            "ci99": [
+              1033.883702,
+              1060.787199
+            ],
+            "min": 1033.883702,
+            "max": 1060.787199
+          },
+          "tpot_ms": {
+            "n": 8,
+            "median": 37.270806717741934,
+            "ci99": [
+              23.10277214516129,
+              37.317641903225805
+            ],
+            "min": 23.10277214516129,
+            "max": 37.317641903225805
+          },
+          "itl_p99_ms": {
+            "n": 8,
+            "median": 528.1625835,
+            "ci99": [
+              519.863483,
+              529.12724
+            ],
+            "min": 519.863483,
+            "max": 529.12724
+          },
+          "throughput_tok_s": {
+            "n": 8,
+            "median": 1119.0471263479517,
+            "ci99": [
+              1090.637042807925,
+              1123.2139539361629
+            ],
+            "min": 1090.637042807925,
+            "max": 1123.2139539361629
+          }
+        }
+      },
+      "paired_benefit_pct": {
+        "ttft_ms": {
+          "n": 8,
+          "median": -0.5669087793252601,
+          "ci99": [
+            -2.7954724534705306,
+            3.671127124561135
+          ],
+          "min": -2.7954724534705306,
+          "max": 3.671127124561135
+        },
+        "tpot_ms": {
+          "n": 8,
+          "median": 2.6936147614603416,
+          "ci99": [
+            -58.720883352969956,
+            39.42237440863399
+          ],
+          "min": -58.720883352969956,
+          "max": 39.42237440863399
+        },
+        "itl_p99_ms": {
+          "n": 8,
+          "median": 0.03881701733627771,
+          "ci99": [
+            -2.084729687195097,
+            1.733331813328442
+          ],
+          "min": -2.084729687195097,
+          "max": 1.733331813328442
+        },
+        "throughput_tok_s": {
+          "n": 8,
+          "median": 1.7086549547033205,
+          "ci99": [
+            -1.0707432125039762,
+            4.416708095167906
+          ],
+          "min": -1.0707432125039762,
+          "max": 4.416708095167906
+        }
+      },
+      "pairs": [
+        {
+          "seed": 2511,
+          "first_mismatch": null,
+          "same_submission_order": false,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1022.1387609999999,
+              "tpot_ms": 38.377060161290316,
+              "itl_p99_ms": 522.477009,
+              "throughput_tok_s": 1102.987458478231,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1050.7123685,
+              "tpot_ms": 37.266045016129034,
+              "itl_p99_ms": 528.331068,
+              "throughput_tok_s": 1117.2545807928793,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -2.7954724534705306,
+            "tpot_ms": 2.894998054806519,
+            "itl_p99_ms": -1.1204433686382567,
+            "throughput_tok_s": 1.2934981449682446
+          }
+        },
+        {
+          "seed": 2512,
+          "first_mismatch": {
+            "case": "staggered",
+            "request": "staggered-051",
+            "token_index": 29,
+            "stock_token": 12260,
+            "fused_token": 58414,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": false,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1035.6382765,
+              "tpot_ms": 38.24239420967742,
+              "itl_p99_ms": 529.033387,
+              "throughput_tok_s": 1101.873601122234,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1053.820147,
+              "tpot_ms": 23.17355085483871,
+              "itl_p99_ms": 519.863483,
+              "throughput_tok_s": 1092.6456136478096,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 28,
+                "63": 1,
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 6
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -1.7556197866157017,
+            "tpot_ms": 39.40350405944372,
+            "itl_p99_ms": 1.733331813328442,
+            "throughput_tok_s": -0.8374814919811109
+          }
+        },
+        {
+          "seed": 2513,
+          "first_mismatch": null,
+          "same_submission_order": false,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1035.757214,
+              "tpot_ms": 38.137467290322576,
+              "itl_p99_ms": 527.572435,
+              "throughput_tok_s": 1102.4413588294276,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1060.787199,
+              "tpot_ms": 23.10277214516129,
+              "itl_p99_ms": 520.091726,
+              "throughput_tok_s": 1090.637042807925,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 28,
+                "63": 1,
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 6
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -2.4165880441553096,
+            "tpot_ms": 39.42237440863399,
+            "itl_p99_ms": 1.4179491769694235,
+            "throughput_tok_s": -1.0707432125039762
+          }
+        },
+        {
+          "seed": 2514,
+          "first_mismatch": {
+            "case": "staggered",
+            "request": "staggered-075",
+            "token_index": 16,
+            "stock_token": 20,
+            "fused_token": 17,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": false,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1044.669406,
+              "tpot_ms": 38.340145209677424,
+              "itl_p99_ms": 529.477355,
+              "throughput_tok_s": 1096.9412608861667,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1033.883702,
+              "tpot_ms": 37.317641903225805,
+              "itl_p99_ms": 528.243779,
+              "throughput_tok_s": 1123.2139539361629,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 1.032451408843105,
+            "tpot_ms": 2.6669260141287325,
+            "itl_p99_ms": 0.2329799354686228,
+            "throughput_tok_s": 2.3950865909421366
+          }
+        },
+        {
+          "seed": 2515,
+          "first_mismatch": null,
+          "same_submission_order": false,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1040.7512705,
+              "tpot_ms": 38.24294806451613,
+              "itl_p99_ms": 527.518775,
+              "throughput_tok_s": 1099.3605693427492,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1051.0733015,
+              "tpot_ms": 37.20262380645161,
+              "itl_p99_ms": 526.731895,
+              "throughput_tok_s": 1117.2252044356467,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.9917865384916821,
+            "tpot_ms": 2.7203035087919507,
+            "itl_p99_ms": 0.14916625479348986,
+            "throughput_tok_s": 1.6250023505552738
+          }
+        },
+        {
+          "seed": 2516,
+          "first_mismatch": {
+            "case": "staggered",
+            "request": "staggered-035",
+            "token_index": 9,
+            "stock_token": 3897,
+            "fused_token": 3003,
+            "stock_top_logprobs": null,
+            "fused_top_logprobs": null,
+            "stock_logit_margin": null,
+            "fused_logit_margin": null
+          },
+          "same_submission_order": false,
+          "same_scheduler_counts": false,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1077.989924,
+              "tpot_ms": 23.51037693548387,
+              "itl_p99_ms": 518.321635,
+              "throughput_tok_s": 1073.4294274834483,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "64": 28,
+                "63": 1,
+                "32": 29,
+                "31": 1,
+                "30": 1
+              },
+              "mixed_steps": 6
+            },
+            "fused": {
+              "ttft_ms": 1038.4155435,
+              "tpot_ms": 37.315877951612904,
+              "itl_p99_ms": 529.12724,
+              "throughput_tok_s": 1120.8396719030243,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 3.671127124561135,
+            "tpot_ms": -58.720883352969956,
+            "itl_p99_ms": -2.084729687195097,
+            "throughput_tok_s": 4.416708095167906
+          }
+        },
+        {
+          "seed": 2517,
+          "first_mismatch": null,
+          "same_submission_order": false,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1042.9141485,
+              "tpot_ms": 38.14896177419355,
+              "itl_p99_ms": 527.359671,
+              "throughput_tok_s": 1098.5568272906405,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1040.9366845,
+              "tpot_ms": 37.27556841935484,
+              "itl_p99_ms": 528.081388,
+              "throughput_tok_s": 1121.1234466246167,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": 0.18960947100431963,
+            "tpot_ms": 2.289428897196179,
+            "itl_p99_ms": -0.13685479563337688,
+            "throughput_tok_s": 2.054205915740563
+          }
+        },
+        {
+          "seed": 2518,
+          "first_mismatch": null,
+          "same_submission_order": false,
+          "same_scheduler_counts": true,
+          "timing": {
+            "stock": {
+              "ttft_ms": 1038.437236,
+              "tpot_ms": 38.10843941935484,
+              "itl_p99_ms": 528.592569,
+              "throughput_tok_s": 1101.4996892811726,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            },
+            "fused": {
+              "ttft_ms": 1039.912139,
+              "tpot_ms": 37.29447014516129,
+              "itl_p99_ms": 528.970683,
+              "throughput_tok_s": 1121.2419514728833,
+              "itl_observed": 2976,
+              "itl_possible": 2976,
+              "itl_coverage": 1.0,
+              "pure_decode_step_counts": {
+                "1": 1,
+                "32": 30,
+                "64": 27,
+                "63": 1,
+                "33": 1,
+                "31": 2
+              },
+              "mixed_steps": 4
+            }
+          },
+          "benefit_pct": {
+            "ttft_ms": -0.142031020158838,
+            "tpot_ms": 2.135929171059523,
+            "itl_p99_ms": -0.07153222012093444,
+            "throughput_tok_s": 1.7923075588513673
+          }
+        }
+      ]
+    }
+  }
+}

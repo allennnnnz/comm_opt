@@ -21,6 +21,7 @@ VALIDATION_SEED = 2510
 PROMPT_TOKENS = 128
 OUTPUT_TOKENS = 32
 AWQ_BACKENDS = {"auto_awq", "awq", "awq_marlin"}
+VALIDATION_SCHEDULER = "commopt_m25.validation.ValidationScheduler"
 
 
 def planned_arms(phase):
@@ -77,7 +78,7 @@ async def collect_request(engine, request, start, release, *, logprobs):
     from vllm.sampling_params import RequestOutputKind, SamplingParams
 
     offset = request["offset_ms"]
-    if offset is None:
+    if offset is None and release is not None:
         await release.wait()
     elif offset:
         await asyncio.sleep(max(0.0, offset / 1000 - relative_ns(start) / 1_000_000_000))
@@ -140,11 +141,12 @@ def scheduler_logger(sink):
     return IterationLogger
 
 
-async def collect_case(engine, case, seed, sink, *, logprobs=False):
+async def collect_case(engine, case, seed, sink, *, logprobs=False, align_cohorts=False):
     if engine.get_num_unfinished_requests():
         raise RuntimeError("cannot start a case with unfinished requests")
     pending = make_requests(case, seed)
-    release = asyncio.Event() if any(request["offset_ms"] is None for request in pending) else None
+    needs_client_release = not align_cohorts and any(request["offset_ms"] is None for request in pending)
+    release = asyncio.Event() if needs_client_release else None
     start = time.monotonic_ns()
     sink.update(origin=start, events=[])
     try:
@@ -157,7 +159,7 @@ async def collect_case(engine, case, seed, sink, *, logprobs=False):
         sink.update(origin=None, events=[])
 
 
-def engine_args(model_path, seed, graph):
+def engine_args(model_path, seed, graph, *, align_cohorts=False):
     from vllm.config import CompilationConfig
     from vllm.config.compilation import CompilationMode, CUDAGraphMode
     from vllm.engine.arg_utils import AsyncEngineArgs
@@ -173,6 +175,7 @@ def engine_args(model_path, seed, graph):
         max_model_len=512, max_num_seqs=64, max_num_batched_tokens=8192,
         gpu_memory_utilization=0.80, enable_prefix_caching=False, stream_interval=1,
         disable_log_stats=True, enable_logging_iteration_details=True, compilation_config=compilation,
+        scheduler_cls=VALIDATION_SCHEDULER if align_cohorts else None,
     )
 
 
@@ -181,7 +184,9 @@ async def run(args, state):
 
     sink = {"origin": None, "events": []}
     before = time.monotonic_ns()
-    llm = AsyncLLM.from_engine_args(engine_args(args.model_path, args.seed, args.graph),
+    align_cohorts = args.phase == "validation"
+    llm = AsyncLLM.from_engine_args(engine_args(args.model_path, args.seed, args.graph,
+                                               align_cohorts=align_cohorts),
                                      stat_loggers=[scheduler_logger(sink)])
     state["engine_startup_ns"] = relative_ns(before)
     try:
@@ -194,7 +199,8 @@ async def run(args, state):
                                capture_sizes=config.compilation_config.cudagraph_capture_sizes,
                                max_num_seqs=scheduler.max_num_seqs,
                                max_num_batched_tokens=scheduler.max_num_batched_tokens,
-                               max_model_len=model.max_model_len)
+                               max_model_len=model.max_model_len, scheduler_cls=scheduler.scheduler_cls,
+                               async_scheduling=scheduler.async_scheduling)
         expected_graph = "FULL_DECODE_ONLY" if args.graph else "NONE"
         if (resolved_graph != expected_graph or str(model.dtype) != "torch.float16"
                 or model.hf_text_config.hidden_size != MODELS[args.model][2]
@@ -206,7 +212,8 @@ async def run(args, state):
         if state["warmup"]["errors"]:
             raise RuntimeError("warm-up stream failed")
         for case in workload_cases(args.phase, args.seed):
-            result = await collect_case(llm, case, args.seed, sink, logprobs=args.phase == "validation")
+            result = await collect_case(llm, case, args.seed, sink, logprobs=align_cohorts,
+                                        align_cohorts=align_cohorts)
             state["workloads"].append(result)
             if errors := [r["error"] for r in result["requests"] if r["error"]]:
                 raise RuntimeError(f"{case['name']} failed: {errors[0]}")

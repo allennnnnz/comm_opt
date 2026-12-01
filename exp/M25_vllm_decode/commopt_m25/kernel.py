@@ -20,7 +20,7 @@ def filesha(path):
 
 def load_libraries(build, hidden):
     manifest = json.loads((build / "manifest.json").read_text())
-    if manifest["implementation"] != "rounded_ar_fixed_landing_stride":
+    if manifest["implementation"] != "vllm_0_33_tp8_ar_and_rms_rounding":
         raise RuntimeError("unexpected M25 arithmetic or storage revision")
     functions = {}
     for key, (width, stride, rotated) in KERNELS.items():

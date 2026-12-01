@@ -1,0 +1,1928 @@
+{
+ "entry": {
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "sglang_custom_v2",
+  "group": {
+   "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_052244_415760/source/external_sglang.py",
+   "system_libstdcxx": true,
+   "env": {
+    "SGLANG_JIT_CACHE_DIR": "/tmp/m24-candidate-sglang-jit",
+    "SGLANG_CACHE_DIR": "/tmp/m24-candidate-sglang-p2p",
+    "PYTHONPATH": "/tmp/m24-candidate-sglang/python",
+    "CUDA_HOME": "/usr/local/cuda-13.4"
+   },
+   "artifacts": [
+    "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_cuda_ipc/build-57f523e4cb820030/deps-1b18cef17665eb20/sgl_kernel_jit_cuda_ipc.so",
+    "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_communicator/build-42d8c0dce056a3cb/deps-666471f17c9260e7/sgl_kernel_jit_communicator.so",
+    "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_custom_all_reduce_bf16_t_8_false/build-6e08607cbf8142a8/deps-2cac41a9a9d5d18c/sgl_kernel_jit_custom_all_reduce_bf16_t_8_false.so"
+   ],
+   "impls": [
+    "sglang_auto",
+    "sglang_one_push",
+    "sglang_one_pull",
+    "sglang_two_pull"
+   ],
+   "options": {
+    "sglang_auto": {
+     "variant": "auto",
+     "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+     "python_source": "/tmp/m24-candidate-sglang/python"
+    },
+    "sglang_one_push": {
+     "variant": "one_push",
+     "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+     "python_source": "/tmp/m24-candidate-sglang/python"
+    },
+    "sglang_one_pull": {
+     "variant": "one_pull",
+     "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+     "python_source": "/tmp/m24-candidate-sglang/python"
+    },
+    "sglang_two_pull": {
+     "variant": "two_pull",
+     "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+     "python_source": "/tmp/m24-candidate-sglang/python"
+    }
+   }
+  },
+  "cells": [
+   [
+    "prototype",
+    5120,
+    1
+   ],
+   [
+    "prototype",
+    5120,
+    32
+   ],
+   [
+    "prototype",
+    8192,
+    64
+   ],
+   [
+    "vllm_default",
+    5120,
+    1
+   ],
+   [
+    "vllm_default",
+    5120,
+    32
+   ],
+   [
+    "vllm_default",
+    8192,
+    64
+   ],
+   [
+    "sglang_auto",
+    5120,
+    1
+   ],
+   [
+    "sglang_auto",
+    5120,
+    32
+   ],
+   [
+    "sglang_auto",
+    8192,
+    64
+   ],
+   [
+    "sglang_one_push",
+    5120,
+    1
+   ],
+   [
+    "sglang_one_push",
+    5120,
+    32
+   ],
+   [
+    "sglang_one_push",
+    8192,
+    64
+   ],
+   [
+    "sglang_one_pull",
+    5120,
+    1
+   ],
+   [
+    "sglang_one_pull",
+    5120,
+    32
+   ],
+   [
+    "sglang_one_pull",
+    8192,
+    64
+   ],
+   [
+    "sglang_two_pull",
+    5120,
+    1
+   ],
+   [
+    "sglang_two_pull",
+    5120,
+    32
+   ],
+   [
+    "sglang_two_pull",
+    8192,
+    64
+   ]
+  ],
+  "probe": true
+ },
+ "order": [
+  [
+   "prototype",
+   5120,
+   1
+  ],
+  [
+   "vllm_default",
+   8192,
+   64
+  ],
+  [
+   "sglang_two_pull",
+   5120,
+   32
+  ],
+  [
+   "sglang_one_pull",
+   5120,
+   1
+  ],
+  [
+   "prototype",
+   8192,
+   64
+  ],
+  [
+   "vllm_default",
+   5120,
+   32
+  ],
+  [
+   "prototype",
+   5120,
+   32
+  ],
+  [
+   "sglang_one_push",
+   5120,
+   32
+  ],
+  [
+   "sglang_one_push",
+   8192,
+   64
+  ],
+  [
+   "sglang_auto",
+   8192,
+   64
+  ],
+  [
+   "sglang_two_pull",
+   8192,
+   64
+  ],
+  [
+   "sglang_two_pull",
+   5120,
+   1
+  ],
+  [
+   "sglang_one_pull",
+   5120,
+   32
+  ],
+  [
+   "sglang_one_pull",
+   8192,
+   64
+  ],
+  [
+   "sglang_auto",
+   5120,
+   1
+  ],
+  [
+   "sglang_one_push",
+   5120,
+   1
+  ],
+  [
+   "vllm_default",
+   5120,
+   1
+  ],
+  [
+   "sglang_auto",
+   5120,
+   32
+  ]
+ ],
+ "rows": [
+  {
+   "impl": "prototype",
+   "ctas": 64,
+   "order": 0,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    10.15552043914795,
+    10.268160104751587,
+    10.181119441986084,
+    10.270719528198242,
+    10.071040391921997,
+    10.270719528198242,
+    10.183680057525635,
+    10.275839567184448
+   ],
+   "max_us": 10.275839567184448,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    41,
+    38,
+    38,
+    38,
+    37,
+    38,
+    38,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501,
+    0.004373094066977501
+   ],
+   "max_rel_err": 0.004373094066977501,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "void (anonymous namespace)::fused_ar_norm_kernel<__nv_bfloat16>((anonymous namespace)::Args)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "vllm_default",
+   "ctas": null,
+   "order": 1,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    27.000720500946045,
+    26.936800479888916,
+    27.13344097137451,
+    27.03511953353882,
+    27.017359733581543,
+    26.97848081588745,
+    27.108960151672363,
+    26.89255952835083
+   ],
+   "max_us": 27.13344097137451,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    40,
+    37,
+    38,
+    38,
+    37,
+    38,
+    38,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042
+   ],
+   "max_rel_err": 0.0059583755210042,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void vllm::cross_device_reduce_2stage<__nv_bfloat16, 8>(vllm::RankData*, vllm::RankSignals, vllm::Signal*, __nv_bfloat16*, int, int)",
+     "grid": [
+      36,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_two_pull",
+   "ctas": null,
+   "order": 2,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    16.56816005706787,
+    16.552319526672363,
+    16.46016001701355,
+    16.425360441207886,
+    16.555039882659912,
+    16.554559469223022,
+    16.417440176010132,
+    16.42832040786743
+   ],
+   "max_us": 16.56816005706787,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    37,
+    38,
+    38,
+    37,
+    38,
+    37,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823
+   ],
+   "max_rel_err": 0.005595561116933823,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      32,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_2shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_pull",
+   "ctas": null,
+   "order": 3,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    8.306639790534973,
+    7.6738399267196655,
+    8.226400017738342,
+    8.186560273170471,
+    8.291839957237244,
+    7.6524800062179565,
+    8.22920024394989,
+    8.140479922294617
+   ],
+   "max_us": 8.306639790534973,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885
+   ],
+   "max_rel_err": 0.004622147884219885,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "prototype",
+   "ctas": 64,
+   "order": 4,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    19.517439603805542,
+    19.50279951095581,
+    19.504239559173584,
+    19.62048053741455,
+    19.50144052505493,
+    19.506319761276245,
+    19.503120183944702,
+    19.651039838790894
+   ],
+   "max_us": 19.651039838790894,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156,
+    0.004767175298184156
+   ],
+   "max_rel_err": 0.004767175298184156,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "void (anonymous namespace)::fused_ar_norm_kernel<__nv_bfloat16>((anonymous namespace)::Args)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "vllm_default",
+   "ctas": null,
+   "order": 5,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    22.084081172943115,
+    21.970319747924805,
+    22.021920680999756,
+    22.087039947509766,
+    22.00551986694336,
+    22.0033597946167,
+    22.000479698181152,
+    22.080719470977783
+   ],
+   "max_us": 22.087039947509766,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    38,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823
+   ],
+   "max_rel_err": 0.005595561116933823,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      32,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void vllm::cross_device_reduce_2stage<__nv_bfloat16, 8>(vllm::RankData*, vllm::RankSignals, vllm::Signal*, __nv_bfloat16*, int, int)",
+     "grid": [
+      36,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "prototype",
+   "ctas": 64,
+   "order": 6,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    11.700639724731445,
+    11.918400526046753,
+    11.675440073013306,
+    11.773840188980103,
+    11.754560470581055,
+    11.893999576568604,
+    11.698319911956787,
+    11.79263949394226
+   ],
+   "max_us": 11.918400526046753,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    38,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546,
+    0.004186912439763546
+   ],
+   "max_rel_err": 0.004186912439763546,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "void (anonymous namespace)::fused_ar_norm_kernel<__nv_bfloat16>((anonymous namespace)::Args)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_push",
+   "ctas": null,
+   "order": 7,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    23.38711977005005,
+    23.371920585632324,
+    23.296000957489014,
+    22.96367883682251,
+    23.39927911758423,
+    23.34847927093506,
+    23.236560821533203,
+    23.10472011566162
+   ],
+   "max_us": 23.39927911758423,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823
+   ],
+   "max_rel_err": 0.005595561116933823,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      32,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_push",
+   "ctas": null,
+   "order": 8,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    68.71032238006592,
+    68.85287761688232,
+    68.82520198822021,
+    68.80472183227539,
+    68.7007999420166,
+    68.8642406463623,
+    68.64312171936035,
+    68.81112098693848
+   ],
+   "max_us": 68.8642406463623,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042
+   ],
+   "max_rel_err": 0.0059583755210042,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_auto",
+   "ctas": null,
+   "order": 9,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    69.73519802093506,
+    69.7923994064331,
+    69.75736141204834,
+    69.6457576751709,
+    69.77672100067139,
+    69.7819185256958,
+    69.69255924224854,
+    69.64816093444824
+   ],
+   "max_us": 69.7923994064331,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    38,
+    38,
+    37,
+    38,
+    38,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042
+   ],
+   "max_rel_err": 0.0059583755210042,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_two_pull",
+   "ctas": null,
+   "order": 10,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    23.200159072875977,
+    23.107120990753174,
+    23.083679676055908,
+    23.213601112365723,
+    23.235759735107422,
+    23.121519088745117,
+    23.090319633483887,
+    23.17728042602539
+   ],
+   "max_us": 23.235759735107422,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    40,
+    37,
+    38,
+    38,
+    37,
+    39,
+    38,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042
+   ],
+   "max_rel_err": 0.0059583755210042,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_2shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_two_pull",
+   "ctas": null,
+   "order": 11,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    12.453680038452148,
+    12.303040027618408,
+    12.31160044670105,
+    12.389440536499023,
+    12.436000108718872,
+    12.329280376434326,
+    12.266960144042969,
+    12.380880117416382
+   ],
+   "max_us": 12.453680038452148,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    40,
+    37,
+    37,
+    38,
+    37,
+    39,
+    38,
+    40
+   ],
+   "per_rank_rel_err": [
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885
+   ],
+   "max_rel_err": 0.004622147884219885,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_2shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_pull",
+   "ctas": null,
+   "order": 12,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    20.068480968475342,
+    20.04415988922119,
+    19.974639415740967,
+    19.930959939956665,
+    20.039761066436768,
+    20.024080276489258,
+    19.989999532699585,
+    19.9127995967865
+   ],
+   "max_us": 20.068480968475342,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    38,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823
+   ],
+   "max_rel_err": 0.005595561116933823,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      32,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_pull",
+   "ctas": null,
+   "order": 13,
+   "dtype": "bfloat16",
+   "hidden": 8192,
+   "tokens": 64,
+   "bytes": 1048576,
+   "per_rank_us": [
+    67.0792818069458,
+    67.18967914581299,
+    67.17472076416016,
+    67.08975791931152,
+    67.04495906829834,
+    67.19232082366943,
+    67.31704235076904,
+    67.12207794189453
+   ],
+   "max_us": 67.31704235076904,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    35,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042,
+    0.0059583755210042
+   ],
+   "max_rel_err": 0.0059583755210042,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      64,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_pull_kernel<sglang::LoadStoreImpl<sglang::device::AlignedVector<__nv_bfloat162, 4ul>, 8u, true>, __nv_bfloat16, 8u, false>(sglang::AllReducePullParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_auto",
+   "ctas": null,
+   "order": 14,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    6.759039759635925,
+    6.6601598262786865,
+    6.647040247917175,
+    6.779680252075195,
+    6.762719750404358,
+    6.647679805755615,
+    6.629599928855896,
+    6.7689597606658936
+   ],
+   "max_us": 6.779680252075195,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885
+   ],
+   "max_rel_err": 0.004622147884219885,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_one_push",
+   "ctas": null,
+   "order": 15,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    6.727120280265808,
+    6.790559887886047,
+    6.69264018535614,
+    6.69871985912323,
+    6.663680076599121,
+    6.846879720687866,
+    6.672559976577759,
+    6.610879898071289
+   ],
+   "max_us": 6.846879720687866,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885
+   ],
+   "max_rel_err": 0.004622147884219885,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "vllm_default",
+   "ctas": null,
+   "order": 16,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 1,
+   "bytes": 10240,
+   "per_rank_us": [
+    9.449759721755981,
+    9.63047981262207,
+    9.60648000240326,
+    9.597200155258179,
+    9.44495975971222,
+    9.634079933166504,
+    9.558799862861633,
+    9.616320133209229
+   ],
+   "max_us": 9.634079933166504,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    39,
+    36,
+    37,
+    37,
+    36,
+    37,
+    37,
+    39
+   ],
+   "per_rank_rel_err": [
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885,
+    0.004622147884219885
+   ],
+   "max_rel_err": 0.004622147884219885,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void vllm::cross_device_reduce_1stage<__nv_bfloat16, 8>(vllm::RankData*, vllm::RankSignals, vllm::Signal*, __nv_bfloat16*, int, int)",
+     "grid": [
+      2,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "impl": "sglang_auto",
+   "ctas": null,
+   "order": 17,
+   "dtype": "bfloat16",
+   "hidden": 5120,
+   "tokens": 32,
+   "bytes": 327680,
+   "per_rank_us": [
+    23.028640747070312,
+    22.983999252319336,
+    23.01151990890503,
+    22.918879985809326,
+    22.96135902404785,
+    22.996718883514404,
+    22.979519367218018,
+    22.949280738830566
+   ],
+   "max_us": 23.028640747070312,
+   "sm_mhz": [
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410,
+    1410
+   ],
+   "mem_mhz": [
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593,
+    1593
+   ],
+   "pstate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "temp_c": [
+    38,
+    35,
+    37,
+    36,
+    35,
+    37,
+    36,
+    38
+   ],
+   "per_rank_rel_err": [
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823,
+    0.005595561116933823
+   ],
+   "max_rel_err": 0.005595561116933823,
+   "correct": true,
+   "error": "",
+   "cuda_kernels_rank0": [
+    {
+     "kernel": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BFloat16*, long, c10::BFloat16*, c10::BFloat16 const*, float, int, int, long)",
+     "grid": [
+      32,
+      1,
+      1
+     ]
+    },
+    {
+     "kernel": "void sglang::all_reduce_1shot_push_kernel<__nv_bfloat16, 8u, false>(sglang::AllReducePushParams<8u>)",
+     "grid": [
+      108,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "skipped": [],
+ "complete": true,
+ "error": "",
+ "discarded": {
+  "impl": "vllm_default",
+  "ctas": null,
+  "order": -1,
+  "dtype": "bfloat16",
+  "hidden": 5120,
+  "tokens": 32,
+  "bytes": 327680,
+  "per_rank_us": [
+   355.6377410888672,
+   302.0057678222656,
+   146.64959907531738,
+   20.876801013946533,
+   30.832641124725342,
+   26.557440757751465,
+   23.22432041168213,
+   28.76159906387329
+  ],
+  "max_us": 355.6377410888672,
+  "sm_mhz": [
+   1410,
+   1410,
+   1410,
+   1410,
+   1410,
+   1410,
+   1410,
+   1410
+  ],
+  "mem_mhz": [
+   1593,
+   1593,
+   1593,
+   1593,
+   1593,
+   1593,
+   1593,
+   1593
+  ],
+  "pstate": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "temp_c": [
+   42,
+   39,
+   38,
+   38,
+   37,
+   38,
+   38,
+   40
+  ],
+  "per_rank_rel_err": [
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823,
+   0.005595561116933823
+  ],
+  "max_rel_err": 0.005595561116933823,
+  "correct": true,
+  "error": "",
+  "cuda_kernels_rank0": null
+ }
+}

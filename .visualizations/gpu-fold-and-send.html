@@ -1,0 +1,295 @@
+<section id="commopt-fold-send" aria-labelledby="commopt-fold-title">
+  <h2 id="commopt-fold-title">八張顯卡，兩筆資料</h2>
+  <div class="viz-controls" aria-label="流程控制">
+    <button type="button" class="btn" data-prev disabled>上一步</button>
+    <button type="button" class="btn btn-primary" data-next>下一步</button>
+    <span class="text-small text-muted tabular-nums" data-position>1 / 5</span>
+  </div>
+  <div class="fold-heading" aria-live="polite" aria-atomic="true">
+    <h3 data-stage>開頭等輸入就緒</h3>
+    <div class="text-muted" data-detail>每張卡都先算出 A、B 各一份。等八張卡的輸入都準備好，再開始讀取。</div>
+  </div>
+  <figure aria-label="八張顯卡分工處理 A 與 B，再交換結果">
+    <ol class="fold-device-grid" data-devices aria-label="八張顯卡手上的資料"></ol>
+    <svg class="fold-links" data-links aria-hidden="true" hidden></svg>
+    <div class="fold-owners" aria-label="負責加總與正規化的顯卡">
+      <div class="fold-owner" data-owner="a">
+        <span class="fold-mark" data-kind="a">A</span>
+        <div><div>顯卡 1 負責 A</div><div class="text-small text-muted" data-owner-status>等八份輸入</div></div>
+      </div>
+      <div class="fold-owner" data-owner="b">
+        <span class="fold-mark" data-kind="b">B</span>
+        <div><div>顯卡 2 負責 B</div><div class="text-small text-muted" data-owner-status>等八份輸入</div></div>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<style>
+  #commopt-fold-send {
+    --fold-a: var(--viz-series-1, var(--blue));
+    --fold-b: var(--viz-series-2, var(--purple));
+    display: grid;
+    gap: var(--font-size-base);
+    color: var(--foreground);
+  }
+  #commopt-fold-send .fold-heading {
+    display: grid;
+    gap: calc(var(--font-size-base) * .25);
+  }
+  #commopt-fold-send figure { margin: 0; }
+  #commopt-fold-send .fold-device-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: calc(var(--font-size-base) * .25);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #commopt-fold-send .fold-device {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--font-size-base) * .28);
+  }
+  #commopt-fold-send .fold-rank {
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  #commopt-fold-send .fold-mark {
+    --fold-color: var(--fold-a);
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: 100%;
+    height: 2em;
+    max-width: 3.25em;
+    background: color-mix(in srgb, var(--fold-color) 15%, var(--background));
+    color: var(--foreground);
+    border-radius: .24em;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  #commopt-fold-send .fold-mark[data-kind="b"] {
+    --fold-color: var(--fold-b);
+    border-radius: 1em;
+  }
+  #commopt-fold-send .fold-mark[data-state="pending"] {
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  #commopt-fold-send .fold-mark[data-state="ready"] {
+    background: color-mix(in srgb, var(--fold-color) 28%, var(--background));
+  }
+  #commopt-fold-send .fold-owners {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--font-size-base) * .65);
+    margin-top: calc(var(--font-size-base) * .75);
+  }
+  #commopt-fold-send .fold-owner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--font-size-base) * .55);
+    min-width: 0;
+  }
+  #commopt-fold-send .fold-owner .fold-mark {
+    width: 2em;
+    flex: 0 0 2em;
+  }
+  #commopt-fold-send .fold-links {
+    display: block;
+    width: 100%;
+    height: 65px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #commopt-fold-send .fold-links[hidden] { display: none; }
+  #commopt-fold-send .fold-links:not([hidden]) + .fold-owners { margin-top: 0; }
+  #commopt-fold-send .fold-links g {
+    fill: none;
+    stroke: var(--fold-a);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #commopt-fold-send .fold-links g[data-kind="b"] { stroke: var(--fold-b); }
+  #commopt-fold-send .fold-links g[data-kind="b"] .fold-wire { stroke-dasharray: 3 3; }
+  @media (max-width: 400px) {
+    #commopt-fold-send .fold-owner { gap: calc(var(--font-size-base) * .35); }
+    #commopt-fold-send .fold-device-grid { gap: 3px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("commopt-fold-send");
+  const get = (name) => root.querySelector("[data-" + name + "]");
+  const steps = [
+    {
+      title: "開頭等輸入就緒",
+      detail: "每張卡都先算出 A、B 各一份。等八張卡的輸入都準備好，再開始讀取。",
+      top: ["input", "input"],
+      owner: ["等八份輸入", "等八份輸入"],
+      flow: "none",
+    },
+    {
+      title: "每張負責的卡只讀自己的那一筆",
+      detail: "顯卡 1 讀八份 A，顯卡 2 讀八份 B。各自也會讀到自己算的那份。",
+      top: ["input", "input"],
+      owner: ["讀八份 A", "讀八份 B"],
+      flow: "pull",
+    },
+    {
+      title: "每筆只做一次正規化",
+      detail: "顯卡 1 加總八份 A，再做正規化。顯卡 2 獨立處理 B。",
+      top: ["pending", "pending"],
+      owner: ["加總，再正規化", "加總，再正規化"],
+      flow: "none",
+    },
+    {
+      title: "A 先送出，B 繼續算",
+      detail: "示意 A 先算好。顯卡 1 把結果和本次編號送給另外七張卡，B 可以繼續算。",
+      top: ["ready", "pending"],
+      owner: ["A＋本次編號", "正規化中"],
+      flow: "push-a",
+    },
+    {
+      title: "八張卡都有完整結果",
+      detail: "B 做完也送出去。每張卡按本次編號收妥 A、B，才完成這次交換。",
+      top: ["ready", "ready"],
+      owner: ["A 已送出", "B 已送出"],
+      flow: "push-both",
+    },
+  ];
+  const tokens = ["A", "B"];
+  const kinds = ["a", "b"];
+  const statusText = {input: "片段", pending: "結果等待中", ready: "本次完整結果"};
+  const symbol = {input: "片", pending: "…", ready: "✓"};
+  const grid = get("devices");
+  const wires = get("links");
+  const previous = get("prev");
+  const next = get("next");
+  const owners = kinds.map((kind) => root.querySelector('[data-owner="' + kind + '"]'));
+  const devices = Array.from({length: 8}, (_, index) => {
+    const device = document.createElement("li");
+    device.className = "fold-device";
+    const label = document.createElement("span");
+    label.className = "fold-rank";
+    label.textContent = "卡 " + (index + 1);
+    device.append(label);
+    const marks = kinds.map((kind) => {
+      const mark = document.createElement("span");
+      mark.className = "fold-mark";
+      mark.dataset.kind = kind;
+      mark.setAttribute("aria-hidden", "true");
+      device.append(mark);
+      return mark;
+    });
+    grid.append(device);
+    return {device, marks};
+  });
+
+  let current = 0;
+  const namespace = "http://www.w3.org/2000/svg";
+
+  function shape(name, attributes) {
+    const element = document.createElementNS(namespace, name);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+    return element;
+  }
+
+  function line(group, x1, y1, x2, y2) {
+    group.append(shape("line", {x1, y1, x2, y2, class: "fold-wire"}));
+  }
+
+  function arrow(group, x, y, direction) {
+    group.append(shape("path", {d: "M " + (x - 3) + " " + (y - direction * 5)
+      + " L " + x + " " + y + " L " + (x + 3) + " " + (y - direction * 5)}));
+  }
+
+  function draw() {
+    const flow = steps[current].flow;
+    wires.hidden = flow === "none";
+    wires.replaceChildren();
+    if (wires.hidden) return;
+    const frame = wires.getBoundingClientRect();
+    if (frame.width <= 0 || frame.height <= 0) return;
+    wires.setAttribute("viewBox", "0 0 " + frame.width + " " + frame.height);
+    const center = (node) => {
+      const bounds = node.getBoundingClientRect();
+      return bounds.left - frame.left + bounds.width / 2;
+    };
+    const reading = flow === "pull";
+    const count = flow === "push-a" ? 1 : 2;
+    for (let index = 0; index < count; index++) {
+      const group = shape("g", {"data-kind": kinds[index]});
+      const ownerX = center(owners[index]);
+      const row = index === 0 ? 19 : 39;
+      const peers = devices.flatMap(({device}, rank) => !reading && rank === index
+        ? [] : [center(device) + (index === 0 ? -4 : 4)]);
+      line(group, Math.min(ownerX, ...peers), row, Math.max(ownerX, ...peers), row);
+      for (const x of peers) {
+        line(group, x, 2, x, row);
+        if (!reading) arrow(group, x, 2, -1);
+      }
+      line(group, ownerX, row, ownerX, frame.height - 3);
+      if (reading) arrow(group, ownerX, frame.height - 3, 1);
+      wires.append(group);
+    }
+  }
+
+  function render() {
+    const stage = steps[current];
+    get("stage").textContent = stage.title;
+    get("detail").textContent = stage.detail;
+    get("position").textContent = (current + 1) + " / " + steps.length;
+    previous.disabled = current === 0;
+    next.disabled = current === steps.length - 1;
+    for (const [index, {device, marks}] of devices.entries()) {
+      const labels = ["顯卡 " + (index + 1)];
+      for (const [i, mark] of marks.entries()) {
+        const state = stage.top[i];
+        mark.dataset.state = state;
+        mark.textContent = tokens[i] + symbol[state];
+        labels.push(tokens[i] + " " + statusText[state]);
+      }
+      device.setAttribute("aria-label", labels.join("，"));
+    }
+    for (const [index, owner] of owners.entries()) {
+      owner.querySelector("[data-owner-status]").textContent = stage.owner[index];
+      owner.querySelector("[data-kind]").dataset.state = stage.top[index];
+    }
+    draw();
+  }
+
+  function change(offset) {
+    const index = current + offset;
+    if (index < 0 || index >= steps.length) return;
+    current = index;
+    render();
+    if (window.openai?.setWidgetState) {
+      window.openai.setWidgetState({
+        modelContent: {step: steps[current].title},
+        privateContent: {stepIndex: current},
+      }).catch(() => {});
+    }
+  }
+
+  function restore(saved) {
+    const index = saved?.privateContent?.stepIndex;
+    if (Number.isInteger(index) && index >= 0 && index < steps.length) current = index;
+  }
+
+  previous.addEventListener("click", () => change(-1));
+  next.addEventListener("click", () => change(1));
+  restore(window.openai?.widgetState);
+  render();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(grid);
+  window.addEventListener("openai:set_globals", (event) => {
+    restore(event.detail?.globals?.widgetState);
+    render();
+  });
+})();
+</script>

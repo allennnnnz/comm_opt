@@ -14,6 +14,7 @@ import sys
 import time
 
 from analyze import read_arm, read_json, validate_runs
+from build import IMPLEMENTATION
 from commopt_m25.dispatch import KERNELS
 from workload import ARM_ORDER_SEED, MODELS, planned_arms
 
@@ -30,7 +31,9 @@ finally:
 
 ENV = dict(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0,1,2,3,4,5,6,7",
            HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", VLLM_NO_USAGE_STATS="1", DO_NOT_TRACK="1",
-           VLLM_USE_V2_MODEL_RUNNER="0", VLLM_WORKER_MULTIPROC_METHOD="spawn", PYTHONDONTWRITEBYTECODE="1")
+           VLLM_USE_V2_MODEL_RUNNER="0", VLLM_WORKER_MULTIPROC_METHOD="spawn", PYTHONDONTWRITEBYTECODE="1",
+           VLLM_BATCH_INVARIANT="0")
+CXX_RUNTIME = Path("/usr/lib/x86_64-linux-gnu/libstdc++.so.6")
 
 
 def sha256(path):
@@ -58,7 +61,7 @@ def check_model(base, model):
 
 def check_build(build):
     manifest = read_json(build / "manifest.json")
-    if ((set(manifest["libraries"]) != set(KERNELS))
+    if (manifest["implementation"] != IMPLEMENTATION or set(manifest["libraries"]) != set(KERNELS)
             or manifest["snapshot_sha256"] != sha256(build / "controlled_m25.cu")):
         raise ValueError("the CUDA build does not contain the registered M25 variants")
     for kernel, record in manifest["libraries"].items():
@@ -110,14 +113,18 @@ def execute_arm_command(out, tag, command, inventory, env):
         raise RuntimeError(f"{tag} exited {result.returncode}; inspect the saved log")
 
 
-def single_arm(out, entry, phase, model, model_path, build, python, cuda_home, inventory, source):
+def single_arm(out, entry, phase, model, model_path, build, python, cuda_home, inventory, source, runtime):
     tag = entry["tag"]
     arm_env = dict(os.environ, **ENV)
     for key in ("COMMOPT_M25_TRACE", "COMMOPT_M25_VERIFY", "COMMOPT_M25_DEBUG"):
         arm_env.pop(key, None)
+    arm_env.pop("VLLM_CUSTOM_ALLREDUCE_ALGO", None)
     arm_env.update(PYTHONPATH=str(source), COMMOPT_M25_FUSED="1" if entry["arm"] == "fused" else "0",
                    COMMOPT_M25_BUILD_DIR=str(build), CUDA_HOME=str(cuda_home),
-                   PATH=f"{python.parent}:{cuda_home / 'bin'}:{arm_env.get('PATH', '')}")
+                   PATH=f"{python.parent}:{cuda_home / 'bin'}:{arm_env.get('PATH', '')}",
+                   LD_PRELOAD=runtime["path"])
+    if sha256(Path(runtime["path"])) != runtime["sha256"]:
+        raise ValueError("M25 C++ runtime changed after preflight")
     if phase == "validation":
         arm_env["COMMOPT_M25_TRACE"] = str(out / f"{tag}.trace")
         if entry["arm"] == "fused" and not entry["graph"]:
@@ -128,7 +135,7 @@ def single_arm(out, entry, phase, model, model_path, build, python, cuda_home, i
     if entry["graph"]:
         command.append("--graph")
     recorded = tuple(ENV) + ("PYTHONPATH", "COMMOPT_M25_FUSED", "COMMOPT_M25_BUILD_DIR",
-                             "COMMOPT_M25_TRACE", "COMMOPT_M25_VERIFY", "CUDA_HOME")
+                             "COMMOPT_M25_TRACE", "COMMOPT_M25_VERIFY", "CUDA_HOME", "LD_PRELOAD")
     m20.write_json(out / f"{tag}.launch.json", dict(command=command, environment={k: arm_env[k] for k in recorded
                                                                                  if k in arm_env}))
     execute_arm_command(out, tag, command, inventory, arm_env)
@@ -166,7 +173,8 @@ def execute(args, model_path, identity, build, approval, python, cuda_home, soft
         ))
         m20.write_json(out / "schedule.json", schedule)
         for entry in entries:
-            single_arm(out, entry, args.phase, args.model, model_path, build, python, cuda_home, inventory, source)
+            single_arm(out, entry, args.phase, args.model, model_path, build, python, cuda_home, inventory, source,
+                       identity["cxx_runtime"])
             completed += 1
             print(f"M25 {args.model} {args.phase}: {completed}/{len(entries)} arms complete", flush=True)
         if args.phase == "validation":
@@ -200,10 +208,13 @@ def main():
     build = args.build_dir.resolve(strict=True)
     model_path, model_identity = check_model(args.models_dir, args.model)
     python, cuda_home = args.python.absolute(), args.cuda_home.absolute()
-    cpu_env = dict(os.environ, CUDA_HOME=str(cuda_home), CUDA_VISIBLE_DEVICES="", HF_HUB_OFFLINE="1")
+    runtime = CXX_RUNTIME.resolve(strict=True)
+    cpu_env = dict(os.environ, CUDA_HOME=str(cuda_home), CUDA_VISIBLE_DEVICES="", HF_HUB_OFFLINE="1",
+                   LD_PRELOAD=str(runtime))
     software = m20.compatible_environment(python, cuda_home, cpu_env)
     identity = dict(model=model_identity, build_sha256=check_build(build), source_hashes=source_snapshot(),
-                    torch=software["torch"], vllm=software["packages"]["vllm"])
+                    torch=software["torch"], vllm=software["packages"]["vllm"],
+                    cxx_runtime=dict(path=str(runtime), sha256=sha256(runtime)))
     if args.identity_file and read_json(args.identity_file) != identity:
         raise ValueError("M25 software, assets or source changed after workflow identity was frozen")
     approval = check_validation(args.validated.resolve(strict=True), args.model, identity) if args.validated else None

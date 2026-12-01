@@ -1,0 +1,168 @@
+W1201 12:33:29.297000 1465452 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:29.298000 1465452 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:29.298000 1465452 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=1465452) INFO 12-01 12:33:34 [model.py:744] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1465452) INFO 12-01 12:33:34 [model.py:2170] Using max model len 512
+(MainProcess pid=1465452) INFO 12-01 12:33:37 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1465452) WARNING 12-01 12:33:37 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1465452) INFO 12-01 12:33:37 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1465452) INFO 12-01 12:33:37 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1465452) INFO 12-01 12:33:37 [async_llm.py:161] AsyncLLM created with log_stats=False, but custom stat loggers were found; enabling logging without default stat loggers.
+W1201 12:33:42.458000 1465882 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:42.458000 1465882 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:42.459000 1465882 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=1465882) INFO 12-01 12:33:48 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ', speculative_config=None, tokenizer='/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=512, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=True, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=2510, served_model_name=/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1465882) INFO 12-01 12:33:48 [multiproc_executor.py:167] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.2.131.159 (local), world_size=8, local_world_size=8
+W1201 12:33:51.719000 1466206 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.720000 1466206 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.720000 1466206 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.732000 1466204 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.733000 1466204 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.733000 1466204 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.745000 1466205 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.746000 1466205 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.746000 1466205 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.747000 1466202 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.748000 1466202 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.748000 1466202 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.754000 1466200 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.755000 1466200 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.755000 1466200 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.757000 1466199 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.758000 1466199 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.759000 1466199 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.758000 1466203 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.759000 1466203 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.760000 1466203 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 12:33:51.790000 1466207 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 12:33:51.791000 1466207 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 12:33:51.791000 1466207 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=1466199) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466200) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466206) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=6 local_rank=6 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466207) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=7 local_rank=7 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466205) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466204) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=4 local_rank=4 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466203) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=5 local_rank=5 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466202) INFO 12-01 12:34:02 [parallel_state.py:1929] world_size=8 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_f0cd16451f3340be97927664064ba1bd backend=nccl
+(Worker pid=1466199) INFO 12-01 12:34:05 [pynccl.py:148] vLLM is using nccl==2.30.7
+(Worker pid=1466199) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466205) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466200) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466204) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466206) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466203) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466207) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466202) WARNING 12-01 12:34:06 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+(Worker pid=1466199) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466205) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466200) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466204) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466207) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466206) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466203) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466202) WARNING 12-01 12:34:06 [flashinfer_all_reduce.py:424] FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+(Worker pid=1466199) INFO 12-01 12:34:06 [cuda_communicator.py:353] Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=1466199) INFO 12-01 12:34:06 [parallel_state.py:2385] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=1466199) INFO 12-01 12:34:07 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [gpu_model_runner.py:4978] Starting to load model /tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ...
+(Worker_TP1 pid=1466200) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP4 pid=1466204) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP6 pid=1466206) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP7 pid=1466207) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [flash_attn.py:1122] Using FlashAttention version 2
+(Worker_TP2 pid=1466205) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP5 pid=1466203) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP3 pid=1466202) INFO 12-01 12:34:07 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [base_loader.py:82] Initializing model took 0.335737 seconds
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [weight_utils.py:1144] Filesystem type for checkpoints: EXT4. Checkpoint size: 18.00 GiB. Available RAM: 1408.87 GiB.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:07 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:00,  5.61it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:00<00:00,  3.88it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:00<00:00,  3.70it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:01<00:00,  3.50it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:01<00:00,  3.97it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:01<00:00,  3.91it/s]
+
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:09 [default_loader.py:506] Loading weights took 1.30 seconds
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:11 [gpu_model_runner.py:5088] Model loading took 2.29 GiB memory and 2.985099 seconds
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:11 [torch_utils.py:281] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1465882) INFO 12-01 12:34:11 [torch_utils.py:281] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1465882) INFO 12-01 12:34:11 [utils.py:381] Using LBNHC KV cache layout.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:11 [marlin_utils.py:679] Marlin kernel can achieve better performance for small size_n with experimental use_atomic_add feature. You can consider set environment variable VLLM_MARLIN_USE_ATOMIC_ADD to 1 if possible.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:19 [gpu_worker.py:772] Available KV cache memory: 60.43 GiB
+(EngineCore pid=1465882) INFO 12-01 12:34:20 [kv_cache_utils.py:1147] GPU KV cache size: 1,980,080 tokens, Maximum concurrency for 512 tokens per request: 3867.34x
+(Worker_TP6 pid=1466206) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP1 pid=1466200) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP7 pid=1466207) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP5 pid=1466203) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP4 pid=1466204) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP3 pid=1466202) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+(Worker_TP2 pid=1466205) INFO 12-01 12:34:20 [kernel_warmup.py:179] JIT kernel warmup starting.
+JIT kernel warmup (41 compile keys):   0%|          | 0/5 [00:00<?, ?kernel/s](Worker_TP5 pid=1466203) INFO 12-01 12:34:30 [kernel_warmup.py:192] JIT kernel warmup finished in 10.53s.
+(Worker_TP5 pid=1466203) WARNING 12-01 12:34:30 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP5 pid=1466203) INFO 12-01 12:34:30 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP7 pid=1466207) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 10.92s.
+(Worker_TP2 pid=1466205) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 10.99s.
+(Worker_TP7 pid=1466207) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP7 pid=1466207) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP6 pid=1466206) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 11.19s.
+(Worker_TP2 pid=1466205) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP2 pid=1466205) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+JIT kernel warmup (41 compile keys): 100%|██████████| 5/5 [00:11<00:00,  2.24s/kernel, ComputeSlotMappingKernel (1 keys)]
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 11.26s.
+(Worker_TP6 pid=1466206) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP6 pid=1466206) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP3 pid=1466202) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 11.38s.
+(Worker_TP1 pid=1466200) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 11.39s.
+(Worker_TP0 pid=1466199) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP4 pid=1466204) INFO 12-01 12:34:31 [kernel_warmup.py:192] JIT kernel warmup finished in 11.45s.
+(Worker_TP3 pid=1466202) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP3 pid=1466202) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP1 pid=1466200) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP1 pid=1466200) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP4 pid=1466204) WARNING 12-01 12:34:31 [gpu_model_runner.py:6419] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+(Worker_TP4 pid=1466204) INFO 12-01 12:34:31 [gpu_worker.py:1066] Free memory on device (78.12/79.28 GiB) on startup. Desired GPU memory utilization is (0.8, 63.42 GiB). Actual usage is 2.48 GiB for consumed memory (weights + non-torch), 0.51 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=64726258893` (60.28 GiB) to fit into requested memory, or `--kv-cache-memory=80506292224` (74.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 60.43 GiB.
+(Worker_TP3 pid=1466202) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP6 pid=1466206) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=1466199) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP5 pid=1466203) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP4 pid=1466204) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=1466200) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP7 pid=1466207) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP2 pid=1466205) INFO 12-01 12:34:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1465882) INFO 12-01 12:34:33 [core.py:412] init engine (profile, create kv cache, warmup model) took 22.06 s
+(EngineCore pid=1465882) WARNING 12-01 12:34:34 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=1465882) INFO 12-01 12:34:34 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=1465882) INFO 12-01 12:34:34 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1465452) WARNING 12-01 12:34:34 [input_processor.py:408] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+validation_00_1: 1 streams, 32 scheduled steps
+validation_01_16: 16 streams, 34 scheduled steps
+validation_02_32: 32 streams, 34 scheduled steps
+validation_03_48: 48 streams, 34 scheduled steps
+validation_04_63: 63 streams, 34 scheduled steps
+validation_05_64: 64 streams, 34 scheduled steps
+validation_06_32: 32 streams, 34 scheduled steps
+validation_07_48: 48 streams, 34 scheduled steps
+validation_08_63: 63 streams, 34 scheduled steps
+validation_09_64: 64 streams, 34 scheduled steps
+validation_mixed: 32 streams, 36 scheduled steps
+(MainProcess pid=1465452) INFO 12-01 12:35:02 [core_client.py:792] [shutdown] MPClient: start timeout=30s
+(MainProcess pid=1465452) INFO 12-01 12:35:02 [core_client.py:794] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=1465452) INFO 12-01 12:35:02 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1465882) INFO 12-01 12:35:02 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1465882) INFO 12-01 12:35:02 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1465882) INFO 12-01 12:35:02 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1465882) INFO 12-01 12:35:02 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=1465882) INFO 12-01 12:35:02 [multiproc_executor.py:580] [shutdown] Executor: waiting for worker exit count=8
+(Worker_TP0 pid=1466199) INFO 12-01 12:35:02 [multiproc_executor.py:944] Parent process exited, terminating worker queues
+(EngineCore pid=1465882) INFO 12-01 12:35:06 [multiproc_executor.py:587] [shutdown] Executor: all workers exited gracefully
+(MainProcess pid=1465452) INFO 12-01 12:35:08 [core_client.py:796] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=1465452) INFO 12-01 12:35:08 [core_client.py:797] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=1465452) INFO 12-01 12:35:08 [core_client.py:799] [shutdown] MPClient: complete

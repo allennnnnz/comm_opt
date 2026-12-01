@@ -1,0 +1,92 @@
+{
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "flashinfer_trt",
+  "group": {
+    "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_flashinfer.py",
+    "system_libstdcxx": true,
+    "env": {
+      "FLASHINFER_WORKSPACE_BASE": "/tmp/m24-candidate-flashinfer",
+      "FLASHINFER_CUDA_ARCH_LIST": "8.0"
+    },
+    "impls": [
+      "flashinfer_trt_one",
+      "flashinfer_trt_two"
+    ],
+    "options": {
+      "flashinfer_trt_one": {
+        "variant": "one",
+        "version": "0.7.2.post1",
+        "library": "/tmp/m24-candidate-flashinfer/.cache/flashinfer/0.7.2.post1/80/cached_ops/trtllm_comm_sm80/trtllm_comm_sm80.so"
+      },
+      "flashinfer_trt_two": {
+        "variant": "two",
+        "version": "0.7.2.post1",
+        "library": "/tmp/m24-candidate-flashinfer/.cache/flashinfer/0.7.2.post1/80/cached_ops/trtllm_comm_sm80/trtllm_comm_sm80.so"
+      }
+    }
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ],
+    [
+      "flashinfer_trt_one",
+      5120,
+      1
+    ],
+    [
+      "flashinfer_trt_one",
+      5120,
+      32
+    ],
+    [
+      "flashinfer_trt_one",
+      8192,
+      64
+    ],
+    [
+      "flashinfer_trt_two",
+      5120,
+      1
+    ],
+    [
+      "flashinfer_trt_two",
+      5120,
+      32
+    ],
+    [
+      "flashinfer_trt_two",
+      8192,
+      64
+    ]
+  ],
+  "probe": true
+}

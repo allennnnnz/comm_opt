@@ -8,7 +8,8 @@ from pathlib import Path
 from statistics import median
 
 from commopt_m25.dispatch import CAPTURE_SIZES, select_kernel
-from workload import AWQ_BACKENDS, MODELS, OUTPUT_TOKENS, PAIR_SEEDS, make_requests, planned_arms, workload_cases
+from workload import (AWQ_BACKENDS, MODELS, OUTPUT_TOKENS, PAIR_SEEDS, VALIDATION_SCHEDULER,
+                      make_requests, planned_arms, workload_cases)
 
 EXP = Path(__file__).resolve().parent
 ROOT = EXP.parents[1]
@@ -43,6 +44,9 @@ def read_arm(raw, entry, model, phase):
     require(config["graph"] == expected_graph, f"{tag} resolved a different graph mode")
     if entry["graph"]:
         require(config["capture_sizes"] == list(CAPTURE_SIZES), f"{tag} changed capture sizes")
+    expected_scheduler = VALIDATION_SCHEDULER if phase == "validation" else None
+    require(config["scheduler_cls"] == expected_scheduler and config["async_scheduling"] is True,
+            f"{tag} changed the scheduler contract")
     require(not result["warmup"]["errors"] and result["warmup"]["requests"] == 32,
             f"{tag} warm-up was incomplete")
     cases = workload_cases(phase, entry["seed"])
@@ -179,6 +183,8 @@ def check_trace_rank(events, entry, width, rank):
         require(not operators, f"{tag} rank {rank} unexpected verification operations")
     return dict(rank=rank, model=metadata[0], decode_sizes=sorted(sizes), graph_replays=len(replays),
                 operator_checks=len(operators),
+                operator_bitwise_mismatches={key: sum(not e[key]["bitwise"] for e in operators)
+                                             for key in ("hidden", "residual")},
                 max_relative_error=max((e[k]["relative_max"] for e in operators for k in ("hidden", "residual")),
                                        default=None)), [tuple(r[k] for k in DISPATCH_KEYS) for r in actual]
 
@@ -196,6 +202,11 @@ def validate_runs(raw, schedule):
             details = result["modes"][mode] = dict(first_mismatch=mismatch)
             require(mismatch is None, f"{mode} first changed token at {mismatch!r}")
             require(control["engine"] == candidate["engine"], f"{mode} resolved settings differ")
+            for stock_case, fused_case in zip(control["workloads"], candidate["workloads"], strict=True):
+                fields = ("prefill_tokens", "prefill_requests", "decode_tokens", "decode_requests")
+                stock_steps = [tuple(e[k] for k in fields) for e in stock_case["scheduler"]]
+                fused_steps = [tuple(e[k] for k in fields) for e in fused_case["scheduler"]]
+                require(stock_steps == fused_steps, f"{mode} scheduler diverged in {stock_case['name']}")
             details["trace"] = {arm: validate_trace(raw, arms[arm], MODELS[model][2]) for arm in ARMS}
             for stock_rank, fused_rank in zip(details["trace"]["stock"], details["trace"]["fused"], strict=True):
                 require(all(stock_rank["model"][key] == fused_rank["model"][key]

@@ -1,0 +1,469 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+W1201 00:13:27.229000 1258198 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.229000 1258198 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.230000 1258198 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.249000 1258197 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.250000 1258193 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.250000 1258197 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.251000 1258197 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.250000 1258193 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.251000 1258193 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.292000 1258195 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.293000 1258195 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.293000 1258195 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.297000 1258192 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.297000 1258192 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.298000 1258192 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.344000 1258194 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.344000 1258194 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.345000 1258194 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.348000 1258196 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.349000 1258196 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.349000 1258196 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1201 00:13:27.350000 1258191 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1201 00:13:27.350000 1258191 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1201 00:13:27.351000 1258191 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank7]:     main()
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank7]:     bench = Benchmark(seed, args.ext_root, group)
+[rank7]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank7]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank7]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank7]:     return SGLangCustomAR(benchmark, config)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank7]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank7]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank7]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank7]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank7]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank7]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank7]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank7]:     if not gpu_p2p_access_check(rank, i):
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank7]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank7]:                               ^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank7]:     return fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank7]:     return get_parallel().world_group
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank7]:     return self._read(_name)
+[rank7]:            ^^^^^^^^^^^^^^^^^
+[rank7]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank7]:     raise RuntimeError(
+[rank7]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank0]:     bench = Benchmark(seed, args.ext_root, group)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank0]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank0]:     return SGLangCustomAR(benchmark, config)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank0]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank0]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank0]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank0]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank0]:     if not gpu_p2p_access_check(rank, i):
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank0]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank0]:                               ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank0]:     return get_parallel().world_group
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank0]:     return self._read(_name)
+[rank0]:            ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank0]:     raise RuntimeError(
+[rank0]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank1]:     main()
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank1]:     bench = Benchmark(seed, args.ext_root, group)
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank1]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank1]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank1]:     return SGLangCustomAR(benchmark, config)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank1]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank1]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank1]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank1]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank1]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank1]:     if not gpu_p2p_access_check(rank, i):
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank1]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank1]:                               ^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank1]:     return get_parallel().world_group
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank1]:     return self._read(_name)
+[rank1]:            ^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank1]:     raise RuntimeError(
+[rank1]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank6]:     main()
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank6]:     bench = Benchmark(seed, args.ext_root, group)
+[rank6]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank6]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank6]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank6]:     return SGLangCustomAR(benchmark, config)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank6]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank6]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank6]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank6]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank6]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank6]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank6]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank6]:     if not gpu_p2p_access_check(rank, i):
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank6]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank6]:                               ^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank6]:     return fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank6]:     return get_parallel().world_group
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank6]:     return self._read(_name)
+[rank6]:            ^^^^^^^^^^^^^^^^^
+[rank6]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank6]:     raise RuntimeError(
+[rank6]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank2]:     main()
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank2]:     bench = Benchmark(seed, args.ext_root, group)
+[rank2]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank2]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank2]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank2]:     return SGLangCustomAR(benchmark, config)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank2]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank2]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank2]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank2]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank2]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank2]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank2]:     if not gpu_p2p_access_check(rank, i):
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank2]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank2]:                               ^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank2]:     return get_parallel().world_group
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank2]:     return self._read(_name)
+[rank2]:            ^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank2]:     raise RuntimeError(
+[rank2]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank3]:     main()
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank3]:     bench = Benchmark(seed, args.ext_root, group)
+[rank3]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank3]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank3]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank3]:     return SGLangCustomAR(benchmark, config)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank3]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank3]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank3]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank3]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank3]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank3]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank3]:     if not gpu_p2p_access_check(rank, i):
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank3]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank3]:                               ^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank3]:     return get_parallel().world_group
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank3]:     return self._read(_name)
+[rank3]:            ^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank3]:     raise RuntimeError(
+[rank3]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank5]:     main()
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank5]:     bench = Benchmark(seed, args.ext_root, group)
+[rank5]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank5]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank5]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank5]:     return SGLangCustomAR(benchmark, config)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank5]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank5]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank5]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank5]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank5]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank5]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank5]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank5]:     if not gpu_p2p_access_check(rank, i):
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank5]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank5]:                               ^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank5]:     return fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank5]:     return get_parallel().world_group
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank5]:     return self._read(_name)
+[rank5]:            ^^^^^^^^^^^^^^^^^
+[rank5]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank5]:     raise RuntimeError(
+[rank5]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 328, in <module>
+[rank4]:     main()
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 295, in main
+[rank4]:     bench = Benchmark(seed, args.ext_root, group)
+[rank4]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py", line 133, in __init__
+[rank4]:     self.external[impl] = module.create(self, group["options"][impl])
+[rank4]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 70, in create
+[rank4]:     return SGLangCustomAR(benchmark, config)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_sglang.py", line 35, in __init__
+[rank4]:     self.comm = CustomAllReduceV2(benchmark.cpu_group, benchmark.dev, **settings)
+[rank4]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 204, in __init__
+[rank4]:     if not can_use_custom_all_reduce_v2(group=group, device=device):
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_v2.py", line 677, in can_use_custom_all_reduce_v2
+[rank4]:     full_nvlink = can_use_custom_all_reduce_with_nvlink(
+[rank4]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 529, in can_use_custom_all_reduce_with_nvlink
+[rank4]:     if not _is_hip and not can_p2p(rank, world_size):
+[rank4]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 441, in can_p2p
+[rank4]:     if not gpu_p2p_access_check(rank, i):
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/device_communicators/custom_all_reduce_utils.py", line 285, in gpu_p2p_access_check
+[rank4]:     if (not is_distributed or get_world_group().local_rank == 0) and (
+[rank4]:                               ^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 3587, in wrapper
+[rank4]:     return fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/distributed/parallel_state.py", line 2154, in get_world_group
+[rank4]:     return get_parallel().world_group
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 467, in getter
+[rank4]:     return self._read(_name)
+[rank4]:            ^^^^^^^^^^^^^^^^^
+[rank4]:   File "/tmp/m24-candidate-sglang/python/sglang/srt/runtime_context.py", line 392, in _read
+[rank4]:     raise RuntimeError(
+[rank4]: RuntimeError: parallel name 'world_group' has not been written in this process. The WORLD group. Write it by publishing a rank bundle or building the groups, or state it with get_parallel().override(world_group=...)
+W1201 00:13:43.553000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258191 closing signal SIGTERM
+W1201 00:13:43.555000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258192 closing signal SIGTERM
+W1201 00:13:43.555000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258194 closing signal SIGTERM
+W1201 00:13:43.556000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258195 closing signal SIGTERM
+W1201 00:13:43.556000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258196 closing signal SIGTERM
+W1201 00:13:43.556000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258197 closing signal SIGTERM
+W1201 00:13:43.556000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1258198 closing signal SIGTERM
+E1201 00:13:44.000000 1258080 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 2 (pid: 1258193) of binary: /home/rogerlee/comm_opt/.venv-vllm/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/bench.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1258191) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1258192) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1258194) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 1258195)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1258195
+[5]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 1258196) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1258197) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-01_00:13:44
+  host      : css-host-159
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1258198) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-01_00:13:43
+  host      : css-host-159
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1258193) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

@@ -1,0 +1,333 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+W1130 06:19:10.378000 1052529 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.379000 1052529 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.379000 1052529 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.417000 1052525 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.418000 1052525 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.418000 1052525 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.438000 1052530 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.439000 1052530 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.440000 1052530 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.440000 1052524 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.440000 1052526 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.441000 1052524 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.441000 1052526 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.441000 1052524 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.441000 1052526 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.444000 1052528 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.445000 1052528 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.445000 1052528 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.472000 1052523 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.473000 1052523 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.473000 1052523 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 06:19:10.589000 1052527 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 06:19:10.590000 1052527 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 06:19:10.590000 1052527 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+FlashInfer All Reduce is disabled because it is not supported for world_size=8.
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank2]:     main()
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank2]:     bench = Benchmark(seed, args.ext_root, group)
+[rank2]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank2]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank2]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank2]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank2]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank2]:     self._init_comm(device)
+[rank2]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank2]:     self.all_reduce(data)
+[rank2]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank2]:     self.nccl.ncclAllReduce(
+[rank2]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank2]:     self.NCCL_CHECK(
+[rank2]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank2]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank2]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank2]: Last error:
+[rank2]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank1]:     main()
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank1]:     bench = Benchmark(seed, args.ext_root, group)
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank1]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank1]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank1]:     self._init_comm(device)
+[rank1]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank1]:     self.all_reduce(data)
+[rank1]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank1]:     self.nccl.ncclAllReduce(
+[rank1]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank1]:     self.NCCL_CHECK(
+[rank1]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank1]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank1]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank1]: Last error:
+[rank1]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank0]:     bench = Benchmark(seed, args.ext_root, group)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank0]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank0]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank0]:     self._init_comm(device)
+[rank0]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank0]:     self.all_reduce(data)
+[rank0]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank0]:     self.nccl.ncclAllReduce(
+[rank0]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank0]:     self.NCCL_CHECK(
+[rank0]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank0]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank0]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank0]: Last error:
+[rank0]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank3]:     main()
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank3]:     bench = Benchmark(seed, args.ext_root, group)
+[rank3]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank3]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank3]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank3]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank3]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank3]:     self._init_comm(device)
+[rank3]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank3]:     self.all_reduce(data)
+[rank3]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank3]:     self.nccl.ncclAllReduce(
+[rank3]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank3]:     self.NCCL_CHECK(
+[rank3]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank3]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank3]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank3]: Last error:
+[rank3]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank6]:     main()
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank6]:     bench = Benchmark(seed, args.ext_root, group)
+[rank6]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank6]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank6]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank6]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank6]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank6]:     self._init_comm(device)
+[rank6]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank6]:     self.all_reduce(data)
+[rank6]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank6]:     self.nccl.ncclAllReduce(
+[rank6]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank6]:     self.NCCL_CHECK(
+[rank6]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank6]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank6]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank6]: Last error:
+[rank6]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank7]:     main()
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank7]:     bench = Benchmark(seed, args.ext_root, group)
+[rank7]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank7]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank7]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank7]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank7]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank7]:     self._init_comm(device)
+[rank7]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank7]:     self.all_reduce(data)
+[rank7]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank7]:     self.nccl.ncclAllReduce(
+[rank7]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank7]:     self.NCCL_CHECK(
+[rank7]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank7]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank7]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank7]: Last error:
+[rank7]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank5]:     main()
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank5]:     bench = Benchmark(seed, args.ext_root, group)
+[rank5]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank5]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank5]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank5]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank5]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank5]:     self._init_comm(device)
+[rank5]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank5]:     self.all_reduce(data)
+[rank5]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank5]:     self.nccl.ncclAllReduce(
+[rank5]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank5]:     self.NCCL_CHECK(
+[rank5]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank5]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank5]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank5]: Last error:
+[rank5]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 321, in <module>
+[rank4]:     main()
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 288, in main
+[rank4]:     bench = Benchmark(seed, args.ext_root, group)
+[rank4]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 115, in __init__
+[rank4]:     self.nccl = NcclPath(self, path, version=version, symmetric=symmetric)
+[rank4]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py", line 51, in __init__
+[rank4]:     self.comm = PyNcclCommunicator(bench.cpu_group, bench.dev, library_path=path)
+[rank4]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 163, in __init__
+[rank4]:     self._init_comm(device)
+[rank4]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 190, in _init_comm
+[rank4]:     self.all_reduce(data)
+[rank4]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl.py", line 295, in all_reduce
+[rank4]:     self.nccl.ncclAllReduce(
+[rank4]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 520, in ncclAllReduce
+[rank4]:     self.NCCL_CHECK(
+[rank4]:   File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/vllm/distributed/device_communicators/pynccl_wrapper.py", line 464, in NCCL_CHECK
+[rank4]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank4]: RuntimeError: NCCL error: invalid usage (run with NCCL_DEBUG=WARN for details)
+[rank4]: Last error:
+[rank4]: No algorithm/protocol nor symKernelId available for function AllReduce with datatype ncclFloat32 tuning mask 0x1fffff. NCCL_SYM_KERNEL was set to AllReduce_AGxLL_R.
+W1130 06:19:26.670000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052523 closing signal SIGTERM
+W1130 06:19:26.671000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052524 closing signal SIGTERM
+W1130 06:19:26.671000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052525 closing signal SIGTERM
+W1130 06:19:26.672000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052526 closing signal SIGTERM
+W1130 06:19:26.672000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052527 closing signal SIGTERM
+W1130 06:19:26.672000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052528 closing signal SIGTERM
+W1130 06:19:26.672000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1052529 closing signal SIGTERM
+E1130 06:19:27.190000 1052419 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 7 (pid: 1052530) of binary: /home/rogerlee/comm_opt/.venv-vllm/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261130_111731_078460/source/bench.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 1052523)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1052523
+[2]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1052524) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1052525) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1052526) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 1052527)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1052527
+[6]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 1052528) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-11-30_06:19:27
+  host      : css-host-159
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1052529) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_06:19:26
+  host      : css-host-159
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1052530) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

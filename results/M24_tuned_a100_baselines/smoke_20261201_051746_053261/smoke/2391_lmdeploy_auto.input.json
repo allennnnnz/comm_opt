@@ -1,0 +1,72 @@
+{
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "lmdeploy_auto",
+  "group": {
+    "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051746_053261/source/external_lmdeploy.py",
+    "dependencies": [
+      "exp/M24_tuned_a100_baselines/external_buffers.py",
+      "exp/M24_tuned_a100_baselines/lmdeploy_bridge.cc"
+    ],
+    "system_libstdcxx": true,
+    "env": {},
+    "impls": [
+      "lmdeploy_auto"
+    ],
+    "options": {
+      "lmdeploy_auto": {
+        "forced": false,
+        "commit": "3228395546dfb2f6427faf39ec0c0c285f4c378a",
+        "library": "/tmp/m24-candidate-lmdeploy-cuda134/lmdeploy/build/lib/m24_lmdeploy_auto.so"
+      }
+    }
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ],
+    [
+      "lmdeploy_auto",
+      5120,
+      1
+    ],
+    [
+      "lmdeploy_auto",
+      5120,
+      32
+    ],
+    [
+      "lmdeploy_auto",
+      8192,
+      64
+    ]
+  ],
+  "probe": true
+}

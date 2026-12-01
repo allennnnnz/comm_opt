@@ -19,8 +19,8 @@ ORIGINAL = ROOT / "results" / M24.name / "20261201_130710_276262"
 RECOVERY = ORIGINAL.with_name(ORIGINAL.name + "_recovery_01")
 APPROVED = "fe893747f7c88b3ff6fc9da5dd6dda15cf2829b281d30d7e2aba5732b0f31731"
 PYTHON = ROOT / ".venv-vllm/bin/python"
-STAGES = ("m24_analysis", "validation_32B", "validation_72B", "formal_32B", "analysis_32B",
-          "formal_72B", "analysis_72B")
+STAGES = ("m24_analysis", "validation_32B", "validation_72B", "formal_32B", "formal_72B",
+          "analysis_32B", "analysis_72B")
 READ = m25.read_json
 
 
@@ -55,7 +55,7 @@ def m25_command(model, phase, build):
             "--build-dir", str(build)]
 
 
-def initialize(directory, recovery, build):
+def initialize(directory, recovery, build, predecessor):
     process = pinned_m24(recovery)
     identities = {}
     for model in m25.MODELS:
@@ -65,6 +65,16 @@ def initialize(directory, recovery, build):
                 m24_process=process, build=str(build), identities=identities,
                 stages={stage: dict(state="pending", attempts=[]) for stage in STAGES},
                 state="prepared")
+    if predecessor:
+        previous = READ(predecessor)
+        m24_stage = previous["stages"]["m24_analysis"]
+        evidence = m24_stage["attempts"][-1]["evidence"]
+        if (previous["state"] != "needs_repair" or m24_stage["state"] != "complete"
+                or previous["m24_recovery"] != str(recovery)
+                or m25.sha256(Path(evidence["summary"])) != evidence["sha256"]):
+            raise ValueError("new workflow version requires the preceding failed workflow and unchanged M24 analysis")
+        data["predecessor"] = dict(manifest=str(predecessor), sha256=m25.sha256(predecessor))
+        data["stages"]["m24_analysis"] = m24_stage
     fixed_manifest(directory, data)
     return data
 
@@ -223,6 +233,22 @@ def advance(directory, data, stage, retry):
         raise
 
 
+def audit_rejected_analysis(directory, data, stage):
+    if not stage.startswith("analysis_"):
+        return False
+    attempts = data["stages"][stage]["attempts"]
+    if not attempts or "formal output diverged:" not in Path(attempts[-1]["log"]).read_text():
+        return False
+    model = stage.split("_")[1]
+    raw = completed_raw(data, f"formal_{model}")
+    command = [str(PYTHON), "-B", str(EXP / "audit_formal.py"), str(raw)]
+    output = subprocess.check_output(command, cwd=ROOT, text=True)
+    path, digest = output.strip().rsplit(" ", 1)
+    data["stages"][stage]["diagnostic"] = dict(command=command, summary=path, sha256=digest)
+    fixed_manifest(directory, data)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_mutually_exclusive_group()
@@ -231,11 +257,22 @@ def main():
     parser.add_argument("--retry", choices=STAGES, help="retry only this diagnosed failed stage, retaining its prior attempt")
     parser.add_argument("--m24-recovery", type=Path, default=RECOVERY)
     parser.add_argument("--build-dir", type=Path, default=Path("/tmp/commopt-m25-build-20261201"))
+    parser.add_argument("--version", type=int, default=1, help="start a new immutable identity after code repair")
+    parser.add_argument("--queue", action="store_true", help="wait for the existing supervisor lock before continuing")
     args = parser.parse_args()
     if args.retry and not args.run:
         parser.error("--retry requires --run")
+    if args.queue and not args.run:
+        parser.error("--queue requires --run")
+    if args.version < 1:
+        parser.error("--version must be a positive integer")
     recovery, build = args.m24_recovery.resolve(), args.build_dir.resolve()
-    directory = RESULTS / f"workflow_{recovery.name}"
+    base = RESULTS / f"workflow_{recovery.name}"
+    directory = base if args.version == 1 else base.with_name(f"{base.name}_v{args.version}")
+    predecessor = None
+    if args.version > 1:
+        previous = base if args.version == 2 else base.with_name(f"{base.name}_v{args.version - 1}")
+        predecessor = previous / "manifest.json"
     manifest = directory / "manifest.json"
     if not (args.prepare or args.run):
         if not manifest.exists():
@@ -246,17 +283,24 @@ def main():
                                   stages={k: v["state"] for k, v in data["stages"].items()}), indent=2))
         return
     directory.mkdir(parents=True, exist_ok=True)
-    with (directory / "supervisor.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        data = READ(manifest) if manifest.exists() else initialize(directory, recovery, build)
+    with (base / "supervisor.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX if args.queue else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        data = READ(manifest) if manifest.exists() else initialize(directory, recovery, build, predecessor)
         if data["m24_recovery"] != str(recovery) or data["build"] != str(build):
             raise ValueError("workflow inputs differ from the existing journal")
         if args.run:
             data["supervisor"] = dict(pid=os.getpid(), sid=os.getsid(0), command=[sys.executable, *sys.argv])
             fixed_manifest(directory, data)
+            output_rejected = []
             for stage in STAGES:
-                advance(directory, data, stage, args.retry)
-            data.update(state="complete", current_stage=None)
+                try:
+                    advance(directory, data, stage, args.retry)
+                except RuntimeError:
+                    if not audit_rejected_analysis(directory, data, stage):
+                        raise
+                    output_rejected.append(stage)
+            data.update(state="output_mismatch" if output_rejected else "complete",
+                        current_stage=None, output_rejected=output_rejected)
             fixed_manifest(directory, data)
         print(manifest)
 

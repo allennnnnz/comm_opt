@@ -1,0 +1,73 @@
+{
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "mscclpp_normal",
+  "group": {
+    "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_mscclpp.py",
+    "dependencies": [
+      "exp/M24_tuned_a100_baselines/external_buffers.py"
+    ],
+    "system_libstdcxx": true,
+    "env": {
+      "MSCCLPP_NCCL_SYMMETRIC_MEMORY": "0"
+    },
+    "impls": [
+      "mscclpp_normal"
+    ],
+    "options": {
+      "mscclpp_normal": {
+        "symmetric": false,
+        "commit": "d5ce6c725cb732e746ceb802701ab6cc3192ae65",
+        "library": "/tmp/m24-candidate-mscclpp-cuda134/mscclpp/build_cuda_only/lib/libmscclpp_nccl.so"
+      }
+    }
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ],
+    [
+      "mscclpp_normal",
+      5120,
+      1
+    ],
+    [
+      "mscclpp_normal",
+      5120,
+      32
+    ],
+    [
+      "mscclpp_normal",
+      8192,
+      64
+    ]
+  ],
+  "probe": true
+}

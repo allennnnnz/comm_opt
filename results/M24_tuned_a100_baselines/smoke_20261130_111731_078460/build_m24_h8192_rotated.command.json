@@ -1,0 +1,14 @@
+[
+  "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+  "-c",
+  "\nimport sys\nfrom torch.utils.cpp_extension import load\nname, source, out, *flags = sys.argv[1:]\nload(name=name, sources=[source], build_directory=out, extra_cuda_cflags=flags, verbose=True)\n",
+  "m24_h8192_rotated",
+  "/tmp/m24-prepare-ao72hmb7/source/controlled.cu",
+  "/tmp/m24-prepare-ao72hmb7/ext/m24_h8192_rotated",
+  "-O3",
+  "-gencode=arch=compute_80,code=sm_80",
+  "-DFUSED_HIDDEN=8192",
+  "-DREAD_STRIDE=512",
+  "-DFUSED_ROTATE_PEERS=1",
+  "-DM20_STAMPS=0"
+]

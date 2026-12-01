@@ -1,0 +1,38 @@
+{
+  "command": [
+    "timeout",
+    "--kill-after=40",
+    "1800",
+    "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+    "-B",
+    "/home/rogerlee/comm_opt/results/M25_vllm_decode/20261201_184314_603743_formal_72B/source/workload.py",
+    "--phase",
+    "formal",
+    "--model",
+    "72B",
+    "--model-path",
+    "/tmp/commopt-m25-models/Qwen2.5-72B-Instruct-AWQ",
+    "--seed",
+    "2515",
+    "--out",
+    "/home/rogerlee/comm_opt/results/M25_vllm_decode/20261201_184314_603743_formal_72B/pair_2515_fused.json",
+    "--graph"
+  ],
+  "environment": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "DO_NOT_TRACK": "1",
+    "VLLM_USE_V2_MODEL_RUNNER": "0",
+    "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VLLM_BATCH_INVARIANT": "0",
+    "PYTHONPATH": "/home/rogerlee/comm_opt/results/M25_vllm_decode/20261201_184314_603743_formal_72B/source",
+    "COMMOPT_M25_FUSED": "1",
+    "COMMOPT_M25_BUILD_DIR": "/tmp/commopt-m25-build-20261201-v3",
+    "CUDA_HOME": "/usr/local/cuda",
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35"
+  }
+}

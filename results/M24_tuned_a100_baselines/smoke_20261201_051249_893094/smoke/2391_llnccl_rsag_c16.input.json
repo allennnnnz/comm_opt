@@ -1,0 +1,76 @@
+{
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "llnccl_rsag_c16",
+  "group": {
+    "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/smoke_20261201_051249_893094/source/external_llnccl.py",
+    "dependencies": [
+      "exp/M24_tuned_a100_baselines/external_buffers.py",
+      "exp/M24_tuned_a100_baselines/external_mscclpp.py"
+    ],
+    "system_libstdcxx": true,
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "16"
+    },
+    "impls": [
+      "llnccl_rsag_c16"
+    ],
+    "options": {
+      "llnccl_rsag_c16": {
+        "commit": "5357eff325eddf978137de7140195a5568fa8a11",
+        "library": "/tmp/m24-candidate-low-latency-nccl-cuda134/low-latency-nccl/build/lib/libnccl.so.2.29.2",
+        "expected_kernel": "AllReduce_RSxLD_AGxST"
+      }
+    }
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ],
+    [
+      "llnccl_rsag_c16",
+      5120,
+      1
+    ],
+    [
+      "llnccl_rsag_c16",
+      5120,
+      32
+    ],
+    [
+      "llnccl_rsag_c16",
+      8192,
+      64
+    ]
+  ],
+  "probe": true
+}

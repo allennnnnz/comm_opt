@@ -1,0 +1,100 @@
+{
+  "ok": false,
+  "model": "32B",
+  "identity": {
+    "model": {
+      "repo_id": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c",
+      "width": 5120,
+      "manifest_sha256": "c8b478a21a26beb2e61e4d5f4f8bb4b207c8b4c2c34abbd3190747b79ccd6596",
+      "config_sha256": "2bf6e9840c77e5ca4c5f8cada21b5530f4ebd36b2788dd2e2f0fe7ac62ec4284"
+    },
+    "build_sha256": "f3e7ee8add9fd1639955681cc99821fb6076ba0ee06832df97fabf6cad053f92",
+    "source_hashes": {
+      "workload.py": "8d04799ce0d025cd855b631fcdf6bb7647471ed624215f933f101bdedc82ad61",
+      "run.py": "8529df531b70a0a79e77b9f34624cb48ab932b8c374dd9462775f9db920cdf46",
+      "analyze.py": "b722bcb9c6456edd9340595fc8d8bca6c69dd8e1d25330d00ed750ac20f8571a",
+      "build.py": "2bfcd844ed5ec8f5f97906f4171c9c4c4454ca9df9fd18932ef1acac07d91948",
+      "README.md": "4608b512df807d9567effe9ce71fb0cee64df12f9ccc46396e899a0c6f9e9f92",
+      "commopt_m25/__init__.py": "d50f20bf99f48efd50d31f53ffed440eb553459c6bbc4b7d85fc01fdf9c89d15",
+      "commopt_m25/dispatch.py": "d0bb1a017d998ff7f13d8c0f110748dffcb0f7ed9509779bcf418dd8bc167053",
+      "commopt_m25/kernel.py": "4af55392f571ec29559034977b3fd365642b2f32aa243545ab32693491cb5e18",
+      "commopt_m25/model.py": "f8f063556c3d7ebccd894245e1fd604101b73de17a13ab083447fb429cf1c69b",
+      "commopt_m25/worker.py": "fef25c0029aef32688daf1b21a2eddd7b517d5c86279244f98b1479c7b70a77d"
+    },
+    "torch": "2.14.0+cu130",
+    "vllm": "0.33.0",
+    "cxx_runtime": {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+      "sha256": "c3d5641b6d085d5b2e8d955cc709ab16a2616cf23cff91517a7e44733de39eb6"
+    }
+  },
+  "modes": {
+    "eager": {
+      "first_mismatch": {
+        "case": "validation_01_16",
+        "request": "validation_01_16-000",
+        "token_index": 16,
+        "stock_token": 502,
+        "fused_token": 9519,
+        "stock_top_logprobs": [
+          [
+            502,
+            -0.8235335946083069,
+            1
+          ],
+          [
+            827,
+            -4.339158535003662,
+            5
+          ],
+          [
+            7364,
+            -3.979783535003662,
+            4
+          ],
+          [
+            9519,
+            -0.8235335946083069,
+            2
+          ],
+          [
+            70478,
+            -3.104783535003662,
+            3
+          ]
+        ],
+        "fused_top_logprobs": [
+          [
+            502,
+            -0.8305182456970215,
+            2
+          ],
+          [
+            827,
+            -4.3461432456970215,
+            5
+          ],
+          [
+            7364,
+            -3.9867682456970215,
+            4
+          ],
+          [
+            9519,
+            -0.8148932456970215,
+            1
+          ],
+          [
+            70478,
+            -3.1117682456970215,
+            3
+          ]
+        ],
+        "stock_logit_margin": 0.0,
+        "fused_logit_margin": 0.015625
+      }
+    }
+  },
+  "error": "eager first changed token at {'case': 'validation_01_16', 'request': 'validation_01_16-000', 'token_index': 16, 'stock_token': 502, 'fused_token': 9519, 'stock_top_logprobs': [[502, -0.8235335946083069, 1], [827, -4.339158535003662, 5], [7364, -3.979783535003662, 4], [9519, -0.8235335946083069, 2], [70478, -3.104783535003662, 3]], 'fused_top_logprobs': [[502, -0.8305182456970215, 2], [827, -4.3461432456970215, 5], [7364, -3.9867682456970215, 4], [9519, -0.8148932456970215, 1], [70478, -3.1117682456970215, 3]], 'stock_logit_margin': 0.0, 'fused_logit_margin': 0.015625}"
+}

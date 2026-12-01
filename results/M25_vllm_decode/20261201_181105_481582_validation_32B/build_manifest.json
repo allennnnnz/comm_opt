@@ -1,0 +1,43 @@
+{
+  "implementation": "vllm_0_33_tp8_ar_and_rms_rounding",
+  "source_sha256": "b289b03bfd90cef0f18c7987a592cad2f92c670b4ef006a70ca5257c6f07fb40",
+  "snapshot_sha256": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+  "libraries": {
+    "h5120_one": {
+      "name": "commopt_m25_h5120_one",
+      "path": "commopt_m25_h5120_one/commopt_m25_h5120_one.so",
+      "sha256": "76b94142c9f03e1d6d01bd604c78c414186f707a345faa418b9787c9dcc84960",
+      "flags": [
+        "-O3",
+        "-DM20_STAMPS=0",
+        "-DFUSED_HIDDEN=5120",
+        "-DREAD_STRIDE=640",
+        "-DFUSED_ROTATE_PEERS=0"
+      ]
+    },
+    "h8192_one": {
+      "name": "commopt_m25_h8192_one",
+      "path": "commopt_m25_h8192_one/commopt_m25_h8192_one.so",
+      "sha256": "aeb1ab113877f911c84ca96f737a2648e988efb2de51b49cb9586c2e9c704127",
+      "flags": [
+        "-O3",
+        "-DM20_STAMPS=0",
+        "-DFUSED_HIDDEN=8192",
+        "-DREAD_STRIDE=1024",
+        "-DFUSED_ROTATE_PEERS=0"
+      ]
+    },
+    "h8192_two_rotated": {
+      "name": "commopt_m25_h8192_two_rotated",
+      "path": "commopt_m25_h8192_two_rotated/commopt_m25_h8192_two_rotated.so",
+      "sha256": "51ff2f8147ab5bfd4fd3a84de6d954300b2a00c10d3c90806b60d921a0c20107",
+      "flags": [
+        "-O3",
+        "-DM20_STAMPS=0",
+        "-DFUSED_HIDDEN=8192",
+        "-DREAD_STRIDE=512",
+        "-DFUSED_ROTATE_PEERS=1"
+      ]
+    }
+  }
+}

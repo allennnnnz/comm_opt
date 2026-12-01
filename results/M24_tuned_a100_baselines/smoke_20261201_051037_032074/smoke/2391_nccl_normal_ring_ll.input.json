@@ -1,0 +1,62 @@
+{
+  "phase": "smoke",
+  "seed": 2391,
+  "name": "nccl_normal_ring_ll",
+  "group": {
+    "env": {
+      "NCCL_ALGO": "Ring",
+      "NCCL_PROTO": "LL"
+    },
+    "impls": [
+      "nccl_normal_ring_ll"
+    ]
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ],
+    [
+      "nccl_normal_ring_ll",
+      5120,
+      1
+    ],
+    [
+      "nccl_normal_ring_ll",
+      5120,
+      32
+    ],
+    [
+      "nccl_normal_ring_ll",
+      8192,
+      64
+    ]
+  ],
+  "probe": true
+}

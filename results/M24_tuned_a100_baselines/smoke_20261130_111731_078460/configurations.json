@@ -1,0 +1,221 @@
+{
+  "core": {
+    "env": {},
+    "impls": [
+      "vllm_1stage",
+      "vllm_2stage",
+      "torch_nccl",
+      "torch_symm_one",
+      "torch_symm_two"
+    ]
+  },
+  "nccl_normal_auto_auto": {
+    "env": {},
+    "impls": [
+      "nccl_normal_auto_auto"
+    ]
+  },
+  "nccl_normal_ring_ll": {
+    "env": {
+      "NCCL_ALGO": "Ring",
+      "NCCL_PROTO": "LL"
+    },
+    "impls": [
+      "nccl_normal_ring_ll"
+    ]
+  },
+  "nccl_normal_ring_ll128": {
+    "env": {
+      "NCCL_ALGO": "Ring",
+      "NCCL_PROTO": "LL128"
+    },
+    "impls": [
+      "nccl_normal_ring_ll128"
+    ]
+  },
+  "nccl_normal_ring_simple": {
+    "env": {
+      "NCCL_ALGO": "Ring",
+      "NCCL_PROTO": "Simple"
+    },
+    "impls": [
+      "nccl_normal_ring_simple"
+    ]
+  },
+  "nccl_normal_tree_ll": {
+    "env": {
+      "NCCL_ALGO": "Tree",
+      "NCCL_PROTO": "LL"
+    },
+    "impls": [
+      "nccl_normal_tree_ll"
+    ]
+  },
+  "nccl_normal_tree_ll128": {
+    "env": {
+      "NCCL_ALGO": "Tree",
+      "NCCL_PROTO": "LL128"
+    },
+    "impls": [
+      "nccl_normal_tree_ll128"
+    ]
+  },
+  "nccl_normal_tree_simple": {
+    "env": {
+      "NCCL_ALGO": "Tree",
+      "NCCL_PROTO": "Simple"
+    },
+    "impls": [
+      "nccl_normal_tree_simple"
+    ]
+  },
+  "nccl_sym_auto": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1"
+    },
+    "impls": [
+      "nccl_sym_auto",
+      "nccl_sym_auto_copy"
+    ]
+  },
+  "nccl_sym_agll_c1": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "1"
+    },
+    "impls": [
+      "nccl_sym_agll_c1"
+    ]
+  },
+  "nccl_sym_agll_c2": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "2"
+    },
+    "impls": [
+      "nccl_sym_agll_c2"
+    ]
+  },
+  "nccl_sym_agll_c4": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "4"
+    },
+    "impls": [
+      "nccl_sym_agll_c4"
+    ]
+  },
+  "nccl_sym_agll_c8": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "8"
+    },
+    "impls": [
+      "nccl_sym_agll_c8"
+    ]
+  },
+  "nccl_sym_agll_c16": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "16"
+    },
+    "impls": [
+      "nccl_sym_agll_c16"
+    ]
+  },
+  "nccl_sym_agll_c32": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "32"
+    },
+    "impls": [
+      "nccl_sym_agll_c32"
+    ]
+  },
+  "nccl_sym_agll_c64": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+      "NCCL_SYM_CTAS": "64"
+    },
+    "impls": [
+      "nccl_sym_agll_c64"
+    ]
+  },
+  "nccl_sym_rsag_c1": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "1"
+    },
+    "impls": [
+      "nccl_sym_rsag_c1"
+    ]
+  },
+  "nccl_sym_rsag_c2": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "2"
+    },
+    "impls": [
+      "nccl_sym_rsag_c2"
+    ]
+  },
+  "nccl_sym_rsag_c4": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "4"
+    },
+    "impls": [
+      "nccl_sym_rsag_c4"
+    ]
+  },
+  "nccl_sym_rsag_c8": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "8"
+    },
+    "impls": [
+      "nccl_sym_rsag_c8"
+    ]
+  },
+  "nccl_sym_rsag_c16": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "16"
+    },
+    "impls": [
+      "nccl_sym_rsag_c16"
+    ]
+  },
+  "nccl_sym_rsag_c32": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "32"
+    },
+    "impls": [
+      "nccl_sym_rsag_c32"
+    ]
+  },
+  "nccl_sym_rsag_c64": {
+    "env": {
+      "NCCL_WIN_ENABLE": "1",
+      "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+      "NCCL_SYM_CTAS": "64"
+    },
+    "impls": [
+      "nccl_sym_rsag_c64"
+    ]
+  }
+}

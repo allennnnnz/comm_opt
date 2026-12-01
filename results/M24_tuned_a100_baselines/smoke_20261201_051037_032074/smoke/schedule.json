@@ -1,0 +1,190 @@
+[
+  {
+    "phase": "smoke",
+    "seed": 2391,
+    "name": "nccl_normal_ring_ll",
+    "group": {
+      "env": {
+        "NCCL_ALGO": "Ring",
+        "NCCL_PROTO": "LL"
+      },
+      "impls": [
+        "nccl_normal_ring_ll"
+      ]
+    },
+    "cells": [
+      [
+        "prototype",
+        5120,
+        1
+      ],
+      [
+        "prototype",
+        5120,
+        32
+      ],
+      [
+        "prototype",
+        8192,
+        64
+      ],
+      [
+        "vllm_default",
+        5120,
+        1
+      ],
+      [
+        "vllm_default",
+        5120,
+        32
+      ],
+      [
+        "vllm_default",
+        8192,
+        64
+      ],
+      [
+        "nccl_normal_ring_ll",
+        5120,
+        1
+      ],
+      [
+        "nccl_normal_ring_ll",
+        5120,
+        32
+      ],
+      [
+        "nccl_normal_ring_ll",
+        8192,
+        64
+      ]
+    ],
+    "probe": true
+  },
+  {
+    "phase": "smoke",
+    "seed": 2391,
+    "name": "nccl_sym_agll_c8",
+    "group": {
+      "env": {
+        "NCCL_WIN_ENABLE": "1",
+        "NCCL_SYM_KERNEL": "AllReduce_AGxLL_R",
+        "NCCL_SYM_CTAS": "8"
+      },
+      "impls": [
+        "nccl_sym_agll_c8"
+      ]
+    },
+    "cells": [
+      [
+        "prototype",
+        5120,
+        1
+      ],
+      [
+        "prototype",
+        5120,
+        32
+      ],
+      [
+        "prototype",
+        8192,
+        64
+      ],
+      [
+        "vllm_default",
+        5120,
+        1
+      ],
+      [
+        "vllm_default",
+        5120,
+        32
+      ],
+      [
+        "vllm_default",
+        8192,
+        64
+      ],
+      [
+        "nccl_sym_agll_c8",
+        5120,
+        1
+      ],
+      [
+        "nccl_sym_agll_c8",
+        5120,
+        32
+      ],
+      [
+        "nccl_sym_agll_c8",
+        8192,
+        64
+      ]
+    ],
+    "probe": true
+  },
+  {
+    "phase": "smoke",
+    "seed": 2391,
+    "name": "nccl_sym_rsag_c16",
+    "group": {
+      "env": {
+        "NCCL_WIN_ENABLE": "1",
+        "NCCL_SYM_KERNEL": "AllReduce_RSxLD_AGxST",
+        "NCCL_SYM_CTAS": "16"
+      },
+      "impls": [
+        "nccl_sym_rsag_c16"
+      ]
+    },
+    "cells": [
+      [
+        "prototype",
+        5120,
+        1
+      ],
+      [
+        "prototype",
+        5120,
+        32
+      ],
+      [
+        "prototype",
+        8192,
+        64
+      ],
+      [
+        "vllm_default",
+        5120,
+        1
+      ],
+      [
+        "vllm_default",
+        5120,
+        32
+      ],
+      [
+        "vllm_default",
+        8192,
+        64
+      ],
+      [
+        "nccl_sym_rsag_c16",
+        5120,
+        1
+      ],
+      [
+        "nccl_sym_rsag_c16",
+        5120,
+        32
+      ],
+      [
+        "nccl_sym_rsag_c16",
+        8192,
+        64
+      ]
+    ],
+    "probe": true
+  }
+]

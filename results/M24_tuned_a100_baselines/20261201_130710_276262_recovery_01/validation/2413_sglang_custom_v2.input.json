@@ -1,0 +1,265 @@
+{
+  "phase": "validation",
+  "seed": 2413,
+  "name": "sglang_custom_v2",
+  "group": {
+    "adapter": "/home/rogerlee/comm_opt/results/M24_tuned_a100_baselines/20261201_130710_276262/source/external_sglang.py",
+    "system_libstdcxx": true,
+    "env": {
+      "SGLANG_JIT_CACHE_DIR": "/tmp/m24-candidate-sglang-jit",
+      "SGLANG_CACHE_DIR": "/tmp/m24-candidate-sglang-p2p",
+      "PYTHONPATH": "/tmp/m24-candidate-sglang/python",
+      "CUDA_HOME": "/usr/local/cuda-13.4"
+    },
+    "artifacts": [
+      "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_cuda_ipc/build-57f523e4cb820030/deps-1b18cef17665eb20/sgl_kernel_jit_cuda_ipc.so",
+      "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_communicator/build-42d8c0dce056a3cb/deps-666471f17c9260e7/sgl_kernel_jit_communicator.so",
+      "/tmp/m24-candidate-sglang-jit/sm80/sgl_kernel_jit_custom_all_reduce_bf16_t_8_false/build-6e08607cbf8142a8/deps-2cac41a9a9d5d18c/sgl_kernel_jit_custom_all_reduce_bf16_t_8_false.so"
+    ],
+    "impls": [
+      "sglang_auto",
+      "sglang_one_push",
+      "sglang_one_pull",
+      "sglang_two_pull"
+    ],
+    "options": {
+      "sglang_auto": {
+        "variant": "auto",
+        "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+        "python_source": "/tmp/m24-candidate-sglang/python",
+        "expected_kernel": "sglang::all_reduce_"
+      },
+      "sglang_one_push": {
+        "variant": "one_push",
+        "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+        "python_source": "/tmp/m24-candidate-sglang/python",
+        "expected_kernel": "all_reduce_1shot_push_kernel"
+      },
+      "sglang_one_pull": {
+        "variant": "one_pull",
+        "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+        "python_source": "/tmp/m24-candidate-sglang/python",
+        "expected_kernel": "all_reduce_1shot_pull_kernel"
+      },
+      "sglang_two_pull": {
+        "variant": "two_pull",
+        "commit": "bc9968e1bd53f7b8538bd3185770a3cb32af7a33",
+        "python_source": "/tmp/m24-candidate-sglang/python",
+        "expected_kernel": "all_reduce_2shot_pull_kernel"
+      }
+    }
+  },
+  "cells": [
+    [
+      "prototype",
+      5120,
+      1
+    ],
+    [
+      "prototype",
+      5120,
+      2
+    ],
+    [
+      "prototype",
+      5120,
+      4
+    ],
+    [
+      "prototype",
+      5120,
+      8
+    ],
+    [
+      "prototype",
+      5120,
+      16
+    ],
+    [
+      "prototype",
+      5120,
+      32
+    ],
+    [
+      "prototype",
+      5120,
+      64
+    ],
+    [
+      "prototype",
+      8192,
+      1
+    ],
+    [
+      "prototype",
+      8192,
+      2
+    ],
+    [
+      "prototype",
+      8192,
+      4
+    ],
+    [
+      "prototype",
+      8192,
+      8
+    ],
+    [
+      "prototype",
+      8192,
+      16
+    ],
+    [
+      "prototype",
+      8192,
+      32
+    ],
+    [
+      "prototype",
+      8192,
+      64
+    ],
+    [
+      "sglang_auto",
+      5120,
+      2
+    ],
+    [
+      "sglang_auto",
+      8192,
+      2
+    ],
+    [
+      "sglang_auto",
+      8192,
+      4
+    ],
+    [
+      "sglang_one_pull",
+      5120,
+      16
+    ],
+    [
+      "sglang_one_pull",
+      8192,
+      8
+    ],
+    [
+      "sglang_one_push",
+      5120,
+      1
+    ],
+    [
+      "sglang_one_push",
+      5120,
+      4
+    ],
+    [
+      "sglang_one_push",
+      5120,
+      8
+    ],
+    [
+      "sglang_one_push",
+      8192,
+      1
+    ],
+    [
+      "sglang_two_pull",
+      5120,
+      32
+    ],
+    [
+      "sglang_two_pull",
+      5120,
+      64
+    ],
+    [
+      "sglang_two_pull",
+      8192,
+      16
+    ],
+    [
+      "sglang_two_pull",
+      8192,
+      32
+    ],
+    [
+      "sglang_two_pull",
+      8192,
+      64
+    ],
+    [
+      "vllm_default",
+      5120,
+      1
+    ],
+    [
+      "vllm_default",
+      5120,
+      2
+    ],
+    [
+      "vllm_default",
+      5120,
+      4
+    ],
+    [
+      "vllm_default",
+      5120,
+      8
+    ],
+    [
+      "vllm_default",
+      5120,
+      16
+    ],
+    [
+      "vllm_default",
+      5120,
+      32
+    ],
+    [
+      "vllm_default",
+      5120,
+      64
+    ],
+    [
+      "vllm_default",
+      8192,
+      1
+    ],
+    [
+      "vllm_default",
+      8192,
+      2
+    ],
+    [
+      "vllm_default",
+      8192,
+      4
+    ],
+    [
+      "vllm_default",
+      8192,
+      8
+    ],
+    [
+      "vllm_default",
+      8192,
+      16
+    ],
+    [
+      "vllm_default",
+      8192,
+      32
+    ],
+    [
+      "vllm_default",
+      8192,
+      64
+    ]
+  ],
+  "probe": false
+}
