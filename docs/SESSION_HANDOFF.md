@@ -2,6 +2,10 @@
 
 更新於 2026-12-01。以目前工作區 `/home/rogerlee/comm_opt` 的 `main` 和本機八張 A100 為準。
 
+## 每階段交接要求
+
+使用者要求每個階段完成後先寫交接，再開始下一階段。每筆保留完成成果、證據與重算路徑、未解問題、接下來的工作及程序／續跑位置。總索引在本檔，詳細結果在對應 R 報告，實際程序狀態以原始目錄 manifest 為準。
+
 ## 使用者已核准
 
 按 D058 的順序完成三步驗證，再由主對話整理 G2 定題。文獻閱讀、M24 正式比較、M25 八卡校驗與兩模型正式配對量測均已執行完畢。M25 在正式原生排程下有逐 token 失配，系統論文門檻未成立。
@@ -48,6 +52,7 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - 初次 R13 空閒通過後啟動 PID／SID `1594530`。目錄 `results/M26_output_mismatch/20261201_192807_404343/` 保存 `supervisor.launch.json`、`supervisor.log`、`manifest.json` 和每次程序的輸入、輸出、八 rank trace。至啟動時來源彙總 SHA256 `2a7670e9cf8d57d7d3bee2a312b43a2f616bc5b4bb2d162439c9ba2f3d2e479e`。
 - 狀態指令 `.venv-vllm/bin/python -B exp/M26_output_mismatch/launch.py --status results/M26_output_mismatch/20261201_192807_404343`。持久啟動命令見 `supervisor.launch.json`。以同樣 `--run` 路徑續接只採用已通過驗證的完整程序。失敗保留原始目錄，解決後用 `--retry` 加 manifest 的案例／階段／臂。
 - 每案先自然 stock1／stock2／fused，再固定同一進入批次與順序，核對實際 request rows、每列 positions 和 token IDs、圖與核心。固定一致但介入未重現同一首失配者保留未解。這輪不採速度證據。
+- 最近核對三個 32B 案均完成，固定重播三臂逐步對齊且全 token 相同。固定 32 與交錯的自然原版重跑出現失配。固定 16 與交錯的原版分批介入出現輸出差異。72B 固定 64 正在接續，正式判讀以最後的 R07 為準。
 
 ## 文獻與決策
 
