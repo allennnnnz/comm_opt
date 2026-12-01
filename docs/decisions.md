@@ -489,3 +489,8 @@
 - **使用者決定**：「我同意你對C的做法」。C 的研究問題改為：以量到的硬體特性（融合 AR 延遲幾乎不隨 CTA 數變化；decode GEMM 受頻寬限制，推測不需全部 SM）自動決定通訊／計算的 SM 分配，同時保證共同駐留、避免 D074 的死結。使用者的動機：類似 FLUX「找到硬體特性並據此自動約束執行」的概念。
 - 第一步：文獻查證 S18（CPU）。之後由 Opus 依 R18 寫 M27 第 2 部分的新設計書（量兩條曲線→選分配→同時執行驗證），門檻沿用卡片的 C 第 4 週檢查點（扣除互相拖慢後至少兩個大小 ≥ 5%），送使用者核准。
 - 非量化 FP16 模型下載（D075）仍待使用者確認。
+
+## D077（2026-12-01）下載非量化 FP16 模型供 E04 端到端（G3／G4）
+
+- **使用者決定**：「好 下載」。下載 `Qwen/Qwen2.5-32B-Instruct` 與 `Qwen/Qwen2.5-72B-Instruct`（只含 safetensors、json、tokenizer 檔）到 `~/models/`（不放 `/tmp`，避免被清除），使用 `.venv-vllm` 的 `hf` 2.4.0。完成後記錄 revision 與檔案 sha256（寫入 `results/MANIFEST_large_files.txt`），權重不進 git。
+- 理由見 D075：A100 上 vLLM BI 模式不替換 AWQ Marlin GEMM，Marlin 於 M ≥ 32 不具批次不變性，AWQ 模型無法支撐端到端穩定性主張。
