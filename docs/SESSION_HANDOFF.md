@@ -41,7 +41,7 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - 規格 `docs/specs/S05_M25_vllm_decode.md`、實驗卡 `exp/M25_vllm_decode/README.md`、接點說明 `OVERLAY.md`。
 - 已下載 `/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ` 和 `Qwen2.5-72B-Instruct-AWQ`，各自有完成與 checksum 紀錄。磁碟約餘 38 GiB，沿用現有權重。
 - v3 的三份 CUDA 核心在 `/tmp/commopt-m25-build-20261201-v3`。manifest 核對程式與 library 雜湊。v1／v2 建置仍留在 `/tmp/commopt-m25-build-20261201`。模型與核心都不在 Git 中保存。
-- Overlay 在 `exp/M25_vllm_decode/commopt_m25/`，11 項 CPU 測試通過。來源已存為本機 commit `69e69ad`。模型殘差路徑與 63／64 分派尚待實際八卡驗證。
+- Overlay 在 `exp/M25_vllm_decode/commopt_m25/`，11 項 CPU 測試通過。初版來源在本機 commit `69e69ad`，v4 的正式身分及逐檔指紋在其 manifest。兩模型的殘差路徑與 72B 的 63／64 圖鍵均已通過八卡校驗。
 - `workload.py`、`run.py`、`analyze.py` CPU 驗收見 `docs/reports/R05b_workload_readiness.md`。M25 最終資料在 `docs/reports/R05_M25_vllm_decode.md`。
 - 手動續接以 v4 manifest 記錄的命令為準。`run.py` 正式計時要求用 `--validated` 指向同一凍結身分的成功校驗原始目錄。
 - GPU 一次交給一個執行者，啟動前查核全機空閒。執行身份和長程序採可恢復的背景程序，將 PID、命令、日誌及結果路徑存檔。
@@ -52,18 +52,10 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - 初次 R13 空閒通過後啟動 PID／SID `1594530`。目錄 `results/M26_output_mismatch/20261201_192807_404343/` 保存 `supervisor.launch.json`、`supervisor.log`、`manifest.json` 和每次程序的輸入、輸出、八 rank trace。至啟動時來源彙總 SHA256 `2a7670e9cf8d57d7d3bee2a312b43a2f616bc5b4bb2d162439c9ba2f3d2e479e`。
 - 狀態指令 `.venv-vllm/bin/python -B exp/M26_output_mismatch/launch.py --status results/M26_output_mismatch/20261201_192807_404343`。持久啟動命令見 `supervisor.launch.json`。以同樣 `--run` 路徑續接只採用已通過驗證的完整程序。失敗保留原始目錄，解決後用 `--retry` 加 manifest 的案例／階段／臂。
 - 每案先自然 stock1／stock2／fused，再固定同一進入批次與順序，核對實際 request rows、每列 positions 和 token IDs、圖與核心。固定一致但介入未重現同一首失配者保留未解。這輪不採速度證據。
-- 最近核對三個 32B 案均完成，固定重播三臂逐步對齊且全 token 相同。固定 32 與交錯的自然原版重跑出現失配。固定 16 與交錯的原版分批介入出現輸出差異。72B 固定 64 正在接續，正式判讀以最後的 R07 為準。
+- 四個歷史失配案均已完成，固定重播三臂的逐步列順序、位置、GPU 輸入與輸出均一致。固定 16 的原版分批重現歷史同位置、前綴和候選，方向相反，且自然臂本輪一致。32B 固定 32 的自然原版 1→2 與原版 1→融合同為 `fixed_32-029` 第 3 token，652→694；原版分批輸出相同。32B 交錯兩項自然比較同為 `staggered-010` 第 2 token，1→28；原版分批是另一請求。72B 固定 64 的自然原版 1→2 是 `fixed_64-010` 第 22 token，871→2834；原版 1→融合一致，原版分批是另一請求。只確認排程敏感與原版可重現性，未閉合原失配因果。
+- 最後一案 `72B_fixed_32_2511` 的自然三臂全 token 一致，兩次原版的實際列排程有差。固定三臂的列、位置、GPU 輸入與輸出一致。**M26 已完成 34／34 次，五案固定計畫均完全一致，未觸發逐層診斷。** 已重算 272 份 rank trace，R13 八卡空閒。逐階段成果在 `docs/reports/R07_M26_output_mismatch.md`，摘要在 `figures/M26_output_mismatch/20261201_192807_404343/summary.json`，SHA256 `4d7404e1be065c7982125c03fc76748e054db8825b94e75585cb8206c4228715`。
 
 ## 文獻與決策
-
-M25 後使用者已核准 **M26 輸出失配原因實驗**（D059）。規格是 `docs/specs/S07_M26_output_mismatch.md`。子代理 `/root/s03_token` 負責新的案例清單和執行，主對話驗收。先查原版對原版的自然排程，再固定實際 request row 順序與步進，最後以原版介入分批重現失配。既有 M25 結果保持原狀，M26 的執行位置完成後在此補記。
-
-### M26 已啟動
-
-- 原始目錄 `results/M26_output_mismatch/20261201_192807_404343/`，目前啟動狀態為 `running`，第一臂進行實際驗收。
-- supervisor PID／SID 在啟動時為 `1594530`。命令及身份見該目錄的 `supervisor.launch.json`，日誌 `supervisor.log`，逐次程序及比較結果見 `manifest.json`。
-- 入口 `.venv-vllm/bin/python -B exp/M26_output_mismatch/launch.py --run <上述原始目錄>`。先核對 PID 命令、manifest 與日誌，避免重複啟動。續跑規則以入口的參數與 manifest 為準。
-- 來源指紋 `2a7670e9cf8d57d7d3bee2a312b43a2f616bc5b4bb2d162439c9ba2f3d2e479e`，案例指紋 `d9516a2c8e5060349aa4c9868c26591838a2b624f50efc94be6539410ed696cf`。實驗卡 `exp/M26_output_mismatch/README.md`，案例 manifest `cases.json`。
 
 `lit/notes/a100_novelty_20261130.md` 整理主對話的逐項比較。TokenWeave 已有分列融合與生成小批結果，flash-comm 已有按塊就緒同步。A100 最強對照已完成，M25 正式輸出門檻未達。G2 定題由主對話接續。
 
