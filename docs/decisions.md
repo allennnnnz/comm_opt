@@ -478,3 +478,8 @@
 - 偏離：時脈檢查放寬到 1380–1410 MHz；每條鏈 64 次呼叫。
 - 意義：在 A100 上把自旋等待的通訊 kernel 與持續型 GEMM 天真地重疊，有死結風險；可部署的重疊需要保證共同駐留（例如切分 SM）。此風險不影響 B 主線：B 在單一 stream 依序執行，與 vLLM 自訂 AR 相同。
 - 待使用者決定第 2 部分如何繼續（見主對話）。
+
+## D075（2026-12-01）E04 步驟 0 定案；AWQ Marlin 在 BI 模式不具批次不變性 [需使用者確認下載]
+
+- R17a 交回，Opus 抽查 SASS（`FFMA R3, R0, R0, R3`、MUFU.RCP、MUFU.RSQ）與 `marlin_bi.json`（o_proj／gate_up／down 於 M=32 起為 False）。定案寫入 S17 第 8 節（平方和用 `__fmaf_rn`；IEEE 除法後獨立加 eps；`rsqrtf`；CubAddOp 取自 `cub_helpers.h`）。
+- 依 S17 第 2 節預先固定的規則：G3／G4 需改用非量化 FP16 的 Qwen2.5-32B-Instruct 與 Qwen2.5-72B-Instruct（約 210 GB；磁碟約 400 GB 可用）。下載待使用者確認。第 1 階段實作照常進行。

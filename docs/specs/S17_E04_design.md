@@ -125,3 +125,14 @@ exp/E04_B_batch_invariant/
 - 先完成第 2 節並回報，**等 Opus 回覆後**才開始第 3–6 節。
 - 停下：本書沒規定的選擇；任何測試失敗且原因不在本書的不變量內；需要改 vLLM 其他 kernel；GPU 不空閒時只做 CPU 工作，不搶用。
 - 之前未經審查的程式（R16a 第 8 節列的檔案）：只可在完全符合本書時沿用；不符合的部分改寫。報告中列出沿用與改寫了哪些。
+
+## 8. 步驟 0 結果與定案（Opus，2026-12-01，依 R17a；本節優先於第 4 節中「依步驟 0」的佔位）
+
+- **4.4 平方和**：原版 SASS 為單一 `FFMA R3, R0, R0, R3`（`figures/E04_B_batch_invariant/step0/fused_add_rms_norm_half_w0_hasweight_sm80.sass:234`）。融合版寫 `v = __fmaf_rn(x, x, v);`。
+- **4.4 除法與 eps**：原版為 IEEE 除法（MUFU.RCP＋FCHK＋Newton，失敗走慢路徑），之後**獨立的 FADD** 加 eps。融合版寫 `float q = __fdiv_rn(v, (float)H); float d = __fadd_rn(q, eps); s = rsqrtf(d);`。
+- **4.4 rsqrt**：原版為 `rsqrtf` 的預設編譯（MUFU.RSQ 含次正規數縮放）。融合版呼叫 `rsqrtf(d)`，不加 fast-math，並在 T3 驗證。
+- **4.5 輸出**：原版 `FMUL(x,s)` 再 `FMUL(·,w)` 再轉 half，與 I4 相同。
+- **CubAddOp**：4ba787ec9 `csrc/cub_helpers.h:5-7`：`CUB_VERSION >= 200800` 用 `cuda::std::plus<>`，否則 `cub::Sum`。把 `cub_helpers.h` 放進 `vendor/vllm_4ba787ec9/`（附 sha256），融合版 `#include` 它並使用 `CubAddOp`。
+- **op 綁定**：`csrc/custom_all_reduce.cu` 沒有 `TORCH_LIBRARY`；註冊在 vLLM 的綁定檔。`bi_custom_ar.cu` 照第 3 節自行以 `TORCH_LIBRARY(e04_ar_stock|e04_ar_fixed, m)` 註冊，簽名照 R16a 第 4–10 行；函式本體照 `custom_all_reduce.cu`。把 `custom_all_reduce.cu` 放進 vendor（附 sha256）。
+- **Marlin 不具批次不變性**：AWQ Marlin 的 o_proj、gate_up、down 在 M ≥ 32 時與 M=1 不同（任意位置），qkv 全部相同（`figures/E04_B_batch_invariant/step0/marlin_bi.json`）。依第 2 節預先固定的規則，G3／G4 改用非量化 FP16 模型；**下載前向使用者確認**。第 1 階段（第 3–6 節）不受影響，照常進行。
+- 測試腳本初始化 world_size=1 的 TP 群組：允許（測試用途）。
