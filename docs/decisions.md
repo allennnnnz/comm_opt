@@ -375,3 +375,9 @@
 - **三方向**：A 設計規則／成本模型；B 與原版逐位元一致的融合；C 以呼叫編號擴大通訊與計算重疊。定義、生死門檻與收斂規則見 `docs/convergence_plan_20261201.md`（門檻在任何新結果前固定）。
 - **已啟動**：階段一文獻 S08–S10（CPU、並行、Sonnet 執行）。
 - **未核准**：階段二探針 P-A／P-B／P-C 與 M26，各需使用者核准後才執行。
+
+## D060（2026-12-01）收斂計畫階段一文獻完成；新增 SiFAR 精讀
+
+- R08（A）、R09（B）、R10（C）交回，Opus 抽查：vLLM `enable_allreduce_rms_fusion` 在 `VLLM_BATCH_INVARIANT` 時關閉融合（vllm@6b013f57 `vllm/config/vllm.py`，已讀原始碼確認）；TBIK（arXiv:2511.17826）為 TP 不變的位元一致推論、非融合 AR＋norm（摘要確認）；SiFAR（arXiv:2607.08973 §8.4 圖 26）小批次時 GEMM 融合重疊無益（原文確認）；MegaOps（arXiv:2611.16248）摘要為對最佳對照 1.09–1.10× decode 吞吐，與 R10 所述「對 vLLM 1.15×」不一致，引用前須回原文；flash-comm 以 T=a+b·S 離線校準查表選協定（R08 與既有筆記兩次獨立閱讀一致）。
+- **新發現**：SiFAR 針對 decode AR 的 top／bottom barrier，主張 two-shot 的 bottom barrier 無法避免並改用 in-switch reduction。與本原型（無 in-switch reduction、以 epoch push 取消 mid barrier）直接相關，新增 S11 精讀。
+- 初步判讀（探針前，不改 D059 門檻）：B 的文獻缺口最明確；A 的「依大小查表選做法」已有前例，剩下的缺口是機制層次（對齊、多寫者競爭、寬度）與融合 norm；C 有缺口但有小批次反向證據，生死取決於 P-C。
