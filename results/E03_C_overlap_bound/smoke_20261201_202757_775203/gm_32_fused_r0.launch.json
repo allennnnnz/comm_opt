@@ -1,0 +1,41 @@
+{
+  "command": [
+    "timeout",
+    "--kill-after=60",
+    "2400",
+    "nsys",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--cuda-graph-trace=node",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--trace-fork-before-exec=true",
+    "--force-overwrite=false",
+    "-o",
+    "/home/rogerlee/comm_opt/results/E03_C_overlap_bound/smoke_20261201_202757_775203/gm_32_fused_r0",
+    "--gpu-metrics-devices=all",
+    "--gpu-metrics-set=ga100",
+    "--gpu-metrics-frequency=20000",
+    "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+    "-B",
+    "/home/rogerlee/comm_opt/exp/E03_C_overlap_bound/e03_workload.py",
+    "--model-path",
+    "/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ",
+    "--seed",
+    "3101",
+    "--size",
+    "32",
+    "--output-tokens",
+    "96",
+    "--out",
+    "/home/rogerlee/comm_opt/results/E03_C_overlap_bound/smoke_20261201_202757_775203/gm_32_fused_r0.json"
+  ],
+  "entry": {
+    "tag": "gm_32_fused_r0",
+    "kind": "gm",
+    "size": 32,
+    "arm": "fused",
+    "rep": 0,
+    "seed": 3101
+  }
+}

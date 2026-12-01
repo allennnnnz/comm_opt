@@ -1,0 +1,30 @@
+{
+  "launch_order": [
+    1
+  ],
+  "commands": {
+    "1": [
+      "timeout",
+      "--kill-after=10",
+      "900",
+      "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nproc-per-node",
+      "8",
+      "/home/rogerlee/comm_opt/results/E02_B_exact_cost/smoke_20261201_214559_125112/source/bench.py",
+      "--seed",
+      "1",
+      "--m21-ext",
+      "/tmp/m21-prepare-ek6axkrf/ext",
+      "--m23-ext",
+      "/tmp/m23-prepare-57wbejnp/ext",
+      "--m25-build",
+      "/tmp/commopt-m25-build-20261201-v3",
+      "--out",
+      "/home/rogerlee/comm_opt/results/E02_B_exact_cost/smoke_20261201_214559_125112/launch_01.json"
+    ]
+  },
+  "launch_seed": 20261203
+}

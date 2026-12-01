@@ -1,0 +1,38 @@
+{
+  "command": [
+    "timeout",
+    "--kill-after=60",
+    "2400",
+    "nsys",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--cuda-graph-trace=node",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--trace-fork-before-exec=true",
+    "--force-overwrite=false",
+    "-o",
+    "/home/rogerlee/comm_opt/results/E03_C_overlap_bound/20261201_204335_960151/nsys_64_fused_r0",
+    "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+    "-B",
+    "/home/rogerlee/comm_opt/exp/E03_C_overlap_bound/e03_workload.py",
+    "--model-path",
+    "/tmp/commopt-m25-models/Qwen2.5-32B-Instruct-AWQ",
+    "--seed",
+    "3102",
+    "--size",
+    "64",
+    "--output-tokens",
+    "96",
+    "--out",
+    "/home/rogerlee/comm_opt/results/E03_C_overlap_bound/20261201_204335_960151/nsys_64_fused_r0.json"
+  ],
+  "entry": {
+    "tag": "nsys_64_fused_r0",
+    "kind": "nsys",
+    "size": 64,
+    "arm": "fused",
+    "rep": 0,
+    "seed": 3102
+  }
+}
