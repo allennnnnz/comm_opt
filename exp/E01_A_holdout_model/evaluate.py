@@ -71,7 +71,8 @@ def main():
                    ci99_lo=lo, ci99_hi=hi, ci_includes_zero=tie)
         for m, fld in (("mech", "pred_mech"), ("size", "pred_size")):
             pbest = min(rs, key=lambda r: r[fld])["version"]
-            ok = tie or pbest == top1["version"]
+            # S12: when the top two are statistically tied, either of the top two counts as correct (not any version).
+            ok = pbest == top1["version"] or (tie and pbest == top2["version"])
             row[f"pred_best_{m}"] = pbest
             row[f"correct_{m}"] = ok
             hits[m].append(ok)
