@@ -16,7 +16,7 @@
 5. **引用只用 arXiv MCP 或 DOI 匯出的 BibTeX**，不憑記憶寫（W3）。
 6. **決策權**：已核准的實驗可自己跑和分析；新增或改變實驗、改研究問題或 claims、過關卡（G1–G5）、結果和預期矛盾時，都要停下來問使用者（第七節）。
 7. **在 Nano5 叢集上，運算一律經 Slurm 送到計算節點**，照 skill `.claude/skills/slurm-submit/`（模板 `template.sbatch`、送出用 `submit.sh`）；登入節點不跑運算；不輪詢 `squeue`；量測一律獨佔整台（D048）。
-8. **分工：Opus 規劃、Sonnet 執行（D049，完整版見 `docs/research_rules.md` 第八節）**：規劃、寫規格書、寫實驗預期、解讀結果、所有研究決策與寫入 `docs/decisions.md`／`status.md`／`project.md`，一律由主對話的 Opus 5.5 做。需要大量篇幅但不需深度推理的執行工作（文獻閱讀與摘要、程式碼掃描、寫或改腳本、安裝編譯、送已核准的工作、整理數據）交給 Sonnet 5.5 小助手（Agent 工具一律指定 `model: "sonnet"`），照 `docs/specs/S<NN>_<名稱>.md` 規格書執行、產出 `docs/reports/R<NN>_<名稱>.md` 報告。影響決策的論點，Opus 必須自己回原始碼、原文或 `results/` 抽查後才能用。第 6 條使用者的決策權不變。
+8. **分工：Opus 規劃、Sonnet 執行（D049，完整版見 `docs/research_rules.md` 第八節）**：規劃、寫規格書、寫實驗預期、解讀結果、所有研究決策與寫入 `docs/decisions.md`／`status.md`／`project.md`，一律由主對話的 Opus 5.5 做。需要大量篇幅但不需深度推理的執行工作（文獻閱讀與摘要、程式碼掃描、寫或改腳本、安裝編譯、送已核准的工作、整理數據）交給 Sonnet 5.5 小助手（Agent 工具一律指定 `model: "sonnet"`），照 `docs/specs/S<NN>_<名稱>.md` 規格書執行（方法與核心的設計由 Opus 依小助手蒐集的事實寫成完整設計書後才交付實作，不把設計選擇留給小助手，D072）、產出 `docs/reports/R<NN>_<名稱>.md` 報告。影響決策的論點，Opus 必須自己回原始碼、原文或 `results/` 抽查後才能用。第 6 條使用者的決策權不變。
 
 ## 慣例
 
