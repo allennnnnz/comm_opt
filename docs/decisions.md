@@ -469,3 +469,12 @@
 - Opus 依 R15、R16a 與本機 vLLM 原始碼寫成完整設計書 `docs/specs/S17_E04_design.md`：不變量 I1–I5（絕對 rank 順序 fp32 累加、c10::Half 式 residual 加法、BI 泛型 RMSNorm 的跨步平方和與 CUB 歸約、輸出捨入順序、數值與效能參數無關）；三個 .so（自編 AR 原版／修正版、融合版）；以 RankData 槽＋IPC 登記取代每次輸入複製；開發測試 T1–T6。
 - **新發現的風險**：本機 vLLM 在 A100 的 BI 模式只以 Triton 持續型 matmul 取代 `aten::mm/linear`（`batch_invariant.py:1318-1330`），AWQ 的 Marlin GEMM 不在取代範圍。若 Marlin 不具批次不變性，AWQ 模型的端到端（G3）不可能成立。S17 步驟 0 以小測試確認，預先固定決策規則：不具不變性則 G3／G4 改用非量化 FP16 模型，下載前向使用者確認。
 - BI 模式會自動啟用 breakable CUDA graph 並把 compilation mode 設為 NONE（`config/vllm.py:852-869`），整合時須相容。
+
+## D074（2026-12-01）M27 第 2 部分中止：融合 AR 與 Marlin GEMM 同時執行會不定時卡死 [需裁決]
+
+- 子代理回報：兩個 stream 同時跑融合 AR＋norm（64 CTA×1024 執行緒，跨卡自旋等待）與 Marlin GEMM（grid 108、每 block 166,912 B 動態共享記憶體、持續型、以鎖做歸約），含同時格子的 4 次啟動中有 2 次卡死；卡死的格子在其他啟動中曾通過，與時序有關。子代理推測（未驗證）：跨卡循環等待——AR 的 CTA 佔住 SM 等待別張卡，Marlin 的 block 因共享記憶體需求無法與 AR CTA 共存，持續型 GEMM 的已駐留 block 等待無法取得 SM 的 block。
+- 已確認：兩 stream 確實重疊（GPU 0 上 72% 的 AR 時間與 Marlin 重疊，nsys `results/M27_interference_gaps/nsys_20261201_225223_965266/`）。單獨時間與 E03 每次呼叫時間一致。
+- 僅供參考（單一次啟動、未照程序、配置會卡死）：扣除互相拖慢後的可藏比例 12.2／9.2／8.7%（16／32／64）。不作為檢查點結果。
+- 偏離：時脈檢查放寬到 1380–1410 MHz；每條鏈 64 次呼叫。
+- 意義：在 A100 上把自旋等待的通訊 kernel 與持續型 GEMM 天真地重疊，有死結風險；可部署的重疊需要保證共同駐留（例如切分 SM）。此風險不影響 B 主線：B 在單一 stream 依序執行，與 vLLM 自訂 AR 相同。
+- 待使用者決定第 2 部分如何繼續（見主對話）。
