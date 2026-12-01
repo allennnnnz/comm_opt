@@ -381,3 +381,9 @@
 - R08（A）、R09（B）、R10（C）交回，Opus 抽查：vLLM `enable_allreduce_rms_fusion` 在 `VLLM_BATCH_INVARIANT` 時關閉融合（vllm@6b013f57 `vllm/config/vllm.py`，已讀原始碼確認）；TBIK（arXiv:2511.17826）為 TP 不變的位元一致推論、非融合 AR＋norm（摘要確認）；SiFAR（arXiv:2607.08973 §8.4 圖 26）小批次時 GEMM 融合重疊無益（原文確認）；MegaOps（arXiv:2611.16248）摘要為對最佳對照 1.09–1.10× decode 吞吐，與 R10 所述「對 vLLM 1.15×」不一致，引用前須回原文；flash-comm 以 T=a+b·S 離線校準查表選協定（R08 與既有筆記兩次獨立閱讀一致）。
 - **新發現**：SiFAR 針對 decode AR 的 top／bottom barrier，主張 two-shot 的 bottom barrier 無法避免並改用 in-switch reduction。與本原型（無 in-switch reduction、以 epoch push 取消 mid barrier）直接相關，新增 S11 精讀。
 - 初步判讀（探針前，不改 D059 門檻）：B 的文獻缺口最明確；A 的「依大小查表選做法」已有前例，剩下的缺口是機制層次（對齊、多寫者競爭、寬度）與融合 norm；C 有缺口但有小批次反向證據，生死取決於 P-C。
+
+## D061（2026-12-01）SiFAR 精讀完成；更正「SiFAR 可成為主方法區隔」的初步說法
+
+- R11 交回。Opus 回原文核對：SiFAR（arXiv:2607.08973）§3.3 原文「the bottom barrier of twoshot enforces a Read-After-Write (RAW) dependency … this RAW dependency cannot be eliminated through dual buffering」；§3.4 redundant pull 依賴 `multimem.ld_reduce`（in-switch reduction）。平台 H200、TP 2／4／8、8–32 KB、batch 1、FP8 模型、Megakernel；未融合 residual／RMSNorm；無資料內 epoch（就緒為驗證區的 per-threadblock 旗標，失敗整次重跑）。
+- **更正**：主對話先前向使用者表示「SiFAR 認為 two-shot 的 RAW 互等無法避免，原型在無 in-switch reduction 下拿掉它，可能是最清楚的新意」。核對既有筆記 `lit/notes/flash_comm_2611_06634.md:12,19` 後，flash-comm（2026-11）的 two-hop 已以資料內 sentinel 達成穩態零個 bookend barrier。SiFAR 的說法只對「雙份緩衝」成立；以資料內就緒訊號取代 RAW 互等已有 flash-comm 前例。原型對兩者的差異仍限於：A100／無 in-switch reduction、保留 start barrier 的 pull reduce-scatter、融合 residual＋RMSNorm、LL128 式 128 B 單位帶 epoch。
+- 對收斂的影響：不改 D059 門檻與 D060 初步判讀；主方法新意仍須由三方向之一補強。
