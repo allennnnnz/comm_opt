@@ -42,9 +42,23 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - 手動續接以 v4 manifest 記錄的命令為準。`run.py` 正式計時要求用 `--validated` 指向同一凍結身分的成功校驗原始目錄。
 - GPU 一次交給一個執行者，啟動前查核全機空閒。執行身份和長程序採可恢復的背景程序，將 PID、命令、日誌及結果路徑存檔。
 
+## M26 失配因果診斷
+
+- 使用者核准開跑，實驗卡 `exp/M26_output_mismatch/README.md` 與規格 `docs/specs/S07_M26_output_mismatch.md`。`exp/M26_output_mismatch/cases.json` 以 SHA256 `d9516a2c8e5060349aa4c9868c26591838a2b624f50efc94be6539410ed696cf` 固定五案、prompt、歷史輸出和證據。沿用 M25 v4 的快照及資產。
+- 初次 R13 空閒通過後啟動 PID／SID `1594530`。目錄 `results/M26_output_mismatch/20261201_192807_404343/` 保存 `supervisor.launch.json`、`supervisor.log`、`manifest.json` 和每次程序的輸入、輸出、八 rank trace。至啟動時來源彙總 SHA256 `2a7670e9cf8d57d7d3bee2a312b43a2f616bc5b4bb2d162439c9ba2f3d2e479e`。
+- 狀態指令 `.venv-vllm/bin/python -B exp/M26_output_mismatch/launch.py --status results/M26_output_mismatch/20261201_192807_404343`。持久啟動命令見 `supervisor.launch.json`。以同樣 `--run` 路徑續接只採用已通過驗證的完整程序。失敗保留原始目錄，解決後用 `--retry` 加 manifest 的案例／階段／臂。
+- 每案先自然 stock1／stock2／fused，再固定同一進入批次與順序，核對實際 request rows、每列 positions 和 token IDs、圖與核心。固定一致但介入未重現同一首失配者保留未解。這輪不採速度證據。
+
 ## 文獻與決策
 
 M25 後使用者已核准 **M26 輸出失配原因實驗**（D059）。規格是 `docs/specs/S07_M26_output_mismatch.md`。子代理 `/root/s03_token` 負責新的案例清單和執行，主對話驗收。先查原版對原版的自然排程，再固定實際 request row 順序與步進，最後以原版介入分批重現失配。既有 M25 結果保持原狀，M26 的執行位置完成後在此補記。
+
+### M26 已啟動
+
+- 原始目錄 `results/M26_output_mismatch/20261201_192807_404343/`，目前啟動狀態為 `running`，第一臂進行實際驗收。
+- supervisor PID／SID 在啟動時為 `1594530`。命令及身份見該目錄的 `supervisor.launch.json`，日誌 `supervisor.log`，逐次程序及比較結果見 `manifest.json`。
+- 入口 `.venv-vllm/bin/python -B exp/M26_output_mismatch/launch.py --run <上述原始目錄>`。先核對 PID 命令、manifest 與日誌，避免重複啟動。續跑規則以入口的參數與 manifest 為準。
+- 來源指紋 `2a7670e9cf8d57d7d3bee2a312b43a2f616bc5b4bb2d162439c9ba2f3d2e479e`，案例指紋 `d9516a2c8e5060349aa4c9868c26591838a2b624f50efc94be6539410ed696cf`。實驗卡 `exp/M26_output_mismatch/README.md`，案例 manifest `cases.json`。
 
 `lit/notes/a100_novelty_20261130.md` 整理主對話的逐項比較。TokenWeave 已有分列融合與生成小批結果，flash-comm 已有按塊就緒同步。A100 最強對照已完成，M25 正式輸出門檻未達。G2 定題由主對話接續。
 
