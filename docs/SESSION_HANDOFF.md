@@ -87,6 +87,7 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - **設計交接**：已確認兩個 FP16 模型與 E04 建置都在本機。小模型按 S19 分別負責服務採集及試跑驗證、算子計時、持久化執行入口。
 - **最小試跑交接**：首次 32B 融合圖試跑使用不存在的 CUDA 12.4 編譯器而失敗，保存於 `results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/`。明確指定 `CUDA_HOME=/usr/local/cuda`、虛擬環境與 CUDA 編譯器路徑後，重跑 `probe_32B_graph_20261202_054240_890636/` 退出碼為 0。16 請求完整生成，八 rank trace 驗證實際融合及圖重播。程式接點補傳 `step.kernel` 給 `FusedStorage`。此試跑僅含融合臂，後續完整原版／融合試跑才檢驗逐 token 一致。命令、環境及雜湊在兩個目錄的 `launch.json`。
 - **完整 32B 試跑已通過**：目錄 `results/E04_B_batch_invariant/smoke_32B_20261202_a01/`，四臂退出碼皆 0，兩臂 eager 與圖模式的 463 個請求全都逐 token 一致，八 rank trace 證明圖擷取、重播與讀入回退。初版驗收器讀錯排程欄位，故原始 `status.json` 整體為 false，四臂資料皆已封存。以 `.venv-vllm/bin/python -B exp/E04_B_batch_invariant/verify_smoke.py <目錄>` 重算通過，證據 `figures/E04_B_batch_invariant/smoke_32B_20261202_a01/verification.json`。原始狀態不改寫。下一步 72B，特別查實際 63／64 解碼路徑。
+- **完整 72B 試跑已通過**：目錄 `results/E04_B_batch_invariant/smoke_72B_20261202_a01/`，四臂皆完成，每臂 463 請求逐 token 一致。八張卡在原版與融合圖臂均實際重播 63／64，融合分派分別為 `h8192`／`h8192_rotated`。證據 `smoke_verification.json`，重算同 32B 指令。R19 有兩模型的完整試跑摘要。下一步八卡正式算子 G1／G2，入口 `exp/E04_B_batch_invariant/run.py --phase operator`。
 
 ## 分工與執行注意（本工作階段新增）
 

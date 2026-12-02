@@ -1,0 +1,337 @@
+{
+  "e04_build": {
+    "libraries": {
+      "e04_ar_fixed": {
+        "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_fixed/e04_ar_fixed.so",
+        "sha256": "6234e2f63fe7c136650c76e11b0476850d7c6a676d4e0e236de1533c9751e2a6"
+      },
+      "e04_ar_stock": {
+        "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock.so",
+        "sha256": "40a15f76dc1b2f1d11c272176140318d9bb14208d9bd0f0ba4d7643e56beb06e"
+      },
+      "e04_fused_bi": {
+        "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_fused_bi/e04_fused_bi.so",
+        "sha256": "62408f728d822295c5d6bc46627f0a23c1c89f244c8112cadda49446cbba4118"
+      }
+    },
+    "manifest": {
+      "arch": "TORCH_CUDA_ARCH_LIST=8.0",
+      "implementation": "e04_bi_fused_v1",
+      "libraries": {
+        "e04_ar_fixed": {
+          "flags": [
+            "-O3",
+            "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+            "-DE04_FIXED=1",
+            "-DE04_NS=e04_ar_fixed",
+            "-lcuda"
+          ],
+          "path": "e04_ar_fixed/e04_ar_fixed.so",
+          "sha256": "6234e2f63fe7c136650c76e11b0476850d7c6a676d4e0e236de1533c9751e2a6",
+          "source": "csrc/bi_custom_ar.cu"
+        },
+        "e04_ar_stock": {
+          "flags": [
+            "-O3",
+            "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+            "-DE04_FIXED=0",
+            "-DE04_NS=e04_ar_stock",
+            "-lcuda"
+          ],
+          "path": "e04_ar_stock/e04_ar_stock.so",
+          "sha256": "40a15f76dc1b2f1d11c272176140318d9bb14208d9bd0f0ba4d7643e56beb06e",
+          "source": "csrc/bi_custom_ar.cu"
+        },
+        "e04_fused_bi": {
+          "flags": [
+            "-O3",
+            "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+            "-lcuda"
+          ],
+          "path": "e04_fused_bi/e04_fused_bi.so",
+          "sha256": "62408f728d822295c5d6bc46627f0a23c1c89f244c8112cadda49446cbba4118",
+          "source": "csrc/fused_bi.cu"
+        }
+      },
+      "nvcc": "Build cuda_13.5.r13.5/compiler.39125733_0",
+      "sources": {
+        "csrc/base/controlled_m25_snapshot.cu": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+        "csrc/bi_custom_ar.cu": "49bb2c2afde1337a50288dc058e33a60db19153656460cc065cc690cdd22fa63",
+        "csrc/fused_bi.cu": "c3ed9364228161945f397ae73f7cb3d8cc467f3af32585b035ca14cd10edf603",
+        "vendor/vllm_4ba787ec9/cub_helpers.h": "91bd3c5f862387c475806a13245f0353369439a4e83962d2798e820314c48c31",
+        "vendor/vllm_4ba787ec9/custom_all_reduce.cu": "9d78f533f8288b502453e11fd8898483e47735a9d4df74fdd7b806898c713179",
+        "vendor/vllm_4ba787ec9/custom_all_reduce.cuh": "f1a564bebed668818bb7b423058d3308ae696154b74f292a4144c29cdfb94ff8",
+        "vendor/vllm_4ba787ec9/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+        "vendor/vllm_4ba787ec9/layernorm_kernels.cu": "aa582ca3bba69adb62b43cfb27bd8264f904921ba91c59271c8a5c5f37a2c9cb",
+        "vendor/vllm_6b013f57/custom_all_reduce.cuh": "02cde1e6f32d5228c25cbbc3076a8f2a0ccf06ff16954425792aa06f1730f045",
+        "vendor/vllm_6b013f57/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9"
+      },
+      "torch": "2.14.0+cu130"
+    },
+    "manifest_sha256": "6ab61ee5c58d3e8b663bc812a6ad1fc49bed0adc8d464d81d5ecbc1972a42efd",
+    "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build"
+  },
+  "git_head": "210e5a9ed2f8231a523fa3d84716b0fe98e04ee5",
+  "git_status": "?? exp/E02_B_exact_cost/__pycache__/run.cpython-312.pyc\n?? exp/E03_C_overlap_bound/__pycache__/analyze.cpython-312.pyc\n?? exp/E04_B_batch_invariant/__pycache__/run.cpython-312.pyc\n?? exp/M20_single_pass_read/__pycache__/analyze.cpython-312.pyc\n?? exp/M20_single_pass_read/__pycache__/bench.cpython-312.pyc\n?? exp/M20_single_pass_read/__pycache__/run.cpython-312.pyc\n?? exp/M21_concurrent_decode/__pycache__/run.cpython-312.pyc\n?? exp/M25_vllm_decode/__pycache__/analyze.cpython-312.pyc\n?? exp/M25_vllm_decode/__pycache__/workload.cpython-312.pyc\n?? exp/M25_vllm_decode/commopt_m25/__pycache__/__init__.cpython-312.pyc\n?? exp/M25_vllm_decode/commopt_m25/__pycache__/dispatch.cpython-312.pyc\n?? figures/M27_interference_gaps/20261201_part2_overlap/overlap_check.txt\n?? results/E04_B_batch_invariant/.smoke_20261202_0045.lock\n?? results/E04_B_batch_invariant/.smoke_32B_20261202_a01.lock\n?? results/E04_B_batch_invariant/.smoke_72B_20261202_a01.lock\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/engine.log\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/launch.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/result.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/status.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/engine.log\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/launch.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/result.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/status.json\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/probe_32B_graph_20261202_054240_890636/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/smoke_20261202_0045/environment.json\n?? results/E04_B_batch_invariant/smoke_20261202_0045/schedule.json\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/docs/specs/S19_E04_formal_measurement.md\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/README.md\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/bench.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/build.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/commopt_e04/ar_swap.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/commopt_e04/dispatch.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/commopt_e04/kernel.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/commopt_e04/model.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/commopt_e04/worker.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/csrc/base/controlled_m25_snapshot.cu\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/csrc/bi_custom_ar.cu\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/csrc/fused_bi.cu\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/run.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/service.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/tests/test_g1.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/SHA256SUMS.txt\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/SOURCES.txt\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/upstream_fix.diff\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/cub_helpers.h\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cu\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cuh\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_collective_common.cuh\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/layernorm_kernels.cu\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_all_reduce.cuh\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_collective_common.cuh\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/E04_B_batch_invariant/verify_smoke.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M20_single_pass_read/bench.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M20_single_pass_read/run.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M25_vllm_decode/commopt_m25/dispatch.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M25_vllm_decode/commopt_m25/kernel.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M25_vllm_decode/commopt_m25/model.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M25_vllm_decode/commopt_m25/worker.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/source/exp/M25_vllm_decode/workload.py\n?? results/E04_B_batch_invariant/smoke_20261202_0045/status.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/execution.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/gpu_after.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/gpu_before.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/launch.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/result.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/runner.log\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_eager/attempt-001/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/execution.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/gpu_after.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/gpu_before.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/launch.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/result.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/runner.log\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_fused_graph/attempt-001/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/execution.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/gpu_after.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/gpu_before.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/launch.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/result.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/runner.log\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_eager/attempt-001/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/execution.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/gpu_after.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/gpu_before.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/launch.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/result.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/runner.log\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-0.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-1.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-2.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-3.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-4.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-5.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-6.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/attempts/32B_bi_stock1_graph/attempt-001/trace/rank-7.jsonl\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/environment.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/gpu_initial.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/schedule.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/docs/specs/S19_E04_formal_measurement.md\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/README.md\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/bench.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/build.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/commopt_e04/ar_swap.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/commopt_e04/dispatch.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/commopt_e04/kernel.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/commopt_e04/model.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/commopt_e04/worker.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/csrc/base/controlled_m25_snapshot.cu\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/csrc/bi_custom_ar.cu\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/csrc/fused_bi.cu\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/run.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/service.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/tests/test_g1.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/SHA256SUMS.txt\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/SOURCES.txt\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/upstream_fix.diff\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/cub_helpers.h\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cu\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cuh\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_collective_common.cuh\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/layernorm_kernels.cu\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_all_reduce.cuh\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_collective_common.cuh\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/E04_B_batch_invariant/verify_smoke.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M20_single_pass_read/bench.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M20_single_pass_read/run.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M25_vllm_decode/commopt_m25/dispatch.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M25_vllm_decode/commopt_m25/kernel.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M25_vllm_decode/commopt_m25/model.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M25_vllm_decode/commopt_m25/worker.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/source/exp/M25_vllm_decode/workload.py\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/status.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/supervisor.launch.json\n?? results/E04_B_batch_invariant/smoke_32B_20261202_a01/supervisor.log\n?? results/E04_B_batch_invariant/smoke_72B_20261202_a01/schedule.json\n?? results/E04_B_batch_invariant/smoke_72B_20261202_a01/status.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/environment.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/launch_02.execution.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/launch_02.gpu_after.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/launch_02.gpu_before.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/launch_02.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/launch_02.log\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/m25_build_manifest.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/schedule.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/__pycache__/bench_e02.cpython-312.pyc\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/__pycache__/bench_m20.cpython-312.pyc\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/__pycache__/bench_m21.cpython-312.pyc\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/__pycache__/bench_overlap.cpython-312.pyc\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/bench_e02.py\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/bench_m20.py\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/bench_m21.py\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/bench_overlap.py\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/controlled.cu\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/m25_kernel.cu\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source/run.py\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/source_hashes.json\n?? results/M27_interference_gaps/nsys_20261201_225223_965266/status.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/environment.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/launch_02.execution.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/launch_02.gpu_after.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/launch_02.gpu_before.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/launch_02.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/launch_02.log\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/m25_build_manifest.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/schedule.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/__pycache__/bench_e02.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/__pycache__/bench_m20.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/__pycache__/bench_m21.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/__pycache__/bench_overlap.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/bench_e02.py\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/bench_m20.py\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/bench_m21.py\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/bench_overlap.py\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/controlled.cu\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/m25_kernel.cu\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source/run.py\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/source_hashes.json\n?? results/M27_interference_gaps/smoke_20261201_223236_817588/status.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/environment.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/launch_02.execution.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/launch_02.gpu_after.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/launch_02.gpu_before.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/launch_02.log\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/m25_build_manifest.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/schedule.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/__pycache__/bench_e02.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/__pycache__/bench_m20.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/__pycache__/bench_m21.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/__pycache__/bench_overlap.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/bench_e02.py\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/bench_m20.py\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/bench_m21.py\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/bench_overlap.py\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/controlled.cu\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/m25_kernel.cu\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source/run.py\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/source_hashes.json\n?? results/M27_interference_gaps/smoke_20261201_223315_988875/status.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/environment.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/launch_02.execution.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/launch_02.gpu_after.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/launch_02.gpu_before.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/launch_02.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/launch_02.log\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/m25_build_manifest.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/schedule.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/__pycache__/bench_e02.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/__pycache__/bench_m20.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/__pycache__/bench_m21.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/__pycache__/bench_overlap.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/bench_e02.py\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/bench_m20.py\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/bench_m21.py\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/bench_overlap.py\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/controlled.cu\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/m25_kernel.cu\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source/run.py\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/source_hashes.json\n?? results/M27_interference_gaps/smoke_20261201_224736_193275/status.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/environment.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/launch_02.execution.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/launch_02.gpu_after.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/launch_02.gpu_before.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/launch_02.log\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/m25_build_manifest.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/schedule.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/__pycache__/bench_e02.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/__pycache__/bench_m20.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/__pycache__/bench_m21.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/__pycache__/bench_overlap.cpython-312.pyc\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/bench_e02.py\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/bench_m20.py\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/bench_m21.py\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/bench_overlap.py\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/controlled.cu\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/m25_kernel.cu\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source/run.py\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/source_hashes.json\n?? results/M27_interference_gaps/smoke_20261201_224808_378703/status.json\n",
+  "hostname": "css-host-159",
+  "m25_build": {
+    "path": "/tmp/commopt-m25-build-20261201-v3"
+  },
+  "models": {
+    "72B": {
+      "asset_manifest_sha256": "6702d8720c0f42ce2cf7bf3ec34ab20c046df5303fc0a126379b72c800a159b2",
+      "config_sha256": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+      "hidden": 8192,
+      "index_sha256": "6c1d85cad4513d35273d05a4c7206c04b4c8aea0ebd35ef2b26cb88ec56dfe66",
+      "model": "72B",
+      "path": "/home/rogerlee/models/Qwen2.5-72B-Instruct",
+      "revision": "495f3936",
+      "shards": [
+        {
+          "bytes": 3762345336,
+          "name": "model-00001-of-00037.safetensors",
+          "sha256": "18d5d2b73010054d1c9fc4a1ba777d575e871b10f1155f3ae22481b7752bc425"
+        },
+        {
+          "bytes": 3995200440,
+          "name": "model-00002-of-00037.safetensors",
+          "sha256": "802a3abf41ccdeb01931c5e40eb177ea114a1c47f68cb251d75c2de0fe196677"
+        },
+        {
+          "bytes": 3812769392,
+          "name": "model-00003-of-00037.safetensors",
+          "sha256": "c3a2ab093723d4981dcc6b20c7f48c444ccd9d8572b59f0bf7caa632715b7d36"
+        },
+        {
+          "bytes": 3995183944,
+          "name": "model-00004-of-00037.safetensors",
+          "sha256": "5f35d5475cc4730ca9a38f958f74b5322d28acbd4aec30560987ed12e2748d8f"
+        },
+        {
+          "bytes": 3995183944,
+          "name": "model-00005-of-00037.safetensors",
+          "sha256": "b7f066aef57e0fe29b516ef743fec7a90518151bd5a9df19263dfdee214dfe4d"
+        },
+        {
+          "bytes": 3995200456,
+          "name": "model-00006-of-00037.safetensors",
+          "sha256": "a1473de38b80322dae16603f76cf706509c0cf6bc4ef020b11f89272df89734c"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00007-of-00037.safetensors",
+          "sha256": "e5ea29c1b8319f85b89aaa3ae801a6d291da8361dab5c6413a9d64b5970c960d"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00008-of-00037.safetensors",
+          "sha256": "06550d13ac2049282536a364765f6f81855aa8b7d1cc9a0b1561675ddbbf1abc"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00009-of-00037.safetensors",
+          "sha256": "e0a1998eb4c0d62c40858b96eaa9046c3af469cc8a7bd971a419a079b8ee67af"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00010-of-00037.safetensors",
+          "sha256": "7efe4ecbd1f4368e3af4d0a1e02a731084948c928c1708b74e5ff62edd8e51b9"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00011-of-00037.safetensors",
+          "sha256": "cf12aa8e041c69bc8edfb94e811582e9080342f3b7ef438005d95a6d2148f97f"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00012-of-00037.safetensors",
+          "sha256": "896275467b140f9a3447f5c7e7661d53b875287a46e434f98035d95215a18e1a"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00013-of-00037.safetensors",
+          "sha256": "091e0a428c3786c0fe75fb9f3445ea7173f0f6af35133a898bf817890d16bec3"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00014-of-00037.safetensors",
+          "sha256": "cdb3585244781534f601d22fbba8e2583fe0fc08d46846df86788bb08a4f9b9b"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00015-of-00037.safetensors",
+          "sha256": "8f6d40610c1470d4097c298a3ad6951ae06bf60458d743fb77be4b52753e0b9c"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00016-of-00037.safetensors",
+          "sha256": "32b0cb30dcde0bd0a00c2191cd0ced6786aed1126b424e2827987d53cb412eb7"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00017-of-00037.safetensors",
+          "sha256": "9116ecb031259f72c2085de9c71591a592fb4c9590bedad42ef6dd0c6ca02de0"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00018-of-00037.safetensors",
+          "sha256": "50c3e64805aefc412a2e3c24c9684e60cdfad5042a5879e237ed28c00a4323cd"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00019-of-00037.safetensors",
+          "sha256": "9275ea7913f9f70c62ba13245318a196f04f8494336bc24f93f315a0a3a3d5b5"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00020-of-00037.safetensors",
+          "sha256": "087dd3463d133700f2da7e9d8eb6a752cb4c3a9fcf968b2031f7c0a578e632f2"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00021-of-00037.safetensors",
+          "sha256": "cd59943f5e87c0ceb76cd5935d6ac5d37546a56ba922c6a0f32aef6ca69c2551"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00022-of-00037.safetensors",
+          "sha256": "0e873a7920f6dc3cb7d77ea3461b5347f3cd4fd7d959d7031fd887cee774125d"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00023-of-00037.safetensors",
+          "sha256": "6893234eee631eba0f2369a3662b06abbd6a3ffb3a071df270764b01cdece9d6"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00024-of-00037.safetensors",
+          "sha256": "be18adbce7138854a03ce67c6d24b4b0335569469d75674d89a7c35bf1b1a94b"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00025-of-00037.safetensors",
+          "sha256": "b49167af857270e82644d70b5cb15bcc16fff110cecdc002019b086881653795"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00026-of-00037.safetensors",
+          "sha256": "5c31de1f4370b1f5f151e6f1a0bbc3916fbc1efbaed4086ed503e9c85876762f"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00027-of-00037.safetensors",
+          "sha256": "9007ad8b748efd183aac5da812827af95ed06fb885aa986ed8d539d3f46c71b4"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00028-of-00037.safetensors",
+          "sha256": "b66cf1a6d0017bb135f39062ff833f2e24fdf376ed4298e5cb866a1dc72803a0"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00029-of-00037.safetensors",
+          "sha256": "9302f5f8a35c25dffe27e0a34ba50c41dd98f79c612e5012f321e4ca906fab0f"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00030-of-00037.safetensors",
+          "sha256": "7b73b03e07b9d452b4728ae2ded5ad71f7f4c135fcb8d266286275852c68f3d4"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00031-of-00037.safetensors",
+          "sha256": "c62718790b43c5f780502ea421adb5e70f9192a972713ca7e628eb5c4f1e759b"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00032-of-00037.safetensors",
+          "sha256": "8b3e9f57b1e1a437ec54d9ef88ebd2b256b323f968f0de526fe4815a39e813f8"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00033-of-00037.safetensors",
+          "sha256": "8972bac3d98c35003329d695b1867a2e87a7938918773eef7cd62bfe21331eeb"
+        },
+        {
+          "bytes": 3995200464,
+          "name": "model-00034-of-00037.safetensors",
+          "sha256": "0762d964ad4abe025edfd986db3798c88c1199b1e8105fb027f765909dbb07b3"
+        },
+        {
+          "bytes": 3812769424,
+          "name": "model-00035-of-00037.safetensors",
+          "sha256": "84b7078fc68cdb4992a6de10bfb666117a32a8f6e7aef7a132b7033d83ec1d05"
+        },
+        {
+          "bytes": 3995183968,
+          "name": "model-00036-of-00037.safetensors",
+          "sha256": "ecfb653ff282bbde48fc27ec9680e82b4b4c51a9d5227a8a4c2c6797855110e8"
+        },
+        {
+          "bytes": 3460317640,
+          "name": "model-00037-of-00037.safetensors",
+          "sha256": "d9e727663a5f18259d0cba4efaad8145732ea9f9c6794d5ef63a3ef1687768a1"
+        }
+      ]
+    }
+  },
+  "software": {
+    "cuda": "13.0",
+    "cxx_runtime": {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+      "sha256": "c3d5641b6d085d5b2e8d955cc709ab16a2616cf23cff91517a7e44733de39eb6"
+    },
+    "nccl": [
+      2,
+      30,
+      7
+    ],
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Oct_12_19:25:48_PDT_2026\nCuda compilation tools, release 13.5, V13.5.37\nBuild cuda_13.5.r13.5/compiler.39125733_0\n",
+    "packages": {
+      "ninja": "1.13.2",
+      "nvidia-ml-py": "13.615.71",
+      "nvidia-nccl-cu13": "2.30.7",
+      "torch": "2.14.0",
+      "vllm": "0.33.0"
+    },
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+    "torch": "2.14.0+cu130"
+  },
+  "source_sha256": {
+    "docs/specs/S19_E04_formal_measurement.md": "3d46ab58c6984ec72f10691ced964384b8ee796ccc263f12e54cc173ed68883d",
+    "exp/E04_B_batch_invariant/README.md": "b0d72c412542308f043759710815e85df1e4b18eb40fa051df8090c97590d024",
+    "exp/E04_B_batch_invariant/bench.py": "aa97c41cb6e5a4cfcb09d07b4906ec27ec1b4dea4026271b7be12143dd85f0fc",
+    "exp/E04_B_batch_invariant/build.py": "08b84c4ac4faea56cc009ad36f91229686ceac083d34e2eb8817eac5efa6b8c3",
+    "exp/E04_B_batch_invariant/commopt_e04/ar_swap.py": "88848dc83b321c66de7483524d91e981c55dfde37842cb0cf1bb395d7671d0d1",
+    "exp/E04_B_batch_invariant/commopt_e04/dispatch.py": "80c409f390f06cdcb49259edfccd071ad4040bd52b7ceaf6d3ac765fa9c058ed",
+    "exp/E04_B_batch_invariant/commopt_e04/kernel.py": "996b32661872ef587db3aad93d5fca2be4f8734372fa9d34bb1aeccb9e43fef4",
+    "exp/E04_B_batch_invariant/commopt_e04/model.py": "e526c1460f4e86741385ba5f98841acc4b5631915be101eada1e18a40a39e775",
+    "exp/E04_B_batch_invariant/commopt_e04/worker.py": "1c1e86fdd5050abf488e5c9c2629d71502735e9d57f05e3eee8d5feee7d369af",
+    "exp/E04_B_batch_invariant/csrc/base/controlled_m25_snapshot.cu": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+    "exp/E04_B_batch_invariant/csrc/bi_custom_ar.cu": "49bb2c2afde1337a50288dc058e33a60db19153656460cc065cc690cdd22fa63",
+    "exp/E04_B_batch_invariant/csrc/fused_bi.cu": "c3ed9364228161945f397ae73f7cb3d8cc467f3af32585b035ca14cd10edf603",
+    "exp/E04_B_batch_invariant/run.py": "0cb339c9a0efc97f69e031aa0eb414aad7c5546cde6b5c1713507c4e38d002f1",
+    "exp/E04_B_batch_invariant/service.py": "35b6522a26e1432186caf53e80008a310279e6fc6aa0b807b99bce28b8abc369",
+    "exp/E04_B_batch_invariant/tests/test_g1.py": "40ded6a534f9cdc7a68f5cd63d31cf70f980aa3bea030a2f86c9f8a193bf4e31",
+    "exp/E04_B_batch_invariant/vendor/SHA256SUMS.txt": "9a6c623df396e4f6d4861bf47faa659273bd42394389f16404b24881ea7d8895",
+    "exp/E04_B_batch_invariant/vendor/SOURCES.txt": "e9196afc2d3ccf1f65b41e3475f017ffedba40dce64d10bea5df2cde6f9e1832",
+    "exp/E04_B_batch_invariant/vendor/upstream_fix.diff": "0cc01730dc10d8db92bd6a7cba45027ce040a64c7a465019f3a85b84db89361a",
+    "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/cub_helpers.h": "91bd3c5f862387c475806a13245f0353369439a4e83962d2798e820314c48c31",
+    "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cu": "9d78f533f8288b502453e11fd8898483e47735a9d4df74fdd7b806898c713179",
+    "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cuh": "f1a564bebed668818bb7b423058d3308ae696154b74f292a4144c29cdfb94ff8",
+    "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+    "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/layernorm_kernels.cu": "aa582ca3bba69adb62b43cfb27bd8264f904921ba91c59271c8a5c5f37a2c9cb",
+    "exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_all_reduce.cuh": "02cde1e6f32d5228c25cbbc3076a8f2a0ccf06ff16954425792aa06f1730f045",
+    "exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+    "exp/E04_B_batch_invariant/verify_smoke.py": "ab14d0cabe928a3c6ced90fe2e6e7f946f835e6d7107200207bd48e9e9ad910f",
+    "exp/M20_single_pass_read/bench.py": "659f7a75f9f1128c6e97fbd337e8482a909989e329edf58f16c22a4491348b34",
+    "exp/M20_single_pass_read/run.py": "3c7656990d70128607e1e99637789046cdf2fb5577ee83dc363bb2f916ba3341",
+    "exp/M25_vllm_decode/commopt_m25/dispatch.py": "d0bb1a017d998ff7f13d8c0f110748dffcb0f7ed9509779bcf418dd8bc167053",
+    "exp/M25_vllm_decode/commopt_m25/kernel.py": "2485e9b77ff8af3d3348907f41cb55240f37a36353c0d6ca1e35391a9742f1c7",
+    "exp/M25_vllm_decode/commopt_m25/model.py": "f8f063556c3d7ebccd894245e1fd604101b73de17a13ab083447fb429cf1c69b",
+    "exp/M25_vllm_decode/commopt_m25/worker.py": "fef25c0029aef32688daf1b21a2eddd7b517d5c86279244f98b1479c7b70a77d",
+    "exp/M25_vllm_decode/workload.py": "2a757e08c1e3d7704433c6fbe9af0eaf039d58690ff023d50a2c119b4094cc33"
+  },
+  "started_utc": "2026-12-02T05:55:19.647125+00:00",
+  "topology": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tNIC9\tNIC10\tNIC11\tNIC12\tNIC13\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\t0-31,64-95\t0\t\tN/A\nGPU1\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\t0-31,64-95\t0\t\tN/A\nGPU2\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\t0-31,64-95\t0\t\tN/A\nGPU3\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\t0-31,64-95\t0\t\tN/A\nGPU4\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t32-63,96-127\t1\t\tN/A\nGPU5\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t32-63,96-127\t1\t\tN/A\nGPU6\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\t32-63,96-127\t1\t\tN/A\nGPU7\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\t32-63,96-127\t1\t\tN/A\nNIC0\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\tNODE\tNODE\tSYS\tSYS\t\t\t\t\nNIC1\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\t X \tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\tNODE\tNODE\tSYS\tSYS\t\t\t\t\nNIC2\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t X \tPIX\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\t\t\t\t\nNIC3\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\t X \tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t\t\t\t\nNIC5\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\t X \tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t\t\t\t\nNIC6\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t X \tPIX\tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\t\t\t\t\nNIC7\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\t X \tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\t\t\t\t\nNIC8\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \tPIX\tNODE\tNODE\tSYS\tSYS\t\t\t\t\nNIC9\tPXB\tPXB\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\tPIX\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tPIX\t X \tNODE\tNODE\tSYS\tSYS\t\t\t\t\nNIC10\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t X \tPIX\tSYS\tSYS\t\t\t\t\nNIC11\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\t X \tSYS\tSYS\t\t\t\t\nNIC12\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\tSYS\tSYS\t X \tPIX\t\t\t\t\nNIC13\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tPIX\tPIX\tSYS\tSYS\tSYS\tSYS\tPIX\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8\n  NIC9: mlx5_9\n  NIC10: mlx5_10\n  NIC11: mlx5_11\n  NIC12: mlx5_12\n  NIC13: mlx5_13\n\n"
+}
