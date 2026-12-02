@@ -1,0 +1,3005 @@
+{
+  "config": {
+    "arm_order_seed": 20261205,
+    "cuda_home": "/usr/local/cuda",
+    "e04_build": {
+      "libraries": {
+        "e04_ar_fixed": {
+          "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_fixed/e04_ar_fixed.so",
+          "sha256": "6234e2f63fe7c136650c76e11b0476850d7c6a676d4e0e236de1533c9751e2a6"
+        },
+        "e04_ar_stock": {
+          "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock.so",
+          "sha256": "40a15f76dc1b2f1d11c272176140318d9bb14208d9bd0f0ba4d7643e56beb06e"
+        },
+        "e04_fused_bi": {
+          "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_fused_bi/e04_fused_bi.so",
+          "sha256": "62408f728d822295c5d6bc46627f0a23c1c89f244c8112cadda49446cbba4118"
+        }
+      },
+      "manifest": {
+        "arch": "TORCH_CUDA_ARCH_LIST=8.0",
+        "implementation": "e04_bi_fused_v1",
+        "libraries": {
+          "e04_ar_fixed": {
+            "flags": [
+              "-O3",
+              "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+              "-DE04_FIXED=1",
+              "-DE04_NS=e04_ar_fixed",
+              "-lcuda"
+            ],
+            "path": "e04_ar_fixed/e04_ar_fixed.so",
+            "sha256": "6234e2f63fe7c136650c76e11b0476850d7c6a676d4e0e236de1533c9751e2a6",
+            "source": "csrc/bi_custom_ar.cu"
+          },
+          "e04_ar_stock": {
+            "flags": [
+              "-O3",
+              "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+              "-DE04_FIXED=0",
+              "-DE04_NS=e04_ar_stock",
+              "-lcuda"
+            ],
+            "path": "e04_ar_stock/e04_ar_stock.so",
+            "sha256": "40a15f76dc1b2f1d11c272176140318d9bb14208d9bd0f0ba4d7643e56beb06e",
+            "source": "csrc/bi_custom_ar.cu"
+          },
+          "e04_fused_bi": {
+            "flags": [
+              "-O3",
+              "-I/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/vendor",
+              "-lcuda"
+            ],
+            "path": "e04_fused_bi/e04_fused_bi.so",
+            "sha256": "62408f728d822295c5d6bc46627f0a23c1c89f244c8112cadda49446cbba4118",
+            "source": "csrc/fused_bi.cu"
+          }
+        },
+        "nvcc": "Build cuda_13.5.r13.5/compiler.39125733_0",
+        "sources": {
+          "csrc/base/controlled_m25_snapshot.cu": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+          "csrc/bi_custom_ar.cu": "49bb2c2afde1337a50288dc058e33a60db19153656460cc065cc690cdd22fa63",
+          "csrc/fused_bi.cu": "c3ed9364228161945f397ae73f7cb3d8cc467f3af32585b035ca14cd10edf603",
+          "vendor/vllm_4ba787ec9/cub_helpers.h": "91bd3c5f862387c475806a13245f0353369439a4e83962d2798e820314c48c31",
+          "vendor/vllm_4ba787ec9/custom_all_reduce.cu": "9d78f533f8288b502453e11fd8898483e47735a9d4df74fdd7b806898c713179",
+          "vendor/vllm_4ba787ec9/custom_all_reduce.cuh": "f1a564bebed668818bb7b423058d3308ae696154b74f292a4144c29cdfb94ff8",
+          "vendor/vllm_4ba787ec9/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+          "vendor/vllm_4ba787ec9/layernorm_kernels.cu": "aa582ca3bba69adb62b43cfb27bd8264f904921ba91c59271c8a5c5f37a2c9cb",
+          "vendor/vllm_6b013f57/custom_all_reduce.cuh": "02cde1e6f32d5228c25cbbc3076a8f2a0ccf06ff16954425792aa06f1730f045",
+          "vendor/vllm_6b013f57/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9"
+        },
+        "torch": "2.14.0+cu130"
+      },
+      "manifest_sha256": "6ab61ee5c58d3e8b663bc812a6ad1fc49bed0adc8d464d81d5ecbc1972a42efd",
+      "path": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build"
+    },
+    "m25_build": {
+      "path": "/tmp/commopt-m25-build-20261201-v3"
+    },
+    "model_filter": null,
+    "models": {
+      "32B": {
+        "asset_manifest_sha256": "6702d8720c0f42ce2cf7bf3ec34ab20c046df5303fc0a126379b72c800a159b2",
+        "config_sha256": "9c6772f138ef9e5b3d1c18f2c87e451bbc01f5f1a4eabb36f9bf4f53829b903e",
+        "hidden": 5120,
+        "index_sha256": "0183543f2e6e40d3d1e863ed0b2a8c9cdaf2ee4045ce724a45cea30e9995a0af",
+        "model": "32B",
+        "path": "/home/rogerlee/models/Qwen2.5-32B-Instruct",
+        "revision": "5ede1c97",
+        "shards": [
+          {
+            "bytes": 3916539832,
+            "name": "model-00001-of-00017.safetensors",
+            "sha256": "fa006a0382517a4e9a8781d8e7d3405cd6bdd1b9100fb344d73f925b7da9341c"
+          },
+          {
+            "bytes": 3900847496,
+            "name": "model-00002-of-00017.safetensors",
+            "sha256": "0d7f28a4ba7135c2c8365016170cfa25723f65ec41e32ec9a3c81746e4395615"
+          },
+          {
+            "bytes": 3900847480,
+            "name": "model-00003-of-00017.safetensors",
+            "sha256": "8f4b7b811a7ecf117c179ac9413b7a746f2fc0707a41ae4b2efd0282e73bed85"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00004-of-00017.safetensors",
+            "sha256": "de8ab9cb81e6798031d2cf9ef6d15a0034b77fceeba3d4e011647943c8b99afb"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00005-of-00017.safetensors",
+            "sha256": "fa86494f0074cc36c610aa54e7bde03edefc57a9be7636216277bd5ed8b8bfda"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00006-of-00017.safetensors",
+            "sha256": "c8fa152bd8a23bab2c0cfca43ff9f586bccd82b1cb67f2f84231f31d0f3cab47"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00007-of-00017.safetensors",
+            "sha256": "5e33e16319d18d1e180187d9f858deddbbaf06d950abc88941bf027d1439c7bc"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00008-of-00017.safetensors",
+            "sha256": "8561b86737884397772bb990b38c0efe896f66ed27815ca207ddc8ec7965ffe4"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00009-of-00017.safetensors",
+            "sha256": "47f562bf77d986b53c5390b01a30a77576c3eed69191b484cf88b53bb64bce19"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00010-of-00017.safetensors",
+            "sha256": "359450e2c9e261751b5803fcdd1d0a040029a6119a271dd8592d7bb37fa722b5"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00011-of-00017.safetensors",
+            "sha256": "836f0570f5694ce1d55f505064190e2688926dad4f033384ae519d96faaad670"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00012-of-00017.safetensors",
+            "sha256": "5307431e385a177375a5aa887eb1c546f3413dd2e2269c291672f11f752842b4"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00013-of-00017.safetensors",
+            "sha256": "9b2657db02572dd4370186b35c0e0fa70218d7e2ec1190e4dc4a755c5cbd430e"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00014-of-00017.safetensors",
+            "sha256": "b5f1f8af3b6bbf734790985590752fb815dd69566cf05ee578d70af74ace1d4c"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00015-of-00017.safetensors",
+            "sha256": "8cdfcbf8913e10056c981db2db817f92c8601998deb9eabcae14fade98d76c14"
+          },
+          {
+            "bytes": 3900847544,
+            "name": "model-00016-of-00017.safetensors",
+            "sha256": "977b3d2ca7f97dc3b518ed5087ddc43ccf7afb371190828f2334d7e4c81224ee"
+          },
+          {
+            "bytes": 3098588976,
+            "name": "model-00017-of-00017.safetensors",
+            "sha256": "2853695483f9c61a8bd8b109025b3c591214a0362992fa844537f09acc81bd03"
+          }
+        ]
+      },
+      "72B": {
+        "asset_manifest_sha256": "6702d8720c0f42ce2cf7bf3ec34ab20c046df5303fc0a126379b72c800a159b2",
+        "config_sha256": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+        "hidden": 8192,
+        "index_sha256": "6c1d85cad4513d35273d05a4c7206c04b4c8aea0ebd35ef2b26cb88ec56dfe66",
+        "model": "72B",
+        "path": "/home/rogerlee/models/Qwen2.5-72B-Instruct",
+        "revision": "495f3936",
+        "shards": [
+          {
+            "bytes": 3762345336,
+            "name": "model-00001-of-00037.safetensors",
+            "sha256": "18d5d2b73010054d1c9fc4a1ba777d575e871b10f1155f3ae22481b7752bc425"
+          },
+          {
+            "bytes": 3995200440,
+            "name": "model-00002-of-00037.safetensors",
+            "sha256": "802a3abf41ccdeb01931c5e40eb177ea114a1c47f68cb251d75c2de0fe196677"
+          },
+          {
+            "bytes": 3812769392,
+            "name": "model-00003-of-00037.safetensors",
+            "sha256": "c3a2ab093723d4981dcc6b20c7f48c444ccd9d8572b59f0bf7caa632715b7d36"
+          },
+          {
+            "bytes": 3995183944,
+            "name": "model-00004-of-00037.safetensors",
+            "sha256": "5f35d5475cc4730ca9a38f958f74b5322d28acbd4aec30560987ed12e2748d8f"
+          },
+          {
+            "bytes": 3995183944,
+            "name": "model-00005-of-00037.safetensors",
+            "sha256": "b7f066aef57e0fe29b516ef743fec7a90518151bd5a9df19263dfdee214dfe4d"
+          },
+          {
+            "bytes": 3995200456,
+            "name": "model-00006-of-00037.safetensors",
+            "sha256": "a1473de38b80322dae16603f76cf706509c0cf6bc4ef020b11f89272df89734c"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00007-of-00037.safetensors",
+            "sha256": "e5ea29c1b8319f85b89aaa3ae801a6d291da8361dab5c6413a9d64b5970c960d"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00008-of-00037.safetensors",
+            "sha256": "06550d13ac2049282536a364765f6f81855aa8b7d1cc9a0b1561675ddbbf1abc"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00009-of-00037.safetensors",
+            "sha256": "e0a1998eb4c0d62c40858b96eaa9046c3af469cc8a7bd971a419a079b8ee67af"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00010-of-00037.safetensors",
+            "sha256": "7efe4ecbd1f4368e3af4d0a1e02a731084948c928c1708b74e5ff62edd8e51b9"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00011-of-00037.safetensors",
+            "sha256": "cf12aa8e041c69bc8edfb94e811582e9080342f3b7ef438005d95a6d2148f97f"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00012-of-00037.safetensors",
+            "sha256": "896275467b140f9a3447f5c7e7661d53b875287a46e434f98035d95215a18e1a"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00013-of-00037.safetensors",
+            "sha256": "091e0a428c3786c0fe75fb9f3445ea7173f0f6af35133a898bf817890d16bec3"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00014-of-00037.safetensors",
+            "sha256": "cdb3585244781534f601d22fbba8e2583fe0fc08d46846df86788bb08a4f9b9b"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00015-of-00037.safetensors",
+            "sha256": "8f6d40610c1470d4097c298a3ad6951ae06bf60458d743fb77be4b52753e0b9c"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00016-of-00037.safetensors",
+            "sha256": "32b0cb30dcde0bd0a00c2191cd0ced6786aed1126b424e2827987d53cb412eb7"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00017-of-00037.safetensors",
+            "sha256": "9116ecb031259f72c2085de9c71591a592fb4c9590bedad42ef6dd0c6ca02de0"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00018-of-00037.safetensors",
+            "sha256": "50c3e64805aefc412a2e3c24c9684e60cdfad5042a5879e237ed28c00a4323cd"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00019-of-00037.safetensors",
+            "sha256": "9275ea7913f9f70c62ba13245318a196f04f8494336bc24f93f315a0a3a3d5b5"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00020-of-00037.safetensors",
+            "sha256": "087dd3463d133700f2da7e9d8eb6a752cb4c3a9fcf968b2031f7c0a578e632f2"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00021-of-00037.safetensors",
+            "sha256": "cd59943f5e87c0ceb76cd5935d6ac5d37546a56ba922c6a0f32aef6ca69c2551"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00022-of-00037.safetensors",
+            "sha256": "0e873a7920f6dc3cb7d77ea3461b5347f3cd4fd7d959d7031fd887cee774125d"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00023-of-00037.safetensors",
+            "sha256": "6893234eee631eba0f2369a3662b06abbd6a3ffb3a071df270764b01cdece9d6"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00024-of-00037.safetensors",
+            "sha256": "be18adbce7138854a03ce67c6d24b4b0335569469d75674d89a7c35bf1b1a94b"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00025-of-00037.safetensors",
+            "sha256": "b49167af857270e82644d70b5cb15bcc16fff110cecdc002019b086881653795"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00026-of-00037.safetensors",
+            "sha256": "5c31de1f4370b1f5f151e6f1a0bbc3916fbc1efbaed4086ed503e9c85876762f"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00027-of-00037.safetensors",
+            "sha256": "9007ad8b748efd183aac5da812827af95ed06fb885aa986ed8d539d3f46c71b4"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00028-of-00037.safetensors",
+            "sha256": "b66cf1a6d0017bb135f39062ff833f2e24fdf376ed4298e5cb866a1dc72803a0"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00029-of-00037.safetensors",
+            "sha256": "9302f5f8a35c25dffe27e0a34ba50c41dd98f79c612e5012f321e4ca906fab0f"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00030-of-00037.safetensors",
+            "sha256": "7b73b03e07b9d452b4728ae2ded5ad71f7f4c135fcb8d266286275852c68f3d4"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00031-of-00037.safetensors",
+            "sha256": "c62718790b43c5f780502ea421adb5e70f9192a972713ca7e628eb5c4f1e759b"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00032-of-00037.safetensors",
+            "sha256": "8b3e9f57b1e1a437ec54d9ef88ebd2b256b323f968f0de526fe4815a39e813f8"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00033-of-00037.safetensors",
+            "sha256": "8972bac3d98c35003329d695b1867a2e87a7938918773eef7cd62bfe21331eeb"
+          },
+          {
+            "bytes": 3995200464,
+            "name": "model-00034-of-00037.safetensors",
+            "sha256": "0762d964ad4abe025edfd986db3798c88c1199b1e8105fb027f765909dbb07b3"
+          },
+          {
+            "bytes": 3812769424,
+            "name": "model-00035-of-00037.safetensors",
+            "sha256": "84b7078fc68cdb4992a6de10bfb666117a32a8f6e7aef7a132b7033d83ec1d05"
+          },
+          {
+            "bytes": 3995183968,
+            "name": "model-00036-of-00037.safetensors",
+            "sha256": "ecfb653ff282bbde48fc27ec9680e82b4b4c51a9d5227a8a4c2c6797855110e8"
+          },
+          {
+            "bytes": 3460317640,
+            "name": "model-00037-of-00037.safetensors",
+            "sha256": "d9e727663a5f18259d0cba4efaad8145732ea9f9c6794d5ef63a3ef1687768a1"
+          }
+        ]
+      }
+    },
+    "operator_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "phase": "bi",
+    "python": "/home/rogerlee/comm_opt/.venv-vllm/bin/python",
+    "schema": 1,
+    "service_seeds": [
+      2511,
+      2512,
+      2513,
+      2514,
+      2515,
+      2516,
+      2517,
+      2518
+    ],
+    "smoke_case": null,
+    "sources": {
+      "docs/specs/S19_E04_formal_measurement.md": "3d46ab58c6984ec72f10691ced964384b8ee796ccc263f12e54cc173ed68883d",
+      "exp/E04_B_batch_invariant/README.md": "b0d72c412542308f043759710815e85df1e4b18eb40fa051df8090c97590d024",
+      "exp/E04_B_batch_invariant/bench.py": "5b90a71176a35e032e763b6aa3aaf2721cd2de14b5cfe7d804f2b50b41f3714e",
+      "exp/E04_B_batch_invariant/build.py": "08b84c4ac4faea56cc009ad36f91229686ceac083d34e2eb8817eac5efa6b8c3",
+      "exp/E04_B_batch_invariant/commopt_e04/ar_swap.py": "88848dc83b321c66de7483524d91e981c55dfde37842cb0cf1bb395d7671d0d1",
+      "exp/E04_B_batch_invariant/commopt_e04/dispatch.py": "80c409f390f06cdcb49259edfccd071ad4040bd52b7ceaf6d3ac765fa9c058ed",
+      "exp/E04_B_batch_invariant/commopt_e04/kernel.py": "996b32661872ef587db3aad93d5fca2be4f8734372fa9d34bb1aeccb9e43fef4",
+      "exp/E04_B_batch_invariant/commopt_e04/model.py": "e526c1460f4e86741385ba5f98841acc4b5631915be101eada1e18a40a39e775",
+      "exp/E04_B_batch_invariant/commopt_e04/worker.py": "1c1e86fdd5050abf488e5c9c2629d71502735e9d57f05e3eee8d5feee7d369af",
+      "exp/E04_B_batch_invariant/csrc/base/controlled_m25_snapshot.cu": "a428bcd66b750830a42e95a4e3d95959eb2e148f9215231b844c9ec5ca34f61c",
+      "exp/E04_B_batch_invariant/csrc/bi_custom_ar.cu": "49bb2c2afde1337a50288dc058e33a60db19153656460cc065cc690cdd22fa63",
+      "exp/E04_B_batch_invariant/csrc/fused_bi.cu": "c3ed9364228161945f397ae73f7cb3d8cc467f3af32585b035ca14cd10edf603",
+      "exp/E04_B_batch_invariant/run.py": "0cb339c9a0efc97f69e031aa0eb414aad7c5546cde6b5c1713507c4e38d002f1",
+      "exp/E04_B_batch_invariant/service.py": "35b6522a26e1432186caf53e80008a310279e6fc6aa0b807b99bce28b8abc369",
+      "exp/E04_B_batch_invariant/tests/test_g1.py": "40ded6a534f9cdc7a68f5cd63d31cf70f980aa3bea030a2f86c9f8a193bf4e31",
+      "exp/E04_B_batch_invariant/vendor/SHA256SUMS.txt": "9a6c623df396e4f6d4861bf47faa659273bd42394389f16404b24881ea7d8895",
+      "exp/E04_B_batch_invariant/vendor/SOURCES.txt": "e9196afc2d3ccf1f65b41e3475f017ffedba40dce64d10bea5df2cde6f9e1832",
+      "exp/E04_B_batch_invariant/vendor/upstream_fix.diff": "0cc01730dc10d8db92bd6a7cba45027ce040a64c7a465019f3a85b84db89361a",
+      "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/cub_helpers.h": "91bd3c5f862387c475806a13245f0353369439a4e83962d2798e820314c48c31",
+      "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cu": "9d78f533f8288b502453e11fd8898483e47735a9d4df74fdd7b806898c713179",
+      "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_all_reduce.cuh": "f1a564bebed668818bb7b423058d3308ae696154b74f292a4144c29cdfb94ff8",
+      "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+      "exp/E04_B_batch_invariant/vendor/vllm_4ba787ec9/layernorm_kernels.cu": "aa582ca3bba69adb62b43cfb27bd8264f904921ba91c59271c8a5c5f37a2c9cb",
+      "exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_all_reduce.cuh": "02cde1e6f32d5228c25cbbc3076a8f2a0ccf06ff16954425792aa06f1730f045",
+      "exp/E04_B_batch_invariant/vendor/vllm_6b013f57/custom_collective_common.cuh": "42ea189bad64b6e49fdf9c733d402bfea9f62bfd8ae2b3dee9fb437b3904adb9",
+      "exp/E04_B_batch_invariant/verify_smoke.py": "ab14d0cabe928a3c6ced90fe2e6e7f946f835e6d7107200207bd48e9e9ad910f",
+      "exp/M20_single_pass_read/bench.py": "659f7a75f9f1128c6e97fbd337e8482a909989e329edf58f16c22a4491348b34",
+      "exp/M20_single_pass_read/run.py": "3c7656990d70128607e1e99637789046cdf2fb5577ee83dc363bb2f916ba3341",
+      "exp/M25_vllm_decode/commopt_m25/dispatch.py": "d0bb1a017d998ff7f13d8c0f110748dffcb0f7ed9509779bcf418dd8bc167053",
+      "exp/M25_vllm_decode/commopt_m25/kernel.py": "2485e9b77ff8af3d3348907f41cb55240f37a36353c0d6ca1e35391a9742f1c7",
+      "exp/M25_vllm_decode/commopt_m25/model.py": "f8f063556c3d7ebccd894245e1fd604101b73de17a13ab083447fb429cf1c69b",
+      "exp/M25_vllm_decode/commopt_m25/worker.py": "fef25c0029aef32688daf1b21a2eddd7b517d5c86279244f98b1479c7b70a77d",
+      "exp/M25_vllm_decode/workload.py": "2a757e08c1e3d7704433c6fbe9af0eaf039d58690ff023d50a2c119b4094cc33"
+    },
+    "timeout_seconds": 1200
+  },
+  "config_sha256": "ff4a592918e4ffea82243a0bb5a87b2c7aa061f88acd41ec1c48a89797b00ade",
+  "entries": [
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:14:15.469570+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:14:15.456372+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1936738,
+            "process_group": 1936738,
+            "rc": 0,
+            "seconds": 63.319300962029956,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2511_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2511_wheel/attempt-001/result.json",
+          "sha256": "c7bf141a426226d67b633847836c2d9fd112db2203cefd5caa23dc9a8b6d1701",
+          "started_utc": "2026-12-02T06:13:11.175025+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2511_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2511_wheel/attempt-001/result.json",
+        "sha256": "c7bf141a426226d67b633847836c2d9fd112db2203cefd5caa23dc9a8b6d1701",
+        "trace": "attempts/32B_bi_2511_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2511_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:15:20.144626+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:15:20.106549+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1938743,
+            "process_group": 1938743,
+            "rc": 0,
+            "seconds": 63.67244356602896,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2511_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2511_stock2/attempt-001/result.json",
+          "sha256": "94040c95594d07d9fe04226285cf8844c1f45a2e5987ef33a2e90abcea395b38",
+          "started_utc": "2026-12-02T06:14:15.473048+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2511_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2511_stock2/attempt-001/result.json",
+        "sha256": "94040c95594d07d9fe04226285cf8844c1f45a2e5987ef33a2e90abcea395b38",
+        "trace": "attempts/32B_bi_2511_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2511_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:16:23.843938+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:16:23.806992+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1940688,
+            "process_group": 1940688,
+            "rc": 0,
+            "seconds": 62.66566444793716,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2511_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2511_fused/attempt-001/result.json",
+          "sha256": "0d4d526c44850816b511009c319195a4115d3fad6c4ce2a2c5bce37402a45774",
+          "started_utc": "2026-12-02T06:15:20.151691+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2511_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2511_fused/attempt-001/result.json",
+        "sha256": "0d4d526c44850816b511009c319195a4115d3fad6c4ce2a2c5bce37402a45774",
+        "trace": "attempts/32B_bi_2511_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2511_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:17:27.918237+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:17:27.899159+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1942623,
+            "process_group": 1942623,
+            "rc": 0,
+            "seconds": 63.063227250939235,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2511_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2511_stock1/attempt-001/result.json",
+          "sha256": "526148e074db9ec10fbe7d552da3f6966fd095dc572a3c931b575d6b4ee417eb",
+          "started_utc": "2026-12-02T06:16:23.851609+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2511_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2511_stock1/attempt-001/result.json",
+        "sha256": "526148e074db9ec10fbe7d552da3f6966fd095dc572a3c931b575d6b4ee417eb",
+        "trace": "attempts/32B_bi_2511_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2511_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:18:32.707190+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:18:32.692586+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1944569,
+            "process_group": 1944569,
+            "rc": 0,
+            "seconds": 63.73203490499873,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2512_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2512_fused/attempt-001/result.json",
+          "sha256": "b9f7e1d28a7ff8704a2050e0cca1ab62323815f5462a36d8edebc802d4df0f61",
+          "started_utc": "2026-12-02T06:17:27.923154+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2512_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2512_fused/attempt-001/result.json",
+        "sha256": "b9f7e1d28a7ff8704a2050e0cca1ab62323815f5462a36d8edebc802d4df0f61",
+        "trace": "attempts/32B_bi_2512_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2512_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:19:37.241265+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:19:37.206076+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1946552,
+            "process_group": 1946552,
+            "rc": 0,
+            "seconds": 63.508343567023985,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2512_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2512_stock2/attempt-001/result.json",
+          "sha256": "0c7ae2d851a7cc61661b9266e5609449725f87e22a2fbf33ab520a86656c080e",
+          "started_utc": "2026-12-02T06:18:32.711063+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2512_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2512_stock2/attempt-001/result.json",
+        "sha256": "0c7ae2d851a7cc61661b9266e5609449725f87e22a2fbf33ab520a86656c080e",
+        "trace": "attempts/32B_bi_2512_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2512_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:20:41.848866+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:20:41.813502+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1948504,
+            "process_group": 1948504,
+            "rc": 0,
+            "seconds": 63.573522303951904,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2512_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2512_wheel/attempt-001/result.json",
+          "sha256": "af518e291d217c29132cc1a072e57c5f69cae59b68f891e79be91562394f9cf6",
+          "started_utc": "2026-12-02T06:19:37.249383+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2512_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2512_wheel/attempt-001/result.json",
+        "sha256": "af518e291d217c29132cc1a072e57c5f69cae59b68f891e79be91562394f9cf6",
+        "trace": "attempts/32B_bi_2512_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2512_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:21:45.722932+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:21:45.687582+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1950447,
+            "process_group": 1950447,
+            "rc": 0,
+            "seconds": 62.84021862701047,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2512_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2512_stock1/attempt-001/result.json",
+          "sha256": "7fc9b9155674067f03cd85ff71a23d19f1a0bb0291e13cf1f9fd4ba8d854c73c",
+          "started_utc": "2026-12-02T06:20:41.856752+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2512_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2512_stock1/attempt-001/result.json",
+        "sha256": "7fc9b9155674067f03cd85ff71a23d19f1a0bb0291e13cf1f9fd4ba8d854c73c",
+        "trace": "attempts/32B_bi_2512_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2512_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:22:49.861083+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:22:49.825033+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1952379,
+            "process_group": 1952379,
+            "rc": 0,
+            "seconds": 63.11656283494085,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2513_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2513_stock2/attempt-001/result.json",
+          "sha256": "69f74d889f28201b6f6939fe2914ac2368464a56e5b85810c721dbd69ab7a158",
+          "started_utc": "2026-12-02T06:21:45.730908+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2513_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2513_stock2/attempt-001/result.json",
+        "sha256": "69f74d889f28201b6f6939fe2914ac2368464a56e5b85810c721dbd69ab7a158",
+        "trace": "attempts/32B_bi_2513_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2513_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:23:53.458756+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:23:53.422653+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1954316,
+            "process_group": 1954316,
+            "rc": 0,
+            "seconds": 62.59255034290254,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2513_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2513_stock1/attempt-001/result.json",
+          "sha256": "2598190461ccff2540ea002e83e475354b454517ece543038dec4df63d84c128",
+          "started_utc": "2026-12-02T06:22:49.869386+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2513_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2513_stock1/attempt-001/result.json",
+        "sha256": "2598190461ccff2540ea002e83e475354b454517ece543038dec4df63d84c128",
+        "trace": "attempts/32B_bi_2513_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2513_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:24:57.429153+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:24:57.419461+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1956240,
+            "process_group": 1956240,
+            "rc": 0,
+            "seconds": 62.94570289202966,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2513_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2513_fused/attempt-001/result.json",
+          "sha256": "6c5a7380978ac20ae5f4366bb57dd9adda7667ba1177dcbcfb1378c1c32a5431",
+          "started_utc": "2026-12-02T06:23:53.467259+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2513_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2513_fused/attempt-001/result.json",
+        "sha256": "6c5a7380978ac20ae5f4366bb57dd9adda7667ba1177dcbcfb1378c1c32a5431",
+        "trace": "attempts/32B_bi_2513_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2513_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:26:01.265315+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:26:01.250847+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1958232,
+            "process_group": 1958232,
+            "rc": 0,
+            "seconds": 62.8685270389542,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2513_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2513_wheel/attempt-001/result.json",
+          "sha256": "8e9f96bc7e99df1ff4a617cba68882c14dfe7030c2369c7724cb8039da66b54a",
+          "started_utc": "2026-12-02T06:24:57.432225+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2513_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2513_wheel/attempt-001/result.json",
+        "sha256": "8e9f96bc7e99df1ff4a617cba68882c14dfe7030c2369c7724cb8039da66b54a",
+        "trace": "attempts/32B_bi_2513_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2513_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:27:05.741848+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:27:05.706507+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1960167,
+            "process_group": 1960167,
+            "rc": 0,
+            "seconds": 63.432174716028385,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2514_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2514_stock2/attempt-001/result.json",
+          "sha256": "ece1e38f0c653eaaeaff181bad7bf75feb84f35496dfe3e89a1eb288492ba426",
+          "started_utc": "2026-12-02T06:26:01.269578+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2514_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2514_stock2/attempt-001/result.json",
+        "sha256": "ece1e38f0c653eaaeaff181bad7bf75feb84f35496dfe3e89a1eb288492ba426",
+        "trace": "attempts/32B_bi_2514_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2514_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:28:09.939577+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:28:09.899117+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1962096,
+            "process_group": 1962096,
+            "rc": 0,
+            "seconds": 63.15480879298411,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2514_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2514_wheel/attempt-001/result.json",
+          "sha256": "548551678ce0204b03a6586b6631f906e3be9e979a6e2b36246f0d7efe239f46",
+          "started_utc": "2026-12-02T06:27:05.750610+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2514_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2514_wheel/attempt-001/result.json",
+        "sha256": "548551678ce0204b03a6586b6631f906e3be9e979a6e2b36246f0d7efe239f46",
+        "trace": "attempts/32B_bi_2514_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2514_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:29:14.016080+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:29:13.980618+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1964034,
+            "process_group": 1964034,
+            "rc": 0,
+            "seconds": 63.05594814696815,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2514_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2514_fused/attempt-001/result.json",
+          "sha256": "24857485dd177adb45a47e910ac6b801c588f9f575e51861112105b0766317d2",
+          "started_utc": "2026-12-02T06:28:09.947484+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2514_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2514_fused/attempt-001/result.json",
+        "sha256": "24857485dd177adb45a47e910ac6b801c588f9f575e51861112105b0766317d2",
+        "trace": "attempts/32B_bi_2514_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2514_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:30:19.359290+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:30:19.323604+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1965969,
+            "process_group": 1965969,
+            "rc": 0,
+            "seconds": 64.3062677809503,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2514_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2514_stock1/attempt-001/result.json",
+          "sha256": "64eb6e941338381d17dbd48d046ad0a7078614c8b8cd9cf2e3524c4f28157c24",
+          "started_utc": "2026-12-02T06:29:14.024841+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2514_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2514_stock1/attempt-001/result.json",
+        "sha256": "64eb6e941338381d17dbd48d046ad0a7078614c8b8cd9cf2e3524c4f28157c24",
+        "trace": "attempts/32B_bi_2514_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2514_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:31:23.365277+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:31:23.329961+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1967908,
+            "process_group": 1967908,
+            "rc": 0,
+            "seconds": 63.008953550015576,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2515_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2515_stock2/attempt-001/result.json",
+          "sha256": "fa7e8f45a8327859f3e55ae81a84cafe8c8fc6a15239b9b2240b9ada99973791",
+          "started_utc": "2026-12-02T06:30:19.367889+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2515_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2515_stock2/attempt-001/result.json",
+        "sha256": "fa7e8f45a8327859f3e55ae81a84cafe8c8fc6a15239b9b2240b9ada99973791",
+        "trace": "attempts/32B_bi_2515_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2515_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:32:26.850866+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:32:26.840831+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1969847,
+            "process_group": 1969847,
+            "rc": 0,
+            "seconds": 62.5007689850172,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2515_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2515_wheel/attempt-001/result.json",
+          "sha256": "bd0de613812436180e80ddd693b66c23b9adeac34129c0baec6d0b3c7d55e749",
+          "started_utc": "2026-12-02T06:31:23.376715+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2515_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2515_wheel/attempt-001/result.json",
+        "sha256": "bd0de613812436180e80ddd693b66c23b9adeac34129c0baec6d0b3c7d55e749",
+        "trace": "attempts/32B_bi_2515_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2515_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:33:31.051370+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:33:31.016443+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1971773,
+            "process_group": 1971773,
+            "rc": 0,
+            "seconds": 63.149520714068785,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2515_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2515_stock1/attempt-001/result.json",
+          "sha256": "2320f70f93846ff1efcb40b22f4f36cd07711904eff9580c6ae9b8af6d8c9e1b",
+          "started_utc": "2026-12-02T06:32:26.854361+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2515_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2515_stock1/attempt-001/result.json",
+        "sha256": "2320f70f93846ff1efcb40b22f4f36cd07711904eff9580c6ae9b8af6d8c9e1b",
+        "trace": "attempts/32B_bi_2515_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2515_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:34:34.924314+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:34:34.914493+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1973710,
+            "process_group": 1973710,
+            "rc": 0,
+            "seconds": 62.86301221395843,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2515_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2515_fused/attempt-001/result.json",
+          "sha256": "70ad9f8e524d3f52669dc1452c4789f8e1d68c442b6e097cabe443e8810f51ff",
+          "started_utc": "2026-12-02T06:33:31.060428+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2515_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2515_fused/attempt-001/result.json",
+        "sha256": "70ad9f8e524d3f52669dc1452c4789f8e1d68c442b6e097cabe443e8810f51ff",
+        "trace": "attempts/32B_bi_2515_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2515_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:35:38.928667+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:35:38.893115+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1975648,
+            "process_group": 1975648,
+            "rc": 0,
+            "seconds": 62.965934426989406,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2516_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2516_stock1/attempt-001/result.json",
+          "sha256": "9c81678531b9163951b6567b7ba8d53aed70b2be5e0d5c451c5b40c803a20e38",
+          "started_utc": "2026-12-02T06:34:34.927655+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2516_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2516_stock1/attempt-001/result.json",
+        "sha256": "9c81678531b9163951b6567b7ba8d53aed70b2be5e0d5c451c5b40c803a20e38",
+        "trace": "attempts/32B_bi_2516_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2516_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:36:42.245553+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:36:42.221114+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1977582,
+            "process_group": 1977582,
+            "rc": 0,
+            "seconds": 62.33451881702058,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2516_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2516_fused/attempt-001/result.json",
+          "sha256": "31a20f0c33c8ba71e926578df146ec1c61ecb3d183feeb7a539d450313f2ad75",
+          "started_utc": "2026-12-02T06:35:38.937836+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2516_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2516_fused/attempt-001/result.json",
+        "sha256": "31a20f0c33c8ba71e926578df146ec1c61ecb3d183feeb7a539d450313f2ad75",
+        "trace": "attempts/32B_bi_2516_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2516_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:37:45.661607+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:37:45.647235+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1979512,
+            "process_group": 1979512,
+            "rc": 0,
+            "seconds": 62.33967798296362,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2516_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2516_stock2/attempt-001/result.json",
+          "sha256": "e40e2a941b430449083ca034b1a143eb874fe43ff8f309ac6354911e59205e4c",
+          "started_utc": "2026-12-02T06:36:42.252668+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2516_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2516_stock2/attempt-001/result.json",
+        "sha256": "e40e2a941b430449083ca034b1a143eb874fe43ff8f309ac6354911e59205e4c",
+        "trace": "attempts/32B_bi_2516_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2516_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:38:50.800128+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:38:50.764972+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1981440,
+            "process_group": 1981440,
+            "rc": 0,
+            "seconds": 64.10278393689077,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2516_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2516_wheel/attempt-001/result.json",
+          "sha256": "12043747a842936a91728f6d79db3a6523ee2c7fbe933fce388dc519b9250307",
+          "started_utc": "2026-12-02T06:37:45.669181+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2516_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2516_wheel/attempt-001/result.json",
+        "sha256": "12043747a842936a91728f6d79db3a6523ee2c7fbe933fce388dc519b9250307",
+        "trace": "attempts/32B_bi_2516_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2516_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:39:54.290119+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:39:54.254662+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1983419,
+            "process_group": 1983419,
+            "rc": 0,
+            "seconds": 62.46361975802574,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2517_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2517_fused/attempt-001/result.json",
+          "sha256": "fac67c8e1546fac10f19328dfcc19e77932c5bc084b04efe01611088942de90c",
+          "started_utc": "2026-12-02T06:38:50.810037+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2517_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2517_fused/attempt-001/result.json",
+        "sha256": "fac67c8e1546fac10f19328dfcc19e77932c5bc084b04efe01611088942de90c",
+        "trace": "attempts/32B_bi_2517_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2517_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:40:58.206980+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:40:58.171572+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1985406,
+            "process_group": 1985406,
+            "rc": 0,
+            "seconds": 62.891746167093515,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2517_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2517_stock1/attempt-001/result.json",
+          "sha256": "67568704d8b77b15772837a30fb48ef17237bb8da902df4bc5f6ed51b680eff6",
+          "started_utc": "2026-12-02T06:39:54.300046+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2517_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2517_stock1/attempt-001/result.json",
+        "sha256": "67568704d8b77b15772837a30fb48ef17237bb8da902df4bc5f6ed51b680eff6",
+        "trace": "attempts/32B_bi_2517_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2517_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:42:02.026065+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:42:01.991084+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1987334,
+            "process_group": 1987334,
+            "rc": 0,
+            "seconds": 62.836313880980015,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2517_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2517_stock2/attempt-001/result.json",
+          "sha256": "53235beb5dcec7a5c7813a6f5da2771159cc902826bd33ffbad9d594aacfbffb",
+          "started_utc": "2026-12-02T06:40:58.217555+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2517_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2517_stock2/attempt-001/result.json",
+        "sha256": "53235beb5dcec7a5c7813a6f5da2771159cc902826bd33ffbad9d594aacfbffb",
+        "trace": "attempts/32B_bi_2517_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2517_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:43:05.990268+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:43:05.954378+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1989255,
+            "process_group": 1989255,
+            "rc": 0,
+            "seconds": 62.924994947970845,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2517_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2517_wheel/attempt-001/result.json",
+          "sha256": "8737dd91b98392c1ce9c84b32fd1659010371ff72d269e114aa2160055563b0e",
+          "started_utc": "2026-12-02T06:42:02.036178+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2517_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2517_wheel/attempt-001/result.json",
+        "sha256": "8737dd91b98392c1ce9c84b32fd1659010371ff72d269e114aa2160055563b0e",
+        "trace": "attempts/32B_bi_2517_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2517_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:44:10.282512+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:44:10.272380+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1991194,
+            "process_group": 1991194,
+            "rc": 0,
+            "seconds": 63.28235756896902,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2518_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2518_stock2/attempt-001/result.json",
+          "sha256": "16750ee9a5b516c81e778b3e6df6dd2e0054a69da711f816ee419ccda5a1cf4e",
+          "started_utc": "2026-12-02T06:43:06.001078+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2518_stock2/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2518_stock2/attempt-001/result.json",
+        "sha256": "16750ee9a5b516c81e778b3e6df6dd2e0054a69da711f816ee419ccda5a1cf4e",
+        "trace": "attempts/32B_bi_2518_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2518_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:45:14.039308+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:45:14.004354+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1993125,
+            "process_group": 1993125,
+            "rc": 0,
+            "seconds": 62.73293315398041,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2518_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2518_wheel/attempt-001/result.json",
+          "sha256": "634aa126f5c50dff102251d94f621e6023c6d824d4dcf4aa38100d92d376e7c9",
+          "started_utc": "2026-12-02T06:44:10.286239+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2518_wheel/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2518_wheel/attempt-001/result.json",
+        "sha256": "634aa126f5c50dff102251d94f621e6023c6d824d4dcf4aa38100d92d376e7c9",
+        "trace": "attempts/32B_bi_2518_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2518_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:46:17.568081+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:46:17.532748+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1995763,
+            "process_group": 1995763,
+            "rc": 0,
+            "seconds": 62.48101917398162,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2518_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2518_stock1/attempt-001/result.json",
+          "sha256": "f7e3dc026d6383ed103dfabf6c00c1449986be6be1ad13b48ad234217fd73113",
+          "started_utc": "2026-12-02T06:45:14.049746+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2518_stock1/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2518_stock1/attempt-001/result.json",
+        "sha256": "f7e3dc026d6383ed103dfabf6c00c1449986be6be1ad13b48ad234217fd73113",
+        "trace": "attempts/32B_bi_2518_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2518_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:47:20.992609+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:47:20.957303+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1997685,
+            "process_group": 1997685,
+            "rc": 0,
+            "seconds": 62.42767178500071,
+            "timed_out": false
+          },
+          "log": "attempts/32B_bi_2518_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/32B_bi_2518_fused/attempt-001/result.json",
+          "sha256": "8b055b579f230b5f33c8793da42d345b16ce0e4feb64ba5d291e61bf2c6fd6b4",
+          "started_utc": "2026-12-02T06:46:17.578907+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/32B_bi_2518_fused/attempt-001/runner.log",
+        "result": "attempts/32B_bi_2518_fused/attempt-001/result.json",
+        "sha256": "8b055b579f230b5f33c8793da42d345b16ce0e4feb64ba5d291e61bf2c6fd6b4",
+        "trace": "attempts/32B_bi_2518_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "32B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "32B_bi_2518_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:48:40.985251+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:48:40.949561+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 1999613,
+            "process_group": 1999613,
+            "rc": 0,
+            "seconds": 78.92437336500734,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2511_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2511_stock1/attempt-001/result.json",
+          "sha256": "37ec93c842f0b05a75fc75d489877d461e7dbfbb76265f408ac6e08c7a2752c4",
+          "started_utc": "2026-12-02T06:47:21.002981+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2511_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2511_stock1/attempt-001/result.json",
+        "sha256": "37ec93c842f0b05a75fc75d489877d461e7dbfbb76265f408ac6e08c7a2752c4",
+        "trace": "attempts/72B_bi_2511_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2511_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:49:58.234738+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:49:58.199244+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2001587,
+            "process_group": 2001587,
+            "rc": 0,
+            "seconds": 76.24267321801744,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2511_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2511_fused/attempt-001/result.json",
+          "sha256": "2cfa45a76cd568753e1b3b5535ba67594a39daab203146a216f9c93153b779d5",
+          "started_utc": "2026-12-02T06:48:40.995535+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2511_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2511_fused/attempt-001/result.json",
+        "sha256": "2cfa45a76cd568753e1b3b5535ba67594a39daab203146a216f9c93153b779d5",
+        "trace": "attempts/72B_bi_2511_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2511_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:51:16.539025+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:51:16.524731+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2003547,
+            "process_group": 2003547,
+            "rc": 0,
+            "seconds": 77.24890863196924,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2511_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2511_wheel/attempt-001/result.json",
+          "sha256": "a6b1646cf228f2ddbcc143d453ae0657ce164acfeeb18d8e8bcfb5ccf638f1fd",
+          "started_utc": "2026-12-02T06:49:58.245039+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2511_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2511_wheel/attempt-001/result.json",
+        "sha256": "a6b1646cf228f2ddbcc143d453ae0657ce164acfeeb18d8e8bcfb5ccf638f1fd",
+        "trace": "attempts/72B_bi_2511_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2511_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:52:34.865492+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:52:34.830060+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2005507,
+            "process_group": 2005507,
+            "rc": 0,
+            "seconds": 77.26854661898687,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2511_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2511_stock2/attempt-001/result.json",
+          "sha256": "338b8f7519f5dd30cd60025db67d9454344614f4e2b396ed3774298924d53278",
+          "started_utc": "2026-12-02T06:51:16.544206+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2511_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2511_stock2/attempt-001/result.json",
+        "sha256": "338b8f7519f5dd30cd60025db67d9454344614f4e2b396ed3774298924d53278",
+        "trace": "attempts/72B_bi_2511_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2511,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2511_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:53:52.101074+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:53:52.067047+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2007480,
+            "process_group": 2007480,
+            "rc": 0,
+            "seconds": 76.17414312297478,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2512_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2512_stock1/attempt-001/result.json",
+          "sha256": "7ddc5d1b41d80b34661a1e8f1affc0b97e2da3463acc5df9543f58fcd7b0525d",
+          "started_utc": "2026-12-02T06:52:34.876597+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2512_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2512_stock1/attempt-001/result.json",
+        "sha256": "7ddc5d1b41d80b34661a1e8f1affc0b97e2da3463acc5df9543f58fcd7b0525d",
+        "trace": "attempts/72B_bi_2512_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2512_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:55:10.161071+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:55:10.125375+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2009429,
+            "process_group": 2009429,
+            "rc": 0,
+            "seconds": 77.02228940394707,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2512_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2512_wheel/attempt-001/result.json",
+          "sha256": "f45975d03e8f05d7e1f1ce766e67d05d1a077e99e5a1795c96295f067974377c",
+          "started_utc": "2026-12-02T06:53:52.111112+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2512_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2512_wheel/attempt-001/result.json",
+        "sha256": "f45975d03e8f05d7e1f1ce766e67d05d1a077e99e5a1795c96295f067974377c",
+        "trace": "attempts/72B_bi_2512_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2512_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:56:28.190728+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:56:28.155068+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2011439,
+            "process_group": 2011439,
+            "rc": 0,
+            "seconds": 76.99650225194637,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2512_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2512_fused/attempt-001/result.json",
+          "sha256": "a4682182eaeff0fa36c56d31b6e6579cee88dd612d7ddaa9631d88525567af9b",
+          "started_utc": "2026-12-02T06:55:10.172513+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2512_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2512_fused/attempt-001/result.json",
+        "sha256": "a4682182eaeff0fa36c56d31b6e6579cee88dd612d7ddaa9631d88525567af9b",
+        "trace": "attempts/72B_bi_2512_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2512_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:57:46.574255+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:57:46.543586+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2013594,
+            "process_group": 2013594,
+            "rc": 0,
+            "seconds": 77.39406984101515,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2512_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2512_stock2/attempt-001/result.json",
+          "sha256": "ab582aac755f36ca8495ed7a0bd9ce90200ef6d043e6ed75885ddee410db4871",
+          "started_utc": "2026-12-02T06:56:28.202236+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2512_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2512_stock2/attempt-001/result.json",
+        "sha256": "ab582aac755f36ca8495ed7a0bd9ce90200ef6d043e6ed75885ddee410db4871",
+        "trace": "attempts/72B_bi_2512_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2512,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2512_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T06:59:03.664445+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T06:59:03.629225+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2015749,
+            "process_group": 2015749,
+            "rc": 0,
+            "seconds": 76.05514658498578,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2513_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2513_wheel/attempt-001/result.json",
+          "sha256": "9388015539134ee0c45dfbdd71e7ec28b065a1ba5ff25d0e3964772215c1e66d",
+          "started_utc": "2026-12-02T06:57:46.583628+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2513_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2513_wheel/attempt-001/result.json",
+        "sha256": "9388015539134ee0c45dfbdd71e7ec28b065a1ba5ff25d0e3964772215c1e66d",
+        "trace": "attempts/72B_bi_2513_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2513_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:00:19.968407+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:00:19.933216+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2017738,
+            "process_group": 2017738,
+            "rc": 0,
+            "seconds": 75.27085109706968,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2513_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2513_fused/attempt-001/result.json",
+          "sha256": "283f623e2e1063159aa46330e40aa3e05587a8146f731d8d0479ee520a32427c",
+          "started_utc": "2026-12-02T06:59:03.675260+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2513_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2513_fused/attempt-001/result.json",
+        "sha256": "283f623e2e1063159aa46330e40aa3e05587a8146f731d8d0479ee520a32427c",
+        "trace": "attempts/72B_bi_2513_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2513_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:01:43.129943+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:01:43.094575+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2020150,
+            "process_group": 2020150,
+            "rc": 0,
+            "seconds": 78.97584185400046,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2513_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2513_stock2/attempt-001/result.json",
+          "sha256": "979c01492b7ba9e5b4d17bc0721c21046f0d32d97de487890e59658191839bf4",
+          "started_utc": "2026-12-02T07:00:19.980148+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2513_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2513_stock2/attempt-001/result.json",
+        "sha256": "979c01492b7ba9e5b4d17bc0721c21046f0d32d97de487890e59658191839bf4",
+        "trace": "attempts/72B_bi_2513_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2513_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:03:01.096797+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:03:01.060801+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2022492,
+            "process_group": 2022492,
+            "rc": 0,
+            "seconds": 76.93343163502868,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2513_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2513_stock1/attempt-001/result.json",
+          "sha256": "8132c3db3b3a55bb68077fac49eb38dedab339a5f2573d8f13fcc64ae51dda16",
+          "started_utc": "2026-12-02T07:01:43.141822+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2513_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2513_stock1/attempt-001/result.json",
+        "sha256": "8132c3db3b3a55bb68077fac49eb38dedab339a5f2573d8f13fcc64ae51dda16",
+        "trace": "attempts/72B_bi_2513_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2513,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2513_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:04:18.802841+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:04:18.787351+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2024468,
+            "process_group": 2024468,
+            "rc": 0,
+            "seconds": 76.6796911539277,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2514_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2514_stock2/attempt-001/result.json",
+          "sha256": "f15381052a17b16108e32823aec4e1227c9ba8a81fdb7f1957de0f028d094ea6",
+          "started_utc": "2026-12-02T07:03:01.108633+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2514_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2514_stock2/attempt-001/result.json",
+        "sha256": "f15381052a17b16108e32823aec4e1227c9ba8a81fdb7f1957de0f028d094ea6",
+        "trace": "attempts/72B_bi_2514_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2514_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:05:36.970449+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:05:36.934757+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2026426,
+            "process_group": 2026426,
+            "rc": 0,
+            "seconds": 77.14763059606776,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2514_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2514_wheel/attempt-001/result.json",
+          "sha256": "afe024898ed19568da728dbac86beecb182227b4ca6b9ad41a4b5980049243b7",
+          "started_utc": "2026-12-02T07:04:18.811712+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2514_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2514_wheel/attempt-001/result.json",
+        "sha256": "afe024898ed19568da728dbac86beecb182227b4ca6b9ad41a4b5980049243b7",
+        "trace": "attempts/72B_bi_2514_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2514_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:06:54.544338+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:06:54.514149+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2028399,
+            "process_group": 2028399,
+            "rc": 0,
+            "seconds": 76.52805201092269,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2514_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2514_fused/attempt-001/result.json",
+          "sha256": "b97a2facc9a12652dd65afa827c3b77548fccfc22f29c8915da837585c613f80",
+          "started_utc": "2026-12-02T07:05:36.982058+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2514_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2514_fused/attempt-001/result.json",
+        "sha256": "b97a2facc9a12652dd65afa827c3b77548fccfc22f29c8915da837585c613f80",
+        "trace": "attempts/72B_bi_2514_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2514_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:08:11.995585+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:08:11.961499+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2030359,
+            "process_group": 2030359,
+            "rc": 0,
+            "seconds": 76.41703404695727,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2514_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2514_stock1/attempt-001/result.json",
+          "sha256": "4575203b5527d5623b4bc58cc05a9139264d33eb8fe616c2582922b89b598ef0",
+          "started_utc": "2026-12-02T07:06:54.555285+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2514_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2514_stock1/attempt-001/result.json",
+        "sha256": "4575203b5527d5623b4bc58cc05a9139264d33eb8fe616c2582922b89b598ef0",
+        "trace": "attempts/72B_bi_2514_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2514,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2514_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:09:29.289347+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:09:29.279408+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2032323,
+            "process_group": 2032323,
+            "rc": 0,
+            "seconds": 76.28044705605134,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2515_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2515_stock1/attempt-001/result.json",
+          "sha256": "b507fb210b1340fee7335bc4472f4dd091020f6a225d113b9d1a22e470ef6b4e",
+          "started_utc": "2026-12-02T07:08:12.006584+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2515_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2515_stock1/attempt-001/result.json",
+        "sha256": "b507fb210b1340fee7335bc4472f4dd091020f6a225d113b9d1a22e470ef6b4e",
+        "trace": "attempts/72B_bi_2515_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2515_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:10:47.437919+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:10:47.401972+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2034288,
+            "process_group": 2034288,
+            "rc": 0,
+            "seconds": 77.16345747199375,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2515_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2515_stock2/attempt-001/result.json",
+          "sha256": "a235821d6e22c4cfd5cf1982bf0b24b9264c77c5ef2060e94d356e255b22e811",
+          "started_utc": "2026-12-02T07:09:29.293622+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2515_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2515_stock2/attempt-001/result.json",
+        "sha256": "a235821d6e22c4cfd5cf1982bf0b24b9264c77c5ef2060e94d356e255b22e811",
+        "trace": "attempts/72B_bi_2515_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2515_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:12:04.970206+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:12:04.955700+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2036263,
+            "process_group": 2036263,
+            "rc": 0,
+            "seconds": 76.4993113350356,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2515_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2515_wheel/attempt-001/result.json",
+          "sha256": "fb29f824d7e59be623fa374ddad55eeca0ac2211fbb638899ef0afe189fb593b",
+          "started_utc": "2026-12-02T07:10:47.450363+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2515_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2515_wheel/attempt-001/result.json",
+        "sha256": "fb29f824d7e59be623fa374ddad55eeca0ac2211fbb638899ef0afe189fb593b",
+        "trace": "attempts/72B_bi_2515_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2515_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:13:22.941241+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:13:22.905458+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2038225,
+            "process_group": 2038225,
+            "rc": 0,
+            "seconds": 76.91912616998889,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2515_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2515_fused/attempt-001/result.json",
+          "sha256": "738cfc0def9fe503ff9e5d4716bd8d60a71e16f9004db42dccc7fee26b67352d",
+          "started_utc": "2026-12-02T07:12:04.976247+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2515_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2515_fused/attempt-001/result.json",
+        "sha256": "738cfc0def9fe503ff9e5d4716bd8d60a71e16f9004db42dccc7fee26b67352d",
+        "trace": "attempts/72B_bi_2515_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2515,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2515_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:14:40.032721+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:14:40.002505+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2040179,
+            "process_group": 2040179,
+            "rc": 0,
+            "seconds": 76.06261205696501,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2516_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2516_wheel/attempt-001/result.json",
+          "sha256": "eebaeb2525c3e23b4de81abad29d3ceacf4a8a5a18a8b74746137be271762beb",
+          "started_utc": "2026-12-02T07:13:22.953627+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2516_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2516_wheel/attempt-001/result.json",
+        "sha256": "eebaeb2525c3e23b4de81abad29d3ceacf4a8a5a18a8b74746137be271762beb",
+        "trace": "attempts/72B_bi_2516_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2516_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:15:57.638431+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:15:57.609126+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2042176,
+            "process_group": 2042176,
+            "rc": 0,
+            "seconds": 76.6066562240012,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2516_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2516_fused/attempt-001/result.json",
+          "sha256": "21df75aabcf87ffeb14804166dc5d6ab1c976348aafab286bc7d7e6edc82c9e0",
+          "started_utc": "2026-12-02T07:14:40.037208+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2516_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2516_fused/attempt-001/result.json",
+        "sha256": "21df75aabcf87ffeb14804166dc5d6ab1c976348aafab286bc7d7e6edc82c9e0",
+        "trace": "attempts/72B_bi_2516_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2516_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:17:16.646442+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:17:16.610556+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2044160,
+            "process_group": 2044160,
+            "rc": 0,
+            "seconds": 77.94368997705169,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2516_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2516_stock1/attempt-001/result.json",
+          "sha256": "9dca8558143a0d80e756ebd6414040cf3a643bbaaf15a8e0ccb8447c96188eb1",
+          "started_utc": "2026-12-02T07:15:57.649125+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2516_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2516_stock1/attempt-001/result.json",
+        "sha256": "9dca8558143a0d80e756ebd6414040cf3a643bbaaf15a8e0ccb8447c96188eb1",
+        "trace": "attempts/72B_bi_2516_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2516_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:18:35.127489+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:18:35.092397+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2046132,
+            "process_group": 2046132,
+            "rc": 0,
+            "seconds": 77.44886521296576,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2516_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2516_stock2/attempt-001/result.json",
+          "sha256": "3b09b7c231bc9177d8da3f0ae77762257bef2954e34e5995d03b9594ccbac986",
+          "started_utc": "2026-12-02T07:17:16.659177+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2516_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2516_stock2/attempt-001/result.json",
+        "sha256": "3b09b7c231bc9177d8da3f0ae77762257bef2954e34e5995d03b9594ccbac986",
+        "trace": "attempts/72B_bi_2516_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2516,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2516_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:19:53.453992+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:19:53.424266+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2048102,
+            "process_group": 2048102,
+            "rc": 0,
+            "seconds": 77.23613396601286,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2517_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2517_stock1/attempt-001/result.json",
+          "sha256": "9734bf430c0bb0282f0425f4a0b262143842acaaf2b3885483206a408e0dd39f",
+          "started_utc": "2026-12-02T07:18:35.140077+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2517_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2517_stock1/attempt-001/result.json",
+        "sha256": "9734bf430c0bb0282f0425f4a0b262143842acaaf2b3885483206a408e0dd39f",
+        "trace": "attempts/72B_bi_2517_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2517_stock1"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:21:10.657931+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:21:10.647663+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2050059,
+            "process_group": 2050059,
+            "rc": 0,
+            "seconds": 76.20614678703714,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2517_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2517_wheel/attempt-001/result.json",
+          "sha256": "edadc3ea6bf27581ebf203ba2fe48595c08d51cd7e2d67268700d67dda6f3e63",
+          "started_utc": "2026-12-02T07:19:53.464290+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2517_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2517_wheel/attempt-001/result.json",
+        "sha256": "edadc3ea6bf27581ebf203ba2fe48595c08d51cd7e2d67268700d67dda6f3e63",
+        "trace": "attempts/72B_bi_2517_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2517_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:22:27.936775+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:22:27.901076+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2052018,
+            "process_group": 2052018,
+            "rc": 0,
+            "seconds": 76.2535702160094,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2517_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2517_stock2/attempt-001/result.json",
+          "sha256": "de001acac92a435bfe607623e1e328c493e16d8d3d993d217dd2740cc3c9de72",
+          "started_utc": "2026-12-02T07:21:10.662482+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2517_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2517_stock2/attempt-001/result.json",
+        "sha256": "de001acac92a435bfe607623e1e328c493e16d8d3d993d217dd2740cc3c9de72",
+        "trace": "attempts/72B_bi_2517_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2517_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:23:45.231160+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:23:45.220583+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2053985,
+            "process_group": 2053985,
+            "rc": 0,
+            "seconds": 76.28029327397235,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2517_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2517_fused/attempt-001/result.json",
+          "sha256": "cdbee8e405c0975f55f83025525f69947184f8a82e38aa93b6900ddd94f849d3",
+          "started_utc": "2026-12-02T07:22:27.949769+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2517_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2517_fused/attempt-001/result.json",
+        "sha256": "cdbee8e405c0975f55f83025525f69947184f8a82e38aa93b6900ddd94f849d3",
+        "trace": "attempts/72B_bi_2517_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2517,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2517_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock2",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:25:02.841968+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:25:02.813071+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2056021,
+            "process_group": 2056021,
+            "rc": 0,
+            "seconds": 76.58491149102338,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2518_stock2/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2518_stock2/attempt-001/result.json",
+          "sha256": "61b17006d63f35ffea79e2a4e44ef51076fc1437d1dd19b9df71cc2c33aa26e1",
+          "started_utc": "2026-12-02T07:23:45.235763+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2518_stock2/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2518_stock2/attempt-001/result.json",
+        "sha256": "61b17006d63f35ffea79e2a4e44ef51076fc1437d1dd19b9df71cc2c33aa26e1",
+        "trace": "attempts/72B_bi_2518_stock2/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2518_stock2"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "fused",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:26:19.408324+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:26:19.393573+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2058012,
+            "process_group": 2058012,
+            "rc": 0,
+            "seconds": 75.55794560501818,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2518_fused/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2518_fused/attempt-001/result.json",
+          "sha256": "eb6e676e82b0c6b885fabef1c0d675344ebd12aa3a1eb95710af258c275c1317",
+          "started_utc": "2026-12-02T07:25:02.853392+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2518_fused/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2518_fused/attempt-001/result.json",
+        "sha256": "eb6e676e82b0c6b885fabef1c0d675344ebd12aa3a1eb95710af258c275c1317",
+        "trace": "attempts/72B_bi_2518_fused/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2518_fused"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "wheel",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:27:36.844967+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:27:36.810072+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2059966,
+            "process_group": 2059966,
+            "rc": 0,
+            "seconds": 76.37844754406251,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2518_wheel/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2518_wheel/attempt-001/result.json",
+          "sha256": "ebc7addbcca55df2844ca4bb30983ffab877bce6fc752f265c4de8a58e75664e",
+          "started_utc": "2026-12-02T07:26:19.414980+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2518_wheel/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2518_wheel/attempt-001/result.json",
+        "sha256": "ebc7addbcca55df2844ca4bb30983ffab877bce6fc752f265c4de8a58e75664e",
+        "trace": "attempts/72B_bi_2518_wheel/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2518_wheel"
+    },
+    {
+      "align_cohorts": false,
+      "arm": "stock1",
+      "attempts": [
+        {
+          "ended_utc": "2026-12-02T07:28:55.228814+00:00",
+          "execution": {
+            "ended_utc": "2026-12-02T07:28:55.193290+00:00",
+            "gpu_identity_unchanged": true,
+            "idle_error": "",
+            "pid": 2061934,
+            "process_group": 2061934,
+            "rc": 0,
+            "seconds": 77.33554142608773,
+            "timed_out": false
+          },
+          "log": "attempts/72B_bi_2518_stock1/attempt-001/runner.log",
+          "number": 1,
+          "result": "attempts/72B_bi_2518_stock1/attempt-001/result.json",
+          "sha256": "6a33cd47a92d214cf52fe07f3458c629b9be0a034844e623048799304a53f4bf",
+          "started_utc": "2026-12-02T07:27:36.858211+00:00",
+          "status": "complete"
+        }
+      ],
+      "committed": {
+        "attempt": 1,
+        "log": "attempts/72B_bi_2518_stock1/attempt-001/runner.log",
+        "result": "attempts/72B_bi_2518_stock1/attempt-001/result.json",
+        "sha256": "6a33cd47a92d214cf52fe07f3458c629b9be0a034844e623048799304a53f4bf",
+        "trace": "attempts/72B_bi_2518_stock1/attempt-001/trace"
+      },
+      "eager": false,
+      "kind": "service",
+      "mode": "bi",
+      "model": "72B",
+      "seed": 2518,
+      "smoke_case": null,
+      "state": "complete",
+      "tag": "72B_bi_2518_stock1"
+    }
+  ],
+  "started_utc": "2026-12-02T06:13:07.522190+00:00",
+  "updated_utc": "2026-12-02T07:28:55.241640+00:00"
+}
