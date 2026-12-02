@@ -36,10 +36,10 @@ def install_forward(model, storage, get_step, on_fused_forward=None):
             layer = layers[idx]
             attn = local_projection(layer.self_attn.o_proj, layer.self_attn,
                                     positions=positions, hidden_states=hidden)
-            hidden = storage(attn, residual, layer.post_attention_layernorm)
+            hidden = storage(attn, residual, layer.post_attention_layernorm, step.kernel)
             mlp = local_projection(layer.mlp.down_proj, layer.mlp, hidden)
             next_norm = layers[idx + 1].input_layernorm if idx + 1 < self.end_layer else self.norm
-            hidden = storage(mlp, residual, next_norm)
+            hidden = storage(mlp, residual, next_norm, step.kernel)
         return hidden
 
     model.forward = MethodType(forward, model)

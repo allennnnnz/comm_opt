@@ -84,7 +84,9 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - **尚未驗證**：整個 Qwen2 引擎內的整合與整模型圖路徑（只確認 import）。BI 模式會自動開 breakable CUDA graph、compilation mode NONE（`config/vllm.py:852-869`）。
 - **模型**：AWQ Marlin 在 BI 模式於 M≥32 不具批次不變性（`figures/E04_B_batch_invariant/step0/marlin_bi.json`），端到端改用 FP16：`~/models/Qwen2.5-32B-Instruct`（revision 5ede1c97）、`~/models/Qwen2.5-72B-Instruct`（revision 495f3936），完整性已對照 index，sha256 在 `results/MANIFEST_large_files.txt`。磁碟約餘 206 GB。
 - **第 2 階段已核准（D082）**。主對話已定稿 `docs/specs/S19_E04_formal_measurement.md`，沿用實驗卡 G1–G5 與 D079 公平性對照。先做 32B、72B 整引擎試跑，接著是算子 G1/G2、BI 服務 G3/G4、預設模式 G5。
-- **設計交接**：已確認兩個 FP16 模型與 E04 建置都在本機。小模型按 S19 分別負責服務採集及試跑驗證、算子計時、持久化執行入口。此檢查點第 2 階段各 GPU 步驟尚未啟動，下一步先做 32B 引擎試跑。
+- **設計交接**：已確認兩個 FP16 模型與 E04 建置都在本機。小模型按 S19 分別負責服務採集及試跑驗證、算子計時、持久化執行入口。
+- **最小試跑交接**：首次 32B 融合圖試跑使用不存在的 CUDA 12.4 編譯器而失敗，保存於 `results/E04_B_batch_invariant/probe_32B_graph_20261202_053945_892877/`。明確指定 `CUDA_HOME=/usr/local/cuda`、虛擬環境與 CUDA 編譯器路徑後，重跑 `probe_32B_graph_20261202_054240_890636/` 退出碼為 0。16 請求完整生成，八 rank trace 驗證實際融合及圖重播。程式接點補傳 `step.kernel` 給 `FusedStorage`。此試跑僅含融合臂，後續完整原版／融合試跑才檢驗逐 token 一致。命令、環境及雜湊在兩個目錄的 `launch.json`。
+- **完整 32B 試跑**：目錄 `results/E04_B_batch_invariant/smoke_32B_20261202_a01/`。啟動 PID `1911370`，身分和可續跑命令見 `supervisor.launch.json`。以 `.venv-vllm/bin/python -B exp/E04_B_batch_invariant/run.py --status <目錄>` 檢視完成臂，並以 `verify_smoke.py <目錄>` 重驗輸出與分派。各臂須保留日誌和 trace。接續為 72B 試跑，後續算子及服務階段依 S19。
 
 ## 分工與執行注意（本工作階段新增）
 
