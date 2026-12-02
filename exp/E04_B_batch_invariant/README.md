@@ -44,6 +44,13 @@ vLLM 開啟 `VLLM_BATCH_INVARIANT` 時會關閉融合 AR＋RMSNorm（`vllm/confi
 
 第 2 階段正式 G1–G5 均通過。算子六格少用 36.02–44.94% 時間。兩個 FP16 模型的自然排程服務在 3,328 個請求上逐 token 一致，固定負載 TPOT 改善 4.90–8.03%，吞吐改善 4.19–5.23%。預設模式 47／3,328 原版重跑失配、41／3,328 融合失配，兩個別情境的融合失配較多。原始路徑、重算指令、絕對數值與完整證據見 `docs/reports/R19_E04_formal_measurement.md`。
 
+### 主對話判讀（2026-12-02，Opus，事後分析，非事前判準）
+
+- **預期對照（R1，預期不改）**：32B 預期 16／32／64 各 ≥ 8%，實得 6.34／6.09／7.90%，三格皆低於預期；72B 預期 ≥ 5%，實得 4.90／5.89／8.03%，16 一格略低。門檻 G4（CI 下界 > 0）通過，幅度預期部分落空。
+- **跨模式描述（兩輪分別量測，非配對設計，只作背景）**：同機同設定下，BI 原版 TPOT 約為預設模式原版的 2.8–3.0 倍（32B 固定 16：33.67 對 11.23 ms；72B 固定 16：59.89 對 21.25 ms）。融合在 BI 模式省下的 2.1–5.0 ms，只占 BI 多出時間（約 22–40 ms）的約 9–12%；BI 的主要代價在其他部分（A100 上換成 Triton persistent GEMM、圖與編譯設定），不在 AR＋norm。
+- **預設模式的速度（描述）**：預設模式融合（M25 v3）對原版 TPOT 配對改善中位數 32B 11.6／8.0／5.1%、72B 6.7／4.5／3.8%（固定 16／32／64），交錯 2.9／2.2%。G5 的失配數（41 對 47）只支持「不比原版重跑更不一致」，不支持「更一致」。
+- 數據：`figures/E04_B_batch_invariant/bi_20261202_a01/summary.json`、`figures/E04_B_batch_invariant/default_20261202_a01/summary.json` 的 `cells[*].comparisons.stock1.tpot_ms`。
+
 ### 第 1 階段（完成，2026-12-01，D079）
 
 - 依設計書 S17（含第 8 節定案）實作；報告 R17；建置雜湊 `exp/E04_B_batch_invariant/build/manifest.json`；測試紀錄 `results/E04_B_batch_invariant/dev_tests/20261201_181251_full/log.txt`（最後一行 `SUMMARY: ALL PASS`）。
