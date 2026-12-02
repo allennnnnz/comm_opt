@@ -1,0 +1,394 @@
+{
+  "seed": 1,
+  "args": {
+    "hidden": [
+      5120,
+      8192
+    ],
+    "tokens": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "impls": [
+      "fused",
+      "fixed",
+      "wheel",
+      "fixed_ar",
+      "wheel_ar"
+    ],
+    "dtype": "float16",
+    "graph_ops": 20,
+    "replays": 20,
+    "warm_replays": 50,
+    "warmup_ms": 2000,
+    "discard_first": 1,
+    "expected_sm_mhz": 1410,
+    "ar_namespaces": {
+      "fixed": "e04_ar_fixed",
+      "wheel": "_C_custom_ar"
+    },
+    "input_formula": "seed*1000000 + hidden*131 + tokens*1024 (+ rank+1 for x, +99 for residual)",
+    "build": "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build",
+    "build_manifest_sha256": "6ab61ee5c58d3e8b663bc812a6ad1fc49bed0adc8d464d81d5ecbc1972a42efd"
+  },
+  "order": [
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 2
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 32
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 4
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 16
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 2
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 4
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 16
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 8
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 2
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 32
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 32
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 4
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 32
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 32
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 2
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 32
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 8
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 2
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 4
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 4
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 16
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 16
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 8
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 16
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 16
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 8
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 4
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 32
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 8
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 16
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 8
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 32
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 4
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 32
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 4
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 4
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 1
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 4
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 5120,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 8
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 32
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 16
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 2
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 8
+    },
+    {
+      "impl": "fused",
+      "hidden": 5120,
+      "tokens": 64
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 64
+    },
+    {
+      "impl": "fixed_ar",
+      "hidden": 8192,
+      "tokens": 2
+    },
+    {
+      "impl": "fixed",
+      "hidden": 8192,
+      "tokens": 8
+    },
+    {
+      "impl": "wheel",
+      "hidden": 8192,
+      "tokens": 64
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 16
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 5120,
+      "tokens": 2
+    },
+    {
+      "impl": "wheel_ar",
+      "hidden": 8192,
+      "tokens": 1
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 2
+    },
+    {
+      "impl": "wheel",
+      "hidden": 5120,
+      "tokens": 16
+    },
+    {
+      "impl": "fused",
+      "hidden": 8192,
+      "tokens": 2
+    },
+    {
+      "impl": "fixed",
+      "hidden": 5120,
+      "tokens": 8
+    }
+  ],
+  "rows": [],
+  "complete": false,
+  "error": "ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory"
+}

@@ -1,0 +1,244 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+W1202 01:04:12.455000 1929760 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.456000 1929760 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.456000 1929760 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.475000 1929758 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.475000 1929758 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.476000 1929758 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.478000 1929756 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.479000 1929756 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.480000 1929756 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.491000 1929757 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.492000 1929757 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.492000 1929757 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.502000 1929754 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.503000 1929754 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.504000 1929754 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.517000 1929759 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.518000 1929759 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.518000 1929759 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.521000 1929755 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.522000 1929755 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.522000 1929755 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 01:04:12.525000 1929753 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 01:04:12.525000 1929753 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 01:04:12.526000 1929753 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank7]:     main()
+[rank7]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank7]:     bench = Benchmark(args.seed, args.build)
+[rank7]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank7]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank7]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank7]:     module = importlib.util.module_from_spec(spec)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank7]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank7]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank7]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank1]:     main()
+[rank1]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank1]:     bench = Benchmark(args.seed, args.build)
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank1]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank1]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank1]:     module = importlib.util.module_from_spec(spec)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank1]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank1]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank1]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank6]:     main()
+[rank6]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank6]:     bench = Benchmark(args.seed, args.build)
+[rank6]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank6]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank6]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank6]:     module = importlib.util.module_from_spec(spec)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank6]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank6]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank6]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank5]:     main()
+[rank5]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank5]:     bench = Benchmark(args.seed, args.build)
+[rank5]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank5]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank5]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank5]:     module = importlib.util.module_from_spec(spec)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank5]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank5]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank5]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank4]:     main()
+[rank4]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank4]:     bench = Benchmark(args.seed, args.build)
+[rank4]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank4]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank4]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank4]:     module = importlib.util.module_from_spec(spec)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank4]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank4]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank4]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank2]:     main()
+[rank2]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank2]:     bench = Benchmark(args.seed, args.build)
+[rank2]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank2]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank2]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank2]:     module = importlib.util.module_from_spec(spec)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank2]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank2]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank2]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank0]:     bench = Benchmark(args.seed, args.build)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank0]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank0]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank0]:     module = importlib.util.module_from_spec(spec)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank0]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank0]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank0]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 351, in <module>
+[rank3]:     main()
+[rank3]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 323, in main
+[rank3]:     bench = Benchmark(args.seed, args.build)
+[rank3]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py", line 181, in __init__
+[rank3]:     self.extensions[name] = m20.load_extension(path.parent, path.stem)
+[rank3]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/home/rogerlee/comm_opt/exp/M20_single_pass_read/bench.py", line 32, in load_extension
+[rank3]:     module = importlib.util.module_from_spec(spec)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+[rank3]:   File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+[rank3]:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+[rank3]: ImportError: /home/rogerlee/comm_opt/exp/E04_B_batch_invariant/build/e04_ar_stock/e04_ar_stock/e04_ar_stock.so: cannot open shared object file: No such file or directory
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929753 closing signal SIGTERM
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929754 closing signal SIGTERM
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929756 closing signal SIGTERM
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929757 closing signal SIGTERM
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929758 closing signal SIGTERM
+W1202 01:04:16.758000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1929759 closing signal SIGTERM
+E1202 01:04:17.128000 1929650 .venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 2 (pid: 1929755) of binary: /home/rogerlee/comm_opt/.venv-vllm/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/rogerlee/comm_opt/.venv-vllm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/home/rogerlee/comm_opt/exp/E04_B_batch_invariant/bench.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-02_01:04:16
+  host      : css-host-159
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1929760) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1929753) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1929754) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1929756) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 1929757) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 1929758) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-02_01:04:17
+  host      : css-host-159
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1929759) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_01:04:16
+  host      : css-host-159
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1929755) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
