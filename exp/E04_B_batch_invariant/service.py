@@ -96,6 +96,7 @@ async def execute(args, state, workload):
             "max_num_batched_tokens": scheduler.max_num_batched_tokens,
             "max_model_len": model.max_model_len,
             "scheduler_cls": str(scheduler.scheduler_cls) if scheduler.scheduler_cls else None,
+            "async_scheduling": scheduler.async_scheduling,
             "batch_invariant": args.mode == "bi",
             "breakable_cudagraph_env": os.environ.get("VLLM_USE_BREAKABLE_CUDAGRAPH"),
         }

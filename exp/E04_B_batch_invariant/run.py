@@ -268,19 +268,14 @@ def verify_mark(out, entry, mark):
         text = (out / payload["log"]).read_text()
         if sha256(out / payload["log"]) != payload.get("log_sha256"):
             raise ValueError("committed G1 result log changed")
-        for test in entry["tests"]:
-            if not any(line.startswith(f"{test} ") and line.endswith(": PASS") for line in text.splitlines()):
-                raise ValueError(f"committed G1 log is missing pass evidence for {test}")
+        require_g1_pass(text, entry["tests"])
 
 
-def make_schedule(out, config, entries):
-    schedule = dict(**config, entries=[])
-    for entry in entries:
-        schedule["entries"].append({**entry, "state": "pending", "attempts": [], "committed": None})
-    write_json(out / "schedule.json", schedule)
-    write_json(out / "status.json", dict(complete=False, phase=config["phase"], results={},
-                                         started_utc=utc_now(), updated_utc=utc_now(), error=""))
-    return schedule
+def require_g1_pass(log, tests):
+    intended = [name for test in tests for name in (("T5a", "T5b") if test == "T5" else (test,))]
+    passed = {line.split(maxsplit=1)[0] for line in log.splitlines() if line.endswith(": PASS")}
+    if "SUMMARY: ALL PASS" not in log or not set(intended).issubset(passed):
+        raise ValueError(f"formal operator test log is missing pass evidence for {intended}")
 
 
 def status_payload(out):
@@ -332,7 +327,8 @@ def run_process(out, entry, attempt, command, env, timeout_seconds, expected_inv
     write_json(attempt_dir / "gpu_before.json", before)
     recorded_env = {key: value for key, value in env.items()
                     if key.startswith(("CUDA", "NCCL", "TORCH", "VLLM", "COMMOPT", "OMP"))
-                    or key in ("PATH", "LD_LIBRARY_PATH", "PYTHONPATH", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")}
+                    or key in ("PATH", "LD_LIBRARY_PATH", "LD_PRELOAD", "PYTHONPATH",
+                               "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")}
     write_json(attempt_dir / "launch.json", dict(command=list(map(str, command)), environment=recorded_env,
                                                   started_utc=utc_now(), timeout_seconds=timeout_seconds,
                                                   cwd=str(ROOT), process_group="new session"))
@@ -427,9 +423,6 @@ def execute(args):
                   for model in sorted({e["model"] for e in entries if e.get("model")})}
         e04 = check_e04_build(args.e04_build_dir)
         m25 = check_m25_build(args.m25_build_dir) if args.phase == "default" else {"path": str(args.m25_build_dir)}
-        if args.phase == "default":
-            # M25 libraries are required for the default-mode fusion path; freeze their exact hashes.
-            pass
         sources = source_identity()
         config = expected_config(args, e04, m25, models, sources)
         if out.exists():
@@ -511,12 +504,7 @@ def execute(args):
                     execution = run_process(out, entry, attempt_number, command, env, args.timeout, inventory,
                                             result_path)
                     if entry["kind"] == "g1":
-                        text = (attempt_dir / "runner.log").read_text()
-                        if any(not any(line.startswith(f"{name} ") and line.endswith(": PASS")
-                                       for line in text.splitlines()) for name in entry["tests"]):
-                            raise RuntimeError("formal operator gate T1-T5 did not all pass")
-                        if "SUMMARY: ALL PASS" not in text:
-                            raise RuntimeError("formal operator log lacks SUMMARY: ALL PASS")
+                        require_g1_pass((attempt_dir / "runner.log").read_text(), entry["tests"])
                         write_json(result_path, dict(kind="g1", complete=True, error="", tests=entry["tests"],
                                                      log=str((attempt_dir / "runner.log").relative_to(out)),
                                                      log_sha256=sha256(attempt_dir / "runner.log")))
@@ -527,6 +515,8 @@ def execute(args):
                         got_seed = payload.get("seed", payload.get("args", {}).get("seed"))
                         if entry.get("seed") is not None and got_seed != entry["seed"]:
                             raise RuntimeError("child result has the wrong seed")
+                        if entry["kind"] == "bench" and len(payload.get("rows", ())) != 70:
+                            raise RuntimeError("operator launch did not return all 70 timing cells")
                     digest = sha256(result_path)
                     rel_result = str(result_path.relative_to(out))
                     attempt_record = dict(number=attempt_number, status="complete", started_utc=started_utc,

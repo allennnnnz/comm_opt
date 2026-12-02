@@ -33,7 +33,8 @@ METRICS = ("tpot_ms", "throughput_tok_s", "ttft_ms", "itl_p99_ms", "itl_coverage
 def committed(raw, phase):
     schedule = m25.read_json(raw / "schedule.json")
     status = m25.read_json(raw / "status.json")
-    m25.require(schedule["phase"] == phase and status["complete"], f"incomplete {phase} stage: {raw}")
+    m25.require(schedule.get("config", {}).get("phase", schedule.get("phase")) == phase and status["complete"],
+                f"incomplete {phase} stage: {raw}")
     entries = schedule["entries"]
     results = status["results"]
     m25.require(len(entries) == len(results) and {e["tag"] for e in entries} == results.keys(),
@@ -41,7 +42,7 @@ def committed(raw, phase):
     for entry in entries:
         record = results[entry["tag"]]
         path = (raw / record["result"]).resolve(strict=True)
-        m25.require(record["status"] == "complete" and path.is_relative_to(raw.resolve()),
+        m25.require(entry.get("state") == "complete" and path.is_relative_to(raw.resolve()),
                     f"invalid committed attempt: {path}")
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()

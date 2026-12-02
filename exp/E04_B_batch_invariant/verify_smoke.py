@@ -179,7 +179,7 @@ def _expected_e04_kernel(width, effective, padded):
 
 
 def _verify_streams(records):
-    # G3 smoke comparison: within BI mode, fixed one-stage stock is the reference.
+    # Compare BI stock and fused streams under the same arrival policy.
     groups = {}
     for tag, result, *_ in records:
         if result.get("mode") != "bi" or result.get("arm") not in {"stock1", "stock2", "fused"}:
@@ -242,8 +242,9 @@ def verify_smoke_directories(directories, *, probe=False):
         if not schedules:
             raise AssertionError("formal smoke certification requires schedule.json and status.json")
         for schedule, status in schedules:
-            if schedule.get("phase") != "smoke" or not status.get("complete"):
-                raise AssertionError("formal smoke certification requires a completed smoke stage")
+            if (schedule.get("config", {}).get("phase", schedule.get("phase")) != "smoke"
+                    or not all(entry.get("state") == "complete" for entry in schedule.get("entries", []))):
+                raise AssertionError("formal smoke certification requires all scheduled engine runs to be complete")
             entries = [entry for entry in schedule.get("entries", []) if entry.get("kind") == "service"]
             expected = {(entry["model"], entry["arm"], bool(entry.get("eager"))) for entry in entries}
             if len(expected) != len(entries):
