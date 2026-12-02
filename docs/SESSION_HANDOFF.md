@@ -89,6 +89,7 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - **完整 32B 試跑已通過**：目錄 `results/E04_B_batch_invariant/smoke_32B_20261202_a01/`，四臂退出碼皆 0，兩臂 eager 與圖模式的 463 個請求全都逐 token 一致，八 rank trace 證明圖擷取、重播與讀入回退。初版驗收器讀錯排程欄位，故原始 `status.json` 整體為 false，四臂資料皆已封存。以 `.venv-vllm/bin/python -B exp/E04_B_batch_invariant/verify_smoke.py <目錄>` 重算通過，證據 `figures/E04_B_batch_invariant/smoke_32B_20261202_a01/verification.json`。原始狀態不改寫。下一步 72B，特別查實際 63／64 解碼路徑。
 - **完整 72B 試跑已通過**：目錄 `results/E04_B_batch_invariant/smoke_72B_20261202_a01/`，四臂皆完成，每臂 463 請求逐 token 一致。八張卡在原版與融合圖臂均實際重播 63／64，融合分派分別為 `h8192`／`h8192_rotated`。證據 `smoke_verification.json`，重算同 32B 指令。R19 有兩模型的完整試跑摘要。下一步八卡正式算子 G1／G2，入口 `exp/E04_B_batch_invariant/run.py --phase operator`。
 - **正式算子 G1、G2 已通過**：`results/E04_B_batch_invariant/operator_20261202_a02/` 對應完整 G1 與 12 次正式計時，摘要 `figures/E04_B_batch_invariant/operator_20261202_a02/summary.json`。六個 16／32／64 token 測點比修正 BI 原版少用 36.02–44.94% 時間，六格 99% 配對區間下界皆正。與未修正 wheel 相比少用 33.02–43.87%。R19 有絕對延遲、兩種 AR 的比值、重算指令和首次失敗的兩個原因。下一步執行 `run.py --phase bi`，全矩陣應有 64 臂。
+- **BI 正式服務正在執行**：`results/E04_B_batch_invariant/bi_20261202_a01/`。PID `1936706`，可核對 `supervisor.launch.json`、`supervisor.log` 和 manifest。64 臂由兩模型、8 seeds、4 臂組成。以同一命令從原始排程與已封存嘗試續跑。完成後用 `analyze.py bi <目錄> --out <新分析檔>` 重算 G3、G4 與未修正 wheel 對照。依結果寫交接，再處理非 BI 的 48 臂 G5。
 
 ## 分工與執行注意（本工作階段新增）
 
