@@ -1,6 +1,6 @@
 # Session 交接
 
-更新於 2026-12-01。以目前工作區 `/home/rogerlee/comm_opt` 的 `main` 和本機八張 A100 為準。
+更新於 2026-12-02（D059b–D080 的階段已補入，見文末各節）。以目前工作區 `/home/rogerlee/comm_opt` 的 `main` 和本機八張 A100 為準。
 
 ## 每階段交接要求
 
@@ -60,3 +60,34 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 `lit/notes/a100_novelty_20261130.md` 整理主對話的逐項比較。TokenWeave 已有分列融合與生成小批結果，flash-comm 已有按塊就緒同步。A100 最強對照已完成，M25 正式輸出門檻未達。G2 定題由主對話接續。
 
 本機提交可由 `git log` 查詢。`main` 領先遠端，需如實區分本機保存與遠端同步。工作樹的 `.visualizations/`、M20 的 `__pycache__` 是既有檔案。不要混入研究提交。
+
+
+## 三方向收斂（D059b–D066、D078）
+
+- 計畫 `docs/convergence_plan_20261201.md`：A 設計規則、B 逐位元一致的融合、C 擴大重疊；門檻在任何結果前固定。
+- 文獻 R08（A）、R09（B）、R10（C）、R11（SiFAR）、R18（SM 分配）；筆記在 `lit/notes/dir*.md`、`sifar_2607_08973.md`。關鍵事實：vLLM 在 BI 模式關閉融合 AR＋RMSNorm（`config/vllm.py:185`）；flash-comm 已以資料內 sentinel 取消 two-hop 的中間互等（D061 更正）；MegaOps（`papers/arxiv/2611.16248.md:720-731,905`）已有 SM 空間切分、wait kernel 避免死結、自動調參，並指出 decode AR 難以靠重疊藏住。
+- 探針：E01（A）未過，淘汰（D064、D065；`exp/E01_A_holdout_model/`，模型於 `316a178` 凍結後才評估）；E02（B）保留率 0.967、2688／2688 逐位元一致；E03（C）融合臂可藏上限 27.2–27.6%（樂觀值）。原始資料 `results/E0{2,3}_*`，分析 `figures/E0{1,2,3}_*`，報告 R13。
+
+## M27（C 的量測；D068b、D070、D074）
+
+- 第 1 部分（CPU）完成：融合臂每步多約 0.3 ms 是 `exp/M25_vllm_decode/commopt_m25/kernel.py:87` 每次呼叫的 `self.x[:t].copy_(partial)`（nsys memcpy 表確認）。程式 `exp/M27_interference_gaps/part1_gaps.py`，輸出 `figures/M27_interference_gaps/20261201_172545_part1/`。
+- 第 2 部分中止：融合 AR 與 Marlin GEMM 在兩個 stream 同時執行時不定時死結（含同時格子的 4 次啟動中 2 次）。單次參考值（不採用）扣除後可藏 12.2／9.2／8.7%。程式 `bench_overlap.py`、`run.py`、`part2_overlap_check.py`；資料 `results/M27_interference_gaps/`。
+- 第 3 部分（讀入／混合／72B）未核准。
+- C 的後續待使用者決定；若做精簡檢查點，須先寫設計書（D072），死結以 CuSync／MegaOps 的 wait kernel 先後順序處理，GEMM 端 Marlin 無 SM 數參數（R18，待核對原始碼行號）。
+
+## E04（B 主線；D067–D079）
+
+- **基準（D071，使用者選 A）**：vLLM 0.33.0（4ba787ec9）`VLLM_BATCH_INVARIANT=1`，自訂 AR 2-stage 換成上游 6b013f57 的絕對 rank 順序。投稿前在最新 vLLM 正式版抽驗一組端到端。
+- **設計書** `docs/specs/S17_E04_design.md`（含第 8 節步驟 0 定案：平方和 `__fmaf_rn`、IEEE 除法後獨立加 eps、`rsqrtf`、CubAddOp 來自 `cub_helpers.h`）。事實來源 R15、R16a、R17a。
+- **實作**（`exp/E04_B_batch_invariant/`）：`csrc/bi_custom_ar.cu`（e04_ar_stock／e04_ar_fixed）、`csrc/fused_bi.cu`（批次不變融合版，RankData 槽＋IPC 登記取代輸入複製）、`build.py` → `build/manifest.json`（雜湊與旗標）、`commopt_e04/`（AR 替換在 `worker.py:134-138` 的 `init_device` 開頭）、`tests/test_g1.py`。舊的未審查程式在 `superseded/`。vendored 上游原始碼與 `SHA256SUMS.txt` 在 `vendor/`。
+- **開發測試** T1–T6 全過：`results/E04_B_batch_invariant/dev_tests/20261201_181251_full/log.txt`。T6 自編 AR 對 wheel AR 時間比 0.92–1.09（離散大），第 2 階段須正式量測並一併報告（D079）。
+- **尚未驗證**：整個 Qwen2 引擎內的整合與整模型圖路徑（只確認 import）。BI 模式會自動開 breakable CUDA graph、compilation mode NONE（`config/vllm.py:852-869`）。
+- **模型**：AWQ Marlin 在 BI 模式於 M≥32 不具批次不變性（`figures/E04_B_batch_invariant/step0/marlin_bi.json`），端到端改用 FP16：`~/models/Qwen2.5-32B-Instruct`（revision 5ede1c97）、`~/models/Qwen2.5-72B-Instruct`（revision 495f3936），完整性已對照 index，sha256 在 `results/MANIFEST_large_files.txt`。磁碟約餘 206 GB。
+- **第 2 階段判準** G1–G5 已補登於 `exp/E04_B_batch_invariant/README.md`；G5 取代 M25 原正式輸出門檻（D062）。**待使用者核准後**，由 Opus 先寫正式量測設計書，再交小助手。
+
+## 分工與執行注意（本工作階段新增）
+
+- D072：方法與核心設計由 Opus 依小助手蒐集的事實寫成完整設計書，小助手只照書實作（`docs/research_rules.md` 第八節規則 0、CLAUDE.md 規則 8）。
+- D067：會改變計算結果的 C 程式放 `dir-c-reorder` 分支（尚未建立），研究紀錄只放 `main`（CLAUDE.md「慣例／Git」）。
+- 使用者層 systemd 的 `llm-serve-start.timer`（sglang）已停用（D051）；八卡現在不會被它自動佔用。
+- 寫 `docs/decisions.md`、`status.md`、本檔前先 `git pull`，避免再出現 D080 的編號重複。
