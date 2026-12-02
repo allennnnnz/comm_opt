@@ -1,6 +1,6 @@
 # Session 交接
 
-更新於 2026-12-02（E04 第 2 階段核准見 D082）。以目前工作區 `/home/rogerlee/comm_opt` 的 `main` 和本機八張 A100 為準。
+更新於 2026-12-02（E04 完成見 D083）。以目前工作區 `/home/rogerlee/comm_opt` 的 `main` 和本機八張 A100 為準。
 
 ## 每階段交接要求
 
@@ -75,13 +75,13 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - 第 3 部分（讀入／混合／72B）未核准。
 - C 的後續待使用者決定；若做精簡檢查點，須先寫設計書（D072），死結以 CuSync／MegaOps 的 wait kernel 先後順序處理，GEMM 端 Marlin 無 SM 數參數（R18，待核對原始碼行號）。
 
-## E04（B 主線；D067–D079）
+## E04（B 主線，D067–D083）
 
 - **基準（D071，使用者選 A）**：vLLM 0.33.0（4ba787ec9）`VLLM_BATCH_INVARIANT=1`，自訂 AR 2-stage 換成上游 6b013f57 的絕對 rank 順序。投稿前在最新 vLLM 正式版抽驗一組端到端。
 - **設計書** `docs/specs/S17_E04_design.md`（含第 8 節步驟 0 定案：平方和 `__fmaf_rn`、IEEE 除法後獨立加 eps、`rsqrtf`、CubAddOp 來自 `cub_helpers.h`）。事實來源 R15、R16a、R17a。
 - **實作**（`exp/E04_B_batch_invariant/`）：`csrc/bi_custom_ar.cu`（e04_ar_stock／e04_ar_fixed）、`csrc/fused_bi.cu`（批次不變融合版，RankData 槽＋IPC 登記取代輸入複製）、`build.py` → `build/manifest.json`（雜湊與旗標）、`commopt_e04/`（AR 替換在 `worker.py:134-138` 的 `init_device` 開頭）、`tests/test_g1.py`。舊的未審查程式在 `superseded/`。vendored 上游原始碼與 `SHA256SUMS.txt` 在 `vendor/`。
 - **開發測試** T1–T6 全過：`results/E04_B_batch_invariant/dev_tests/20261201_181251_full/log.txt`。T6 自編 AR 對 wheel AR 時間比 0.92–1.09（離散大），第 2 階段須正式量測並一併報告（D079）。
-- **尚未驗證**：整個 Qwen2 引擎內的整合與整模型圖路徑（只確認 import）。BI 模式會自動開 breakable CUDA graph、compilation mode NONE（`config/vllm.py:852-869`）。
+- **第一階段的整合缺口已補驗**。32B 與 72B 整模型的 eager、完整解碼圖擷取與重播皆見下方試跑紀錄。
 - **模型**：AWQ Marlin 在 BI 模式於 M≥32 不具批次不變性（`figures/E04_B_batch_invariant/step0/marlin_bi.json`），端到端改用 FP16：`~/models/Qwen2.5-32B-Instruct`（revision 5ede1c97）、`~/models/Qwen2.5-72B-Instruct`（revision 495f3936），完整性已對照 index，sha256 在 `results/MANIFEST_large_files.txt`。磁碟約餘 206 GB。
 - **第 2 階段已核准（D082）**。主對話已定稿 `docs/specs/S19_E04_formal_measurement.md`，沿用實驗卡 G1–G5 與 D079 公平性對照。先做 32B、72B 整引擎試跑，接著是算子 G1/G2、BI 服務 G3/G4、預設模式 G5。
 - **設計交接**：已確認兩個 FP16 模型與 E04 建置都在本機。小模型按 S19 分別負責服務採集及試跑驗證、算子計時、持久化執行入口。
@@ -90,7 +90,8 @@ LMDeploy 自動與強制融合的 bridge 在八 rank 初始化後逾時，正式
 - **完整 72B 試跑已通過**：目錄 `results/E04_B_batch_invariant/smoke_72B_20261202_a01/`，四臂皆完成，每臂 463 請求逐 token 一致。八張卡在原版與融合圖臂均實際重播 63／64，融合分派分別為 `h8192`／`h8192_rotated`。證據 `smoke_verification.json`，重算同 32B 指令。R19 有兩模型的完整試跑摘要。下一步八卡正式算子 G1／G2，入口 `exp/E04_B_batch_invariant/run.py --phase operator`。
 - **正式算子 G1、G2 已通過**：`results/E04_B_batch_invariant/operator_20261202_a02/` 對應完整 G1 與 12 次正式計時，摘要 `figures/E04_B_batch_invariant/operator_20261202_a02/summary.json`。六個 16／32／64 token 測點比修正 BI 原版少用 36.02–44.94% 時間，六格 99% 配對區間下界皆正。與未修正 wheel 相比少用 33.02–43.87%。R19 有絕對延遲、兩種 AR 的比值、重算指令和首次失敗的兩個原因。下一步執行 `run.py --phase bi`，全矩陣應有 64 臂。
 - **BI 正式服務 G3、G4 已通過**：`results/E04_B_batch_invariant/bi_20261202_a01/` 64／64 臂完整。原版重跑、融合對原版各 3,328 個請求，逐 token 零失配。固定 16／32／64 六格 TPOT 改善 4.90–8.03%，六格 99% 配對區間下界皆正，固定格吞吐配對改善 4.19–5.23%。原始、重算與完整表見 R19、`figures/E04_B_batch_invariant/bi_20261202_a01/summary.json`。PID `1936706` 已結束。下一步非 BI 的 48 臂 G5。
-- **預設模式 G5 正在執行**：`results/E04_B_batch_invariant/default_20261202_a01/`，PID `2064275`。用相同 FP16 模型、自然排程和種子，BI=0 模式以 M25 v3 核心對照兩次原版，正式判準是融合失配率不高於原版重跑。執行／續跑位置在 `supervisor.launch.json`，臂完成情況依 `status.json`。用 `analyze.py default <目錄> --out <新分析檔>` 重算，完成後補 R19 與論文主張的證據範圍。
+- **預設模式 G5 已通過**。`results/E04_B_batch_invariant/default_20261202_a01/` 48／48 臂完整。原版重跑 47／3,328（1.41%）失配，融合對原版 41／3,328（1.23%）。32B 為 26→25，72B 為 21→16。32B 固定 32、72B 固定 16 的個別失配增加，完整分層及首差異見 `figures/E04_B_batch_invariant/default_20261202_a01/summary.json`。重算 `analyze.py default <原始目錄> --out <新分析檔>`。PID `2064275` 已結束，八卡空閒。
+- **依 D082 核准執行的 E04 已完成**。正式五項判準皆通過，完整證據與範圍在 R19。試跑、算子及兩種服務資料已分段保存在本機 Git。自動審核拒絕推送研究資料到公開 `origin/main`，遠端同步需使用者明確核准。研究流程的 G2 定題交使用者裁決，投稿前依 D071 補最新正式版的一組抽驗。
 
 ## 分工與執行注意（本工作階段新增）
 
