@@ -158,6 +158,7 @@ class Benchmark:
         import torch.distributed as dist
         import torch.distributed._symmetric_memory as symm_mem
         import vllm._custom_ops  # noqa: F401
+        from commopt_e04 import ar_swap
 
         self.torch, self.dist, self.nvml, self.seed = torch, dist, pynvml, seed
         self.rank = int(os.environ["RANK"])
@@ -170,21 +171,13 @@ class Benchmark:
         self.group = dist.new_group(backend="gloo")
         pynvml.nvmlInit()
         self.nvh = pynvml.nvmlDeviceGetHandleByIndex(self.rank)
-        manifest = json.loads((build / "manifest.json").read_text())
-        if manifest.get("implementation") != "e04_bi_fused_v1":
-            raise RuntimeError("unexpected E04 build manifest")
-        self.extensions = {}
-        for name, info in manifest["libraries"].items():
-            path = build / info["path"]
-            if sha256(path) != info["sha256"]:
-                raise RuntimeError(f"E04 extension checksum mismatch: {name}")
-            self.extensions[name] = m20.load_extension(path.parent, path.stem)
+        ar_swap.load("e04_ar_fixed", build)
+        fused_extension = ar_swap.load("e04_fused_bi", build)
         self.ar = {
             "fixed": ARContext("e04_ar_fixed", self.rank, self.dev, dist, self.group, torch),
             "wheel": ARContext("_C_custom_ar", self.rank, self.dev, dist, self.group, torch),
         }
-        self.fused = FusedContext(self.rank, self.dev, dist, self.group, torch, symm_mem,
-                                  self.extensions["e04_fused_bi"])
+        self.fused = FusedContext(self.rank, self.dev, dist, self.group, torch, symm_mem, fused_extension)
         self.gamma = {}
         for h in WIDTHS:
             g = 1 + 0.1 * torch.randn(h, generator=torch.Generator().manual_seed(7))
